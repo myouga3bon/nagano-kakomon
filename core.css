@@ -193,3 +193,7 @@ h2.sec{font-size:1.05rem;border-left:6px solid var(--main);background:var(--pale
 .qtx .bx.tx{font-weight:400;text-align:left}
 .qtx table.talk th{width:4.5em;font-style:italic;font-family:"Times New Roman",serif}
 .qtx table.talk td{text-align:left}
+.qtx .stp{display:flex;gap:.6em;margin:2px 0}.qtx .stp>span:first-child{flex:0 0 1.3em}
+.qtx th.dg{background:linear-gradient(to top right,#f4f4f4 calc(50% - .8px),#444 50%,#f4f4f4 calc(50% + .8px))}
+.qtx .chrom{font-size:1.1em}
+.qtx .dashbox>.row,.qtx .qbox>.row{margin-top:2px}
