@@ -122,3 +122,29 @@ h2.sec{font-size:1.05rem;border-left:6px solid var(--main);background:var(--pale
 .meter .mk{position:absolute;top:-2px;bottom:-2px;width:3px;background:#e0465f}
 .meter .mk span{position:absolute;top:26px;left:-30px;width:64px;text-align:center;font-size:.7rem;color:#e0465f;font-weight:800;white-space:nowrap}
 .meter .lab{position:absolute;right:10px;top:2px;font-size:.8rem;font-weight:800;color:#333}
+/* タグボタン・学年色 */
+.tagbtn{border:1.5px solid #cfd6de;background:#fff;color:#556;border-radius:999px;padding:0 10px;font-size:.74rem;font-weight:800;line-height:1.7}
+.tagbtn.open{background:#556;color:#fff;border-color:#556}
+.taglist{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 8px}
+.tag.g1,.uchip.g1{background:#e3f5e6;border-color:#9fd5aa;color:#1d6b2e}
+.tag.g2,.uchip.g2{background:#e4f0fb;border-color:#9cc6ec;color:#1b5a93}
+.tag.g3,.uchip.g3{background:#fff0e0;border-color:#f2bf86;color:#8a4a00}
+.tag.g0,.uchip.g0{background:#f1eefa;border-color:#c5b8ea;color:#4f3d8f}
+.ruihd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ruiq+.ruiq{margin-top:12px}
+.qtx{font-size:1rem;line-height:1.9;background:#fff;padding:4px 2px}
+.qtx .fig{display:block;max-width:100%;margin:6px auto}
+.qtx .ch{display:inline-block;margin-right:1.4em}
+/* 単元別 */
+.uview{display:flex;gap:6px;margin:10px 0 4px}
+.uview button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 16px;font-weight:800;color:var(--dark)}
+.uview button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.ugrp{margin:10px 0 2px;padding:6px 10px;border-radius:10px}
+.ugrp h3{margin:0 0 6px;font-size:.95rem}
+.ugrp.g1{background:#f2fbf3}.ugrp.g2{background:#f1f7fd}.ugrp.g3{background:#fff8ef}.ugrp.g0{background:#f7f5fc}.ugrp.fd{background:#fafafa;border:1px solid #eee}
+.ugrp .chips{margin:0}
+.uchip{border:1.5px solid;border-radius:999px;padding:2px 12px;font-size:.84rem;font-weight:700}
+.uchip.on{outline:3px solid var(--main);outline-offset:1px}
+.glegend{display:flex;gap:6px;flex-wrap:wrap;font-size:.75rem;margin:4px 0}
+.taglist[hidden]{display:none}
+.ruiq .reveal{display:block;margin-top:6px}
