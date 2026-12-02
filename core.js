@@ -14,7 +14,7 @@ NK.load=function(key){
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="3";
+NK.VER="4";
 /* ---------- 生徒・記録 ---------- */
 NK.name=()=>NK.ls.get("nkName","");
 NK.askName=function(force){
