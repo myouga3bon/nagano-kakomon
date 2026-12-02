@@ -174,3 +174,22 @@ h2.sec{font-size:1.05rem;border-left:6px solid var(--main);background:var(--pale
 @media(max-width:640px){.qtx .row2{grid-template-columns:1fr}}
 .qtx u{text-decoration:underline;text-underline-offset:4px}
 .qtx .katex{font-size:1.08em}
+/* 打ち直し：英語ほか */
+.qtx .en{font-family:"Times New Roman",Georgia,"Noto Serif",serif;font-size:1.06em;line-height:1.75}
+.qtx .en.sans,.qtx .sans{font-family:Arial,"Helvetica Neue",sans-serif;font-size:.98em}
+.qtx .en.hand,.qtx .hand{font-family:"Comic Sans MS","Segoe Print","Chalkboard SE",sans-serif;font-size:.98em}
+.qtx .dlg{margin:4px 0 4px 1em;font-family:"Times New Roman",Georgia,serif;font-size:1.06em;line-height:1.7}
+.qtx .dlg>div{display:flex;gap:.6em}.qtx .dlg b{flex:0 0 3.4em;text-align:right}
+.qtx .chu{font-size:.85rem;color:#333;margin:2px 0 8px;line-height:1.6}
+.qtx .ulm{white-space:normal}.qtx .ulm sub{font-size:.7em;margin-right:1px}
+.qtx .memo{border:1.5px solid #666;border-radius:4px;padding:6px 12px;background:#fff;margin:4px 0;line-height:1.8}
+.qtx .memohd{background:#e6e6e6;margin:-6px -12px 6px;height:1.6em;border-bottom:1.5px solid #666}
+.qtx .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0}
+.qtx .kgrid .memo{background:#ececec;font-family:Arial,sans-serif;font-size:.92em}
+@media(max-width:640px){.qtx .kgrid{grid-template-columns:1fr}}
+.qtx .sign{text-align:center;font-weight:900;font-style:italic;font-size:1.25em;border:1.5px solid #555;border-radius:4px;margin:0 auto 6px;max-width:16em}
+.qtx .sh{font-weight:800;font-style:italic;text-decoration:underline;margin-top:6px}
+.qtx .qbox.rd{border-radius:10px}
+.qtx .bx.tx{font-weight:400;text-align:left}
+.qtx table.talk th{width:4.5em;font-style:italic;font-family:"Times New Roman",serif}
+.qtx table.talk td{text-align:left}
