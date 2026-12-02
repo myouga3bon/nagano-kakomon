@@ -46,9 +46,9 @@ function examView(){const s=st(),M=document.getElementById("main");
   D.q.forEach(q=>{if(q.daiHead!==last){last=q.daiHead;M.insertAdjacentHTML("beforeend","<h2 class='sec'>"+NK.esc(q.daiHead)+"</h2>")}
     const el=document.createElement("div");el.className="qcard";
     let h=NK.header(q).replace(/<span class='tag band[^>]*>[^<]*<\/span>/,"").replace(/<span class='rate'>.*?<\/span><\/div>$/,"</div>");
-    if(q.ctx&&D.ctx[q.ctx]&&!seen[q.ctx]){seen[q.ctx]=1;h+="<div class='ctximg'><img loading='lazy' src='"+D.ctx[q.ctx]+"'></div>"}
+    if(q.ctx&&D.ctx[q.ctx]&&!seen[q.ctx]){seen[q.ctx]=1;h+="<div class='ctximg'>"+NK.qbody(D.ctx[q.ctx],"大問の本文")+"</div>"}
     if(q.audio)h+=NK.audioBar(q.audio);
-    h+="<div class='qimg"+(q.vt?" vt":"")+"'><img loading='lazy' src='"+q.img+"'></div>";el.innerHTML=h;NK.bindAudio(el);M.appendChild(el)});
+    h+="<div class='qimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>";el.innerHTML=h;NK.bindAudio(el);M.appendChild(el)});
   M.insertAdjacentHTML("beforeend","<p style='text-align:center'><button class='btnp' id='fin2'>終了して採点へ</button></p>");
   document.getElementById("fin2").onclick=document.getElementById("fin").onclick}
 function confirmFin(){const b=document.getElementById("fin");if(b.dataset.c)return true;b.dataset.c=1;b.textContent="もう一度押すと採点へ";const b2=document.getElementById("fin2");if(b2){b2.dataset.c=1;b2.textContent="もう一度押すと採点へ"}setTimeout(()=>{delete b.dataset.c;b.textContent="終了して採点へ";if(b2){delete b2.dataset.c;b2.textContent="終了して採点へ"}},4000);return false}

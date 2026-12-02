@@ -148,3 +148,29 @@ h2.sec{font-size:1.05rem;border-left:6px solid var(--main);background:var(--pale
 .glegend{display:flex;gap:6px;flex-wrap:wrap;font-size:.75rem;margin:4px 0}
 .taglist[hidden]{display:none}
 .ruiq .reveal{display:block;margin-top:6px}
+/* 打ち直し問題 */
+.qtx{font-size:1.02rem;line-height:1.95;color:#222;padding:6px 4px}
+.qtx b{font-weight:800}
+.qtx .bx{display:inline-block;min-width:2.2em;text-align:center;border:1.8px solid #333;padding:0 .4em;line-height:1.35;font-weight:800;margin:0 .15em}
+.qtx .bx.dash{border-style:dashed;border-width:1.5px}
+.qtx .row{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.qtx .row .tx{flex:1 1 300px;min-width:260px}
+.qtx .row .fg{flex:0 1 auto;max-width:100%}
+.qtx .fig{display:block;max-width:100%;height:auto;margin:4px 0}
+.qtx .fcap{font-weight:800;font-size:.92rem;margin-top:4px}
+.qtx .chs{display:grid;gap:2px 18px;margin:8px 0;padding:6px 12px;border-left:3px solid #ccc;border-right:3px solid #ccc;border-radius:6px}
+.qtx .chs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.qtx .chs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.qtx .chs.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.qtx .chs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.qtx .chs.c1{grid-template-columns:1fr}
+@media(max-width:640px){.qtx .chs.c4,.qtx .chs.c5,.qtx .chs.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qtx .qbox{border:1.5px solid #555;padding:6px 12px;margin:8px 0;border-radius:2px;background:#fff}
+.qtx .qbt{font-weight:800;margin-bottom:2px}
+.qtx table.qt{border-collapse:collapse;margin:4px 0;font-size:.95rem}
+.qtx table.qt th,.qtx table.qt td{border:1.3px solid #444;padding:2px 10px;text-align:center;font-weight:500}
+.qtx table.qt th{background:#f4f4f4}
+.qtx td.er{background:repeating-linear-gradient(45deg,#ddd 0 3px,#f6f6f6 3px 6px)}
+.qtx .fnote{font-size:.78rem;color:#666}
+.qtx .dashbox{border:1.5px dashed #555;padding:4px 14px;margin:4px 0;min-height:4.5em}
+.qtx .ansbox{border:1.8px solid #333;text-align:center;font-weight:800;margin-top:8px;padding:6px}
+.qtx .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.qtx .row2{grid-template-columns:1fr}}
+.qtx u{text-decoration:underline;text-underline-offset:4px}
+.qtx .katex{font-size:1.08em}
