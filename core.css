@@ -197,3 +197,4 @@ h2.sec{font-size:1.05rem;border-left:6px solid var(--main);background:var(--pale
 .qtx th.dg{background:linear-gradient(to top right,#f4f4f4 calc(50% - .8px),#444 50%,#f4f4f4 calc(50% + .8px))}
 .qtx .chrom{font-size:1.1em}
 .qtx .dashbox>.row,.qtx .qbox>.row{margin-top:2px}
+.ctximg:has(.qtx){max-height:75vh}
