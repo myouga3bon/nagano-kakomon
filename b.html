@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>平均点ドリル｜長野公立入試 R7</title><meta name="theme-color" content="#3aa55a">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=4">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css">
 <style>
 :root{--main:#3aa55a;--dark:#24813f;--pale:#eef9f0;--line:#cfe9d5}
 .zsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
@@ -28,7 +28,7 @@ function build(){filt();draw()}
 function draw(){
   const m=D.meta,M=document.getElementById("main"),got=NK.score(D),need=Math.max(0,Math.ceil(m.avg-got));
   const zp=b=>D.q.filter(q=>q.band===b).reduce((s,q)=>s+q.pt,0);
-  document.getElementById("ttlsub").textContent="令和7年度 "+m.subj+"　平均点の目安 "+Math.round(m.avg)+"点（県の正答率から計算）";
+  document.getElementById("ttlsub").textContent="令和7年度 "+m.subj+"　平均点の目安 "+m.avg+"点（県の正答率から計算）";
   M.innerHTML=NK.meter(got,m.avg,"○の合計 ")+
    "<div class='goal'>"+(need>0?"平均点まで あと <b>"+need+"</b> 点":"平均点クリア！ つぎは +10点ゾーンへ")+"</div>"+
    "<div class='zsel'>"+["must","plus","hard"].map(b=>"<button class='"+b+(b===Z?" on":"")+"' data-z='"+b+"'>"+NK.BAND[b]+"（"+zp(b)+"点分）<small>"+NK.BANDTIP[b]+"</small></button>").join("")+"</div>"+
