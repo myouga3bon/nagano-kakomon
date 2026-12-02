@@ -1,0 +1,138 @@
+/* 長野県公立高校入試 過去問サイト 共通部品 */
+const NK={};
+NK.GAS_URL="https://script.google.com/macros/s/AKfycbyFMzQEidHyzUzGPG0mCdHeUbnw_juxJbNooMaTdgniriGJGbKzR05iz2WACqHUz8yIgg/exec";            /* Googleスプレッドシート受け口（Apps Script）のURL。公開時に入れる */
+NK.SUBJ=[["math","数学"],["eng","英語"],["sci","理科"],["soc","社会"],["jpn","国語"]];
+NK.BAND={must:"平均点ゾーン",plus:"+10点ゾーン",hard:"差がつく問題"};
+NK.BANDTIP={must:"ここを全部取ると平均点に届く",plus:"平均点からさらに10点上げる問題",hard:"後回しでもよい・上位を狙う人向け"};
+NK.esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+NK.ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- データ読み込み ---------- */
+NK.loaded={};
+NK.load=function(key){
+  if(window.KK&&window.KK[key])return Promise.resolve(window.KK[key]);
+  if(NK.loaded[key])return NK.loaded[key];
+  NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
+  return NK.loaded[key];
+};
+NK.VER="1";
+/* ---------- 生徒・記録 ---------- */
+NK.name=()=>NK.ls.get("nkName","");
+NK.askName=function(force){
+  return new Promise(ok=>{
+    if(NK.name()&&!force)return ok(NK.name());
+    const m=document.createElement("div");m.className="modal";
+    m.innerHTML="<div class='box'><b style='font-size:1.15rem'>名前を入れてください</b><div style='font-size:.85rem;color:#667;margin-top:4px'>ニックネームか塾の番号でOK。この名前で記録がたまり、ほかの端末でも続きができます。</div><input id='nkNm' maxlength='20' placeholder='例：いなさと たろう'><button class='go'>はじめる</button></div>";
+    document.body.appendChild(m);const ip=m.querySelector("input");ip.value=NK.name();ip.focus();
+    const go=()=>{const v=ip.value.trim();if(!v){ip.focus();return}NK.ls.set("nkName",v);m.remove();document.dispatchEvent(new Event("nkname"));NK.pull().finally(()=>ok(v))};
+    m.querySelector(".go").onclick=go;ip.onkeydown=e=>{if(e.key==="Enter")go()};
+  });
+};
+NK.recs=()=>NK.ls.get("nkRec_"+NK.name(),{});
+NK.getRec=id=>NK.recs()[id]||null;
+NK.setRec=function(id,obj){const R=NK.recs();R[id]=Object.assign(R[id]||{},obj,{t:Date.now()});NK.ls.set("nkRec_"+NK.name(),R);NK.send(Object.assign({qid:id},obj));document.dispatchEvent(new CustomEvent("nkrec",{detail:{id}}))};
+NK.PAGE=document.currentScript&&document.currentScript.dataset.page||"site";
+NK.queue=()=>NK.ls.get("nkQ",[]);
+NK.send=function(o){
+  const q=NK.queue();q.push(Object.assign({name:NK.name(),page:NK.PAGE,time:new Date().toISOString()},o));NK.ls.set("nkQ",q.slice(-500));NK.flush();
+};
+NK.flush=function(){
+  if(!NK.GAS_URL)return;const q=NK.queue();if(!q.length||NK._fl)return;NK._fl=1;
+  fetch(NK.GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({rows:q})})
+   .then(()=>{const now=NK.queue();NK.ls.set("nkQ",now.slice(q.length));NK.syncMsg("記録を送りました")}).catch(()=>NK.syncMsg("オフライン：あとで送ります")).finally(()=>{NK._fl=0});
+};
+NK.pull=function(){
+  if(!NK.GAS_URL||!NK.name())return Promise.resolve();
+  return fetch(NK.GAS_URL+"?name="+encodeURIComponent(NK.name())).then(r=>r.json()).then(d=>{
+    const R=NK.recs();(d.rows||[]).forEach(x=>{const o=R[x.qid]||{};if(!o.t||new Date(x.time).getTime()>o.t){R[x.qid]=Object.assign(o,x.r!=null?{r:String(x.r)}:{},x.save!=null&&x.save!==""?{save:x.save==="1"||x.save===true}:{},{t:new Date(x.time).getTime()})}});
+    NK.ls.set("nkRec_"+NK.name(),R);NK.syncMsg("記録を読み込みました");
+  }).catch(()=>{});
+};
+NK.syncMsg=function(t){const e=document.getElementById("sync");if(e){e.textContent=t;clearTimeout(NK._sm);NK._sm=setTimeout(()=>e.textContent="",3000)}};
+window.addEventListener("online",()=>NK.flush());
+/* ---------- 解説の型（mondai-kaisetsu） ---------- */
+const KX_LB={"見る":["miru","ここを見る"],"根拠":["konkyo","根拠"],"解く":["toku","解き方"],"ちがう":["chigau","ほかの選択肢がちがう理由"],"ミス":["miss","よくある間違い"],"覚える":["oboeru","覚える1行"],"確認":["kakunin","念のため確認"]};
+function kcol(h){return h.replace(/!!(.+?)!!/g,"<b class='kc-r'>$1</b>").replace(/\^\^(.+?)\^\^/g,"<b class='kc-b'>$1</b>").replace(/==(.+?)==/g,"<mark class='kc-y'>$1</mark>")}
+function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
+function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
+function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\s*/,"");
+ if(t.indexOf("【")<0)return "<div class='kx-p'>"+kcol(t)+"</div>";
+ const parts=t.split(/(?=【(?:見る|根拠|解く|ちがう|ミス|覚える|確認|図)】)/);let h="";
+ for(const p of parts){const m=p.match(/^【(見る|根拠|解く|ちがう|ミス|覚える|確認|図)】([\s\S]*)$/);
+  if(!m){if(p.trim())h+="<div class='kx-p'>"+kcol(p)+"</div>";continue}
+  const k=m[1],b=m[2].trim();if(!b||k==="図")continue;const [c,lb]=KX_LB[k];let body;
+  if(k==="解く"){const st=b.split(/\s*▶\s*/).filter(Boolean);body=st.length>1?"<ol>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ol>":kcol(b)}
+  else if(k==="ちがう"){h+="<details class='kx-blk kx-chigau'><summary>ほかの選択肢がちがう理由</summary><ul>"+b.split(/\s*▶\s*/).filter(Boolean).map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul></details>";continue}
+  else if(k==="覚える"){const ls=b.split(/\s*[／▶]\s*/).filter(Boolean);body=ls.length>1?"<ul class='kx-ob'>"+ls.map(s=>"<li>"+kob(s)+"</li>").join("")+"</ul>":kob(b)}
+  else body=kcol(b);
+  h+="<div class='kx-blk kx-"+c+"'><span class='kx-lb'>"+lb+"</span>"+body+"</div>"}
+ return h}
+/* ---------- 問題カード ---------- */
+NK.pct=r=>r==null?"−":(Math.round(r*10)/10)+"%";
+NK.header=function(q,o){o=o||{};
+  return "<div class='qh'><span class='no'>"+NK.esc(q.subj)+" 問"+NK.esc(q.no)+"</span>"+(q.muz?"<span class='muz"+(q.muz==="かなりムズ"?" k":"")+"'>"+q.muz+"！</span>":"")+
+   "<span class='tag band "+q.band+"' title='"+NK.BANDTIP[q.band]+"'>"+NK.BAND[q.band]+"</span>"+
+   "<span class='tag unit'>"+NK.esc(q.unit)+"</span><span class='tag'>"+NK.esc(q.grade)+"</span><span class='tag'>"+NK.esc(q.type)+"</span><span class='tag'>"+q.pt+"点</span>"+
+   "<span class='rate'>県の正答率 <b>"+NK.pct(q.rate)+"</b></span></div>"};
+NK.card=function(q,D,opt){
+  opt=Object.assign({},opt||{});if(q.vt)opt.ctxOpen=false;const el=document.createElement("div");el.className="qcard";el.id="c_"+q.id;
+  let h=NK.header(q);
+  if(q.ctx&&D.ctx[q.ctx]){h+="<button class='ctxbtn'>"+(opt.ctxOpen?"▲ 大問の本文・図をかくす":"▼ 大問の本文・図を見る")+"</button><div class='ctximg'"+(opt.ctxOpen?"":" hidden")+"><img loading='lazy' src='"+D.ctx[q.ctx]+"' alt='大問の本文'></div>"}
+  if(q.audio)h+=NK.audioBar(q.audio);
+  h+="<div class='qimg"+(q.vt?" vt":"")+"'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
+  h+="<div class='btns'><button class='b-ans' data-p='an'>答え</button><button class='b-kx' data-p='kx'>解説</button>";
+  (q.rui||[]).forEach((r,i)=>{h+="<button class='b-rui' data-p='r"+i+"'>類題"+(i+1)+(r.src==="past"?"（過去問）":"")+"</button>"});
+  h+="<span class='sp'></span>";
+  if(!opt.noJudge)h+="<span class='judge'><button class='o' data-j='o' title='できた'>○</button><button class='s' data-j='s' title='あやしい'>△</button><button class='x' data-j='x' title='できなかった'>×</button></span>";
+  h+="</div><div class='pnls'></div>";el.innerHTML=h;
+  const cb=el.querySelector(".ctxbtn");if(cb)cb.onclick=()=>{const im=el.querySelector(".ctximg");im.hidden=!im.hidden;cb.textContent=im.hidden?"▼ 大問の本文・図を見る":"▲ 大問の本文・図をかくす"};
+  const order=["an","kx"].concat((q.rui||[]).map((r,i)=>"r"+i));
+  el.querySelectorAll(".btns [data-p]").forEach(b=>b.onclick=()=>{
+    const p=b.dataset.p,box=el.querySelector(".pnls");let pn=box.querySelector("[data-k='"+p+"']");
+    if(pn){pn.remove();b.classList.remove("open");return}
+    pn=NK.panel(q,p);b.classList.add("open");
+    const after=order.slice(order.indexOf(p)+1).map(k=>box.querySelector("[data-k='"+k+"']")).find(Boolean);box.insertBefore(pn,after||null);
+    NK.send({qid:q.id,open:p});
+  });
+  const paint=()=>{const r=NK.getRec(q.id);el.querySelectorAll(".judge button").forEach(b=>b.classList.toggle("on",!!r&&r.r===b.dataset.j))};
+  el.querySelectorAll(".judge button").forEach(b=>b.onclick=()=>{const r=NK.getRec(q.id);NK.setRec(q.id,{r:r&&r.r===b.dataset.j?"":b.dataset.j,subj:q.subj,rate:q.rate});paint();opt.onJudge&&opt.onJudge(q)});
+  paint();if(opt.bindAudio!==false)NK.bindAudio(el);return el};
+NK.panel=function(q,p){
+  const d=document.createElement("div");d.dataset.k=p;
+  if(p==="an"){d.className="pnl an";d.innerHTML="<div class='ph'>答え</div><div class='pb'><div class='anslist'>"+q.parts.map(x=>"<span class='chip'>"+(q.parts.length>1?"<b>"+NK.esc(x.l)+"</b>":"")+"<span>"+x.a+"</span><small>"+x.pt+"点・正答率"+x.rate+"%</small></span>").join("")+"</div>"+
+    (q.parts.some(x=>x.miss)?"<div class='missline'>よくある誤答："+q.parts.filter(x=>x.miss).map(x=>NK.esc(x.miss)).join("／")+"</div>":"")+"</div>"}
+  else if(p==="kx"){d.className="pnl";d.innerHTML="<div class='ph'>解説</div><div class='pb'>"+kx(q.kx)+"</div>"}
+  else{const r=q.rui[+p.slice(1)];d.className="pnl ru";
+    d.innerHTML="<div class='ph'>類題"+(+p.slice(1)+1)+"</div><div class='pb'><div class='ruiq'><span class='ruisrc"+(r.src==="past"?" past":"")+"'>"+(r.src==="past"?NK.esc(r.from||"過去問"):"新作")+"</span>"+(r.img?"<div class='ruiimg'><img loading='lazy' src='"+r.img+"'></div>":"")+(q.vt?"<div class='vtq'>"+r.q+"</div>":r.q)+"</div><button class='reveal'>答えと解説を見る</button><div class='ruia' hidden><div class='anslist' style='margin:6px 0'><span class='chip'><span>"+r.a+"</span></span></div>"+kx(r.kx)+"</div></div>";
+    d.querySelector(".reveal").onclick=e=>{const a=d.querySelector(".ruia");a.hidden=!a.hidden;e.target.textContent=a.hidden?"答えと解説を見る":"答えをかくす"}}
+  return d};
+/* ---------- リスニング ---------- */
+NK.audioBar=function(a){return "<div class='listen' data-file='"+a.file+"'><button class='play' data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button>"+a.segs.map(s=>"<button data-t='"+s[1]+"' data-end='"+(s[2]||"")+"'>"+NK.esc(s[0])+"</button>").join("")+"<button data-stop='1'>■</button></div>"};
+NK.audio=null;
+NK.bindAudio=function(el){el.querySelectorAll(".listen").forEach(L=>L.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(!NK.audio){NK.audio=new Audio();NK.audio.preload="auto";NK.audio.addEventListener("timeupdate",()=>{if(NK._end&&NK.audio.currentTime>=NK._end){NK.audio.pause();NK._end=0}})}
+  if(b.dataset.stop){NK.audio.pause();return}
+  const f=L.dataset.file;if(!NK.audio.src.endsWith(f))NK.audio.src=f;
+  const t=+b.dataset.t;NK._end=+b.dataset.end||0;
+  const go=()=>{NK.audio.currentTime=t;NK.audio.play()};
+  if(NK.audio.readyState>=1)go();else NK.audio.addEventListener("loadedmetadata",go,{once:true});
+}))};
+/* ---------- 共通バー ---------- */
+NK.logo="<span class='logo-sign'><span class='logo-tiles'><span class='t1'>学</span><span class='t2'>習</span><span class='t3'>空</span><span class='t4'>間</span></span><span class='logo-name'>稲里教室</span></span>";
+NK.whoBtn=function(el){const upd=()=>el.textContent="👤 "+(NK.name()||"名前");upd();document.addEventListener("nkname",upd);el.onclick=()=>NK.askName(true)};
+NK.flush();
+
+/* ---------- ページの枠 ---------- */
+NK.shell=function(o){
+  const el=document.getElementById("shell");
+  el.innerHTML="<div class='appbar'><a class='back' href='index.html'>◀ メニュー</a><span class='appname'>"+o.name+"</span>"+(o.subj?"<span class='subjbar' id='subjbar'></span>":"")+"<span style='flex:1'></span><span class='sync' id='sync'></span><button class='who' id='who'></button></div>"+
+   "<div class='hd'><div><h1 id='ttl'>"+o.title+"</h1><div class='sub' id='ttlsub'>"+(o.sub||"")+"</div></div><span id='logo'></span></div>";
+  document.getElementById("logo").innerHTML=NK.logo;NK.whoBtn(document.getElementById("who"));
+  if(o.subj){const sb=document.getElementById("subjbar");let cur=NK.ls.get(o.key,"math");
+    sb.innerHTML=NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"'>"+n+"</button>").join("");
+    const mark=()=>sb.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+    sb.onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;NK.ls.set(o.key,k);mark();o.onSubj(k)}};
+    mark();return cur}
+};
+NK.subjName=k=>(NK.SUBJ.find(x=>x[0]===k)||[,""])[1];
+NK.score=D=>{const R=NK.recs();return D.q.filter(q=>R[q.id]&&R[q.id].r==="o").reduce((s,q)=>s+q.pt,0)};
+NK.meter=function(got,avg,lab){return "<div class='meter'><div class='fill' style='width:"+got+"%'></div><div class='mk' style='left:"+avg+"%'><span>平均"+Math.round(avg)+"点</span></div><div class='lab'>"+(lab||"")+got+"点 / 100</div></div>"};

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>まちがい直し｜長野公立入試 R7</title><meta name="theme-color" content="#8a5cc2">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css">
+<style>
+:root{--main:#8a5cc2;--dark:#6a3fa3;--pale:#f5effc;--line:#e3d6f3}
+.cnts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.cnts button{border:2px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;font-weight:800;color:var(--dark)}
+.cnts button b{display:block;font-size:1.5rem;color:#e0465f}
+.cnts button.on{background:var(--pale);border-color:var(--main)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.modes button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 16px;font-weight:800;color:var(--dark)}
+.modes button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:12px 0}
+.nav .pos{font-weight:900;color:var(--dark)}
+.empty{background:var(--pale);border-radius:14px;padding:16px;text-align:center;font-weight:800}
+@media(max-width:600px){.cnts{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div id="shell"></div>
+<main id="main"></main>
+<script src="core.js" data-page="E_naoshi"></script>
+<script>
+const PRE={m:"math",e:"eng",s:"sci",c:"soc",j:"jpn"};
+const keyOf=id=>PRE[id.charAt(2)];
+let SEL=NK.ls.get("nkSelE",["math","eng","sci","soc","jpn"]),MODE=NK.ls.get("nkModeE","miss"),LIST=[],I=0,ALL={};
+NK.shell({name:"まちがい直し",title:"まちがい直し",sub:"×と△の問題を、全教科まとめて1問ずつ解き直す"});
+const bad=r=>r&&(r.r==="x"||r.r==="s");
+function counts(){const R=NK.recs(),c={};NK.SUBJ.forEach(([k])=>c[k]=0);Object.keys(R).forEach(id=>{if(bad(R[id])&&keyOf(id))c[keyOf(id)]++});return c}
+function need(){const R=NK.recs();if(MODE==="miss")return [...new Set(Object.keys(R).filter(id=>bad(R[id])).map(keyOf))].filter(k=>k&&SEL.includes(k));return SEL}
+function build(){const ks=need();document.getElementById("main").innerHTML="<p>読み込み中…</p>";
+  Promise.all(ks.map(k=>NK.load(k).then(d=>ALL[k]=d))).then(()=>{const R=NK.recs();let L=[];
+    ks.forEach(k=>ALL[k].q.forEach(q=>L.push(q)));
+    if(MODE==="miss")L=L.filter(q=>bad(R[q.id]));
+    else if(MODE==="new"){L=L.filter(q=>!R[q.id]||!R[q.id].r);L.sort(()=>Math.random()-.5);L=L.slice(0,5)}
+    else if(MODE==="must"){L=L.filter(q=>q.band==="must"&&!(R[q.id]&&R[q.id].r==="o"));L.sort(()=>Math.random()-.5);L=L.slice(0,5)}
+    LIST=L;I=0;draw()})}
+function draw(){const M=document.getElementById("main"),c=counts();
+  let h="<div class='cnts'>"+NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"' class='"+(SEL.includes(k)?"on":"")+"'>"+n+"<b>"+c[k]+"</b><small>×△</small></button>").join("")+"</div>"+
+    "<div class='modes'>"+[["miss","×と△を解き直す"],["new","まだ解いていない問題から5問"],["must","平均点ゾーンから5問"]].map(([m,t])=>"<button data-m='"+m+"' class='"+(m===MODE?"on":"")+"'>"+t+"</button>").join("")+"</div>";
+  M.innerHTML=h;
+  M.querySelectorAll(".cnts button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;SEL=SEL.includes(k)?SEL.filter(x=>x!==k):SEL.concat(k);if(!SEL.length)SEL=[k];NK.ls.set("nkSelE",SEL);build()});
+  M.querySelectorAll(".modes button").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;NK.ls.set("nkModeE",MODE);build()});
+  if(!LIST.length){M.insertAdjacentHTML("beforeend","<div class='empty'>"+(MODE==="miss"?"解き直す問題はありません。<br>ほかのページで ×・△ をつけると、ここに集まります。":"この条件の問題はありません。")+"</div>");return}
+  if(I>=LIST.length){M.insertAdjacentHTML("beforeend","<div class='empty'>ひとまわり終わりました！<br><button class='btnp' id='re'>もう一度</button></div>");M.querySelector("#re").onclick=build;return}
+  const q=LIST[I],D=ALL[keyOf(q.id)];
+  M.insertAdjacentHTML("beforeend","<div class='nav'><button class='btng' id='pv'>◀ 前へ</button><span class='pos'>"+(I+1)+" / "+LIST.length+"</span><button class='btnp' id='nx'>次へ ▶</button></div>");
+  M.appendChild(NK.card(q,D,{ctxOpen:true,onJudge:()=>{const r=NK.getRec(q.id);const n=M.querySelector("#msg");n.textContent=r&&r.r==="o"?"○になったので、次からはリストから外れます。":""}}));
+  M.insertAdjacentHTML("beforeend","<div class='nav'><span id='msg' style='font-size:.85rem;color:#3aa55a;font-weight:800'></span><button class='btnp' id='nx2'>次へ ▶</button></div>");
+  const nx=()=>{I++;draw();scrollTo(0,0)};M.querySelector("#nx").onclick=nx;M.querySelector("#nx2").onclick=nx;M.querySelector("#pv").onclick=()=>{I=Math.max(0,I-1);draw()}}
+document.addEventListener("nkname",build);
+NK.askName().then(build);
+</script></body></html>

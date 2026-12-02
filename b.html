@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>平均点ドリル｜長野公立入試 R7</title><meta name="theme-color" content="#3aa55a">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css">
+<style>
+:root{--main:#3aa55a;--dark:#24813f;--pale:#eef9f0;--line:#cfe9d5}
+.zsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.zsel button{border:2px solid #ddd;border-radius:14px;background:#fff;padding:10px 8px;text-align:left;font-weight:800}
+.zsel button small{display:block;font-weight:500;color:#667;font-size:.78rem}
+.zsel button.must{border-color:#9bd3a8}.zsel button.plus{border-color:#f1d77a}.zsel button.hard{border-color:#c9ced6}
+.zsel button.on.must{background:#e6f6ea}.zsel button.on.plus{background:#fff6d6}.zsel button.on.hard{background:#eef0f3}
+.nav{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:12px 0}
+.nav .pos{font-weight:900;color:var(--dark)}
+.goal{background:var(--pale);border-radius:12px;padding:8px 14px;font-weight:800;margin:4px 0}
+.goal b{color:#e0465f;font-size:1.2rem}
+label.opt{font-size:.85rem;color:#555;display:inline-flex;gap:6px;align-items:center}
+@media(max-width:600px){.zsel{grid-template-columns:1fr}}
+</style></head><body>
+<div id="shell"></div>
+<main id="main"></main>
+<script src="core.js" data-page="B_heikin"></script>
+<script>
+let SUB,D=null,Z=NK.ls.get("nkZoneB","must"),I=0,ONLY=NK.ls.get("nkOnlyB",true),LIST=[];
+SUB=NK.shell({name:"平均点ドリル",title:"平均点ドリル",sub:"県の正答率が高い問題から順に。緑を全部取れば平均点",subj:true,key:"nkSubB",onSubj:k=>{SUB=k;load()}});
+function load(){document.getElementById("main").innerHTML="<p>読み込み中…</p>";NK.load(SUB).then(d=>{D=d;I=0;build()})}
+function filt(){const R=NK.recs();LIST=D.q.filter(q=>q.band===Z&&(!ONLY||!(R[q.id]&&R[q.id].r==="o"))).sort((a,b)=>b.rate-a.rate);if(I>=LIST.length)I=0}
+function build(){filt();draw()}
+function draw(){
+  const m=D.meta,M=document.getElementById("main"),got=NK.score(D),need=Math.max(0,Math.ceil(m.avg-got));
+  const zp=b=>D.q.filter(q=>q.band===b).reduce((s,q)=>s+q.pt,0);
+  document.getElementById("ttlsub").textContent="令和7年度 "+m.subj+"　平均点の目安 "+m.avg+"点（県の正答率から計算）";
+  M.innerHTML=NK.meter(got,m.avg,"○の合計 ")+
+   "<div class='goal'>"+(need>0?"平均点まで あと <b>"+need+"</b> 点":"平均点クリア！ つぎは +10点ゾーンへ")+"</div>"+
+   "<div class='zsel'>"+["must","plus","hard"].map(b=>"<button class='"+b+(b===Z?" on":"")+"' data-z='"+b+"'>"+NK.BAND[b]+"（"+zp(b)+"点分）<small>"+NK.BANDTIP[b]+"</small></button>").join("")+"</div>"+
+   "<label class='opt'><input type='checkbox' id='only' "+(ONLY?"checked":"")+">○をつけた問題はとばす</label>";
+  M.querySelectorAll(".zsel button").forEach(b=>b.onclick=()=>{Z=b.dataset.z;NK.ls.set("nkZoneB",Z);I=0;build()});
+  M.querySelector("#only").onchange=e=>{ONLY=e.target.checked;NK.ls.set("nkOnlyB",ONLY);I=0;build()};
+  if(!LIST.length){M.insertAdjacentHTML("beforeend","<p class='goal'>このゾーンは全部○です。すばらしい！</p>");return}
+  const q=LIST[I];
+  M.insertAdjacentHTML("beforeend","<div class='nav'><button class='btng' id='pv'>◀ 前へ</button><span class='pos'>"+(I+1)+" / "+LIST.length+"</span><button class='btnp' id='nx'>次へ ▶</button></div>");
+  M.appendChild(NK.card(q,D,{ctxOpen:true,onJudge:()=>{const g=NK.score(D);M.querySelector(".fill").style.width=g+"%";M.querySelector(".lab").textContent="○の合計 "+g+"点 / 100"}}));
+  M.insertAdjacentHTML("beforeend","<div class='nav'><span></span><button class='btnp' id='nx2'>次へ ▶</button></div>");
+  const nx=()=>{const old=I;filt();const j=LIST.findIndex(x=>x.id===q.id);I=LIST.length?(j>=0?(j+1)%LIST.length:old%LIST.length):0;draw();scrollTo(0,0)};
+  M.querySelector("#nx").onclick=nx;M.querySelector("#nx2").onclick=nx;
+  M.querySelector("#pv").onclick=()=>{I=(I-1+LIST.length)%LIST.length;draw()};
+}
+document.addEventListener("nkname",()=>D&&build());
+NK.askName().then(load);
+</script></body></html>
