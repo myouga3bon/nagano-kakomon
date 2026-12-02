@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>本番モード｜長野公立入試 R7</title><meta name="theme-color" content="#2c3e66">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=5">
 <style>
 :root{--main:#2c3e66;--dark:#1d2b4d;--pale:#eef1f8;--line:#d3d9ea}
 .timer{position:sticky;top:44px;z-index:8;background:#fffbe6;border-bottom:2px solid #f1d77a;display:flex;align-items:center;justify-content:center;gap:16px;padding:6px}
@@ -46,9 +46,9 @@ function examView(){const s=st(),M=document.getElementById("main");
   D.q.forEach(q=>{if(q.daiHead!==last){last=q.daiHead;M.insertAdjacentHTML("beforeend","<h2 class='sec'>"+NK.esc(q.daiHead)+"</h2>")}
     const el=document.createElement("div");el.className="qcard";
     let h=NK.header(q).replace(/<span class='tag band[^>]*>[^<]*<\/span>/,"").replace(/<span class='rate'>.*?<\/span><\/div>$/,"</div>");
-    if(q.ctx&&D.ctx[q.ctx]&&!seen[q.ctx]){seen[q.ctx]=1;h+="<div class='ctximg'><img loading='lazy' src='"+D.ctx[q.ctx]+"'></div>"}
+    if(q.ctx&&D.ctx[q.ctx]&&!seen[q.ctx]){seen[q.ctx]=1;h+="<div class='ctximg'>"+NK.qbody(D.ctx[q.ctx],"大問の本文")+"</div>"}
     if(q.audio)h+=NK.audioBar(q.audio);
-    h+="<div class='qimg"+(q.vt?" vt":"")+"'><img loading='lazy' src='"+q.img+"'></div>";el.innerHTML=h;NK.bindAudio(el);M.appendChild(el)});
+    h+="<div class='qimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>";el.innerHTML=h;NK.bindAudio(el);M.appendChild(el)});
   M.insertAdjacentHTML("beforeend","<p style='text-align:center'><button class='btnp' id='fin2'>終了して採点へ</button></p>");
   document.getElementById("fin2").onclick=document.getElementById("fin").onclick}
 function confirmFin(){const b=document.getElementById("fin");if(b.dataset.c)return true;b.dataset.c=1;b.textContent="もう一度押すと採点へ";const b2=document.getElementById("fin2");if(b2){b2.dataset.c=1;b2.textContent="もう一度押すと採点へ"}setTimeout(()=>{delete b.dataset.c;b.textContent="終了して採点へ";if(b2){delete b2.dataset.c;b2.textContent="終了して採点へ"}},4000);return false}
@@ -57,7 +57,7 @@ function gradeView(){const s=st(),M=document.getElementById("main"),m=D.meta;
   const done=()=>Object.keys(st().j).length;
   const head=()=>{const sc=score(),bz=b=>{const L=D.q.filter(q=>q.band===b);return L.filter(q=>st().j[q.id]==="o").reduce((a,q)=>a+q.pt,0)+" / "+L.reduce((a,q)=>a+q.pt,0)};
     return "<div class='res'><div>あなたの点数（○をつけた配点の合計）</div><div class='sc'>"+sc+"点</div>"+NK.meter(sc,m.avg,"")+
-     "<div style='font-size:.9rem'>平均点の目安 "+m.avg+"点 → "+(sc>=m.avg?"<b style='color:#3aa55a'>平均点を超えました！</b>":"あと <b style='color:#e0465f'>"+Math.ceil(m.avg-sc)+"点</b>")+"<br>平均点ゾーン "+bz("must")+"点　+10点ゾーン "+bz("plus")+"点　差がつく問題 "+bz("hard")+"点<br>かかった時間 "+fmt((s.end-s.start)/1000)+"　採点 "+done()+" / "+D.q.length+"問</div>"+
+     "<div style='font-size:.9rem'>平均点の目安 "+Math.round(m.avg)+"点 → "+(sc>=m.avg?"<b style='color:#3aa55a'>平均点を超えました！</b>":"あと <b style='color:#e0465f'>"+Math.ceil(m.avg-sc)+"点</b>")+"<br>平均点ゾーン "+bz("must")+"点　+10点ゾーン "+bz("plus")+"点　差がつく問題 "+bz("hard")+"点<br>かかった時間 "+fmt((s.end-s.start)/1000)+"　採点 "+done()+" / "+D.q.length+"問</div>"+
      "<p><button class='btnp' id='saveR'>採点を終えて記録する</button> <button class='btng' id='again'>もう一度解く</button></p></div>"};
   M.innerHTML="<div id='hdres'>"+head()+"</div>";
   const bind=()=>{document.getElementById("saveR").onclick=()=>{const H=NK.ls.get("nkExamHist_"+NK.name(),[]);H.push({subj:m.subj,score:score(),min:(s.end-s.start)/60000,at:Date.now()});NK.ls.set("nkExamHist_"+NK.name(),H.slice(-50));

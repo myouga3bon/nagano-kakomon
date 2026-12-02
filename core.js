@@ -14,7 +14,7 @@ NK.load=function(key){
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="1";
+NK.VER="5";
 /* ---------- 生徒・記録 ---------- */
 NK.name=()=>NK.ls.get("nkName","");
 NK.askName=function(force){
@@ -50,7 +50,7 @@ NK.pull=function(){
 NK.syncMsg=function(t){const e=document.getElementById("sync");if(e){e.textContent=t;clearTimeout(NK._sm);NK._sm=setTimeout(()=>e.textContent="",3000)}};
 window.addEventListener("online",()=>NK.flush());
 /* ---------- 解説の型（mondai-kaisetsu） ---------- */
-const KX_LB={"見る":["miru","ここを見る"],"根拠":["konkyo","根拠"],"解く":["toku","解き方"],"ちがう":["chigau","ほかの選択肢がちがう理由"],"ミス":["miss","よくある間違い"],"覚える":["oboeru","覚える1行"],"確認":["kakunin","念のため確認"]};
+const KX_LB={"見る":["miru","ここを見る"],"根拠":["konkyo","根拠"],"解く":["toku","解き方"],"ちがう":["chigau","ほかの選択肢がちがう理由"],"ミス":["miss","よくある間違い"],"覚える":["oboeru","覚えるワンポイント"],"確認":["kakunin","念のため確認"]};
 function kcol(h){return h.replace(/!!(.+?)!!/g,"<b class='kc-r'>$1</b>").replace(/\^\^(.+?)\^\^/g,"<b class='kc-b'>$1</b>").replace(/==(.+?)==/g,"<mark class='kc-y'>$1</mark>")}
 function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
@@ -59,7 +59,7 @@ function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\
  const parts=t.split(/(?=【(?:見る|根拠|解く|ちがう|ミス|覚える|確認|図)】)/);let h="";
  for(const p of parts){const m=p.match(/^【(見る|根拠|解く|ちがう|ミス|覚える|確認|図)】([\s\S]*)$/);
   if(!m){if(p.trim())h+="<div class='kx-p'>"+kcol(p)+"</div>";continue}
-  const k=m[1],b=m[2].trim();if(!b||k==="図")continue;const [c,lb]=KX_LB[k];let body;
+  const k=m[1],b=m[2].trim();if(!b||k==="図"||k==="ミス")continue;const [c,lb]=KX_LB[k];let body;
   if(k==="解く"){const st=b.split(/\s*▶\s*/).filter(Boolean);body=st.length>1?"<ol>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ol>":kcol(b)}
   else if(k==="ちがう"){h+="<details class='kx-blk kx-chigau'><summary>ほかの選択肢がちがう理由</summary><ul>"+b.split(/\s*▶\s*/).filter(Boolean).map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul></details>";continue}
   else if(k==="覚える"){const ls=b.split(/\s*[／▶]\s*/).filter(Boolean);body=ls.length>1?"<ul class='kx-ob'>"+ls.map(s=>"<li>"+kob(s)+"</li>").join("")+"</ul>":kob(b)}
@@ -67,25 +67,27 @@ function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\
   h+="<div class='kx-blk kx-"+c+"'><span class='kx-lb'>"+lb+"</span>"+body+"</div>"}
  return h}
 /* ---------- 問題カード ---------- */
-NK.pct=r=>r==null?"−":(Math.round(r*10)/10)+"%";
-NK.header=function(q,o){o=o||{};
+NK.pct=r=>r==null?"−":Math.round(r)+"%";
+NK.GCOL=g=>/中1/.test(g)&&!/中2|中3/.test(g)?"g1":/^中2$/.test(g)?"g2":/^中3$/.test(g)?"g3":"g0";
+NK.FIELD=q=>q.subj==="数学"&&q.field==="方程式"?"数と式":q.field;
+NK.header=function(q){
   return "<div class='qh'><span class='no'>"+NK.esc(q.subj)+" 問"+NK.esc(q.no)+"</span>"+(q.muz?"<span class='muz"+(q.muz==="かなりムズ"?" k":"")+"'>"+q.muz+"！</span>":"")+
-   "<span class='tag band "+q.band+"' title='"+NK.BANDTIP[q.band]+"'>"+NK.BAND[q.band]+"</span>"+
-   "<span class='tag unit'>"+NK.esc(q.unit)+"</span><span class='tag'>"+NK.esc(q.grade)+"</span><span class='tag'>"+NK.esc(q.type)+"</span><span class='tag'>"+q.pt+"点</span>"+
-   "<span class='rate'>県の正答率 <b>"+NK.pct(q.rate)+"</b></span></div>"};
+   "<button class='tagbtn'>タグ</button><span class='rate'>県の正答率 <b>"+NK.pct(q.rate)+"</b></span></div>"+
+   "<div class='taglist' hidden><span class='tag band "+q.band+"'>"+NK.BAND[q.band]+"</span><span class='tag "+NK.GCOL(q.grade)+"'>"+NK.esc(q.grade)+"</span><span class='tag'>"+NK.esc(NK.FIELD(q))+"</span><span class='tag unit'>"+NK.esc(q.unit)+"</span><span class='tag'>"+NK.esc(q.type)+"</span><span class='tag'>"+q.pt+"点</span></div>"};
 NK.card=function(q,D,opt){
   opt=Object.assign({},opt||{});if(q.vt)opt.ctxOpen=false;const el=document.createElement("div");el.className="qcard";el.id="c_"+q.id;
   let h=NK.header(q);
-  if(q.ctx&&D.ctx[q.ctx]){h+="<button class='ctxbtn'>"+(opt.ctxOpen?"▲ 大問の本文・図をかくす":"▼ 大問の本文・図を見る")+"</button><div class='ctximg'"+(opt.ctxOpen?"":" hidden")+"><img loading='lazy' src='"+D.ctx[q.ctx]+"' alt='大問の本文'></div>"}
+  if(q.ctx&&D.ctx[q.ctx]){h+="<button class='ctxbtn'>"+(opt.ctxOpen?"▲ 大問の本文・図をかくす":"▼ 大問の本文・図を見る")+"</button><div class='ctximg'"+(opt.ctxOpen?"":" hidden")+">"+NK.qbody(D.ctx[q.ctx],"大問の本文")+"</div>"}
   if(q.audio)h+=NK.audioBar(q.audio);
-  h+="<div class='qimg"+(q.vt?" vt":"")+"'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
-  h+="<div class='btns'><button class='b-ans' data-p='an'>答え</button><button class='b-kx' data-p='kx'>解説</button>";
-  (q.rui||[]).forEach((r,i)=>{h+="<button class='b-rui' data-p='r"+i+"'>類題"+(i+1)+(r.src==="past"?"（過去問）":"")+"</button>"});
+  h+="<div class='qimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>";
+  h+="<div class='btns'><button class='b-ans' data-p='an'>答えと解説</button>";
+  if((q.rui||[]).length)h+="<button class='b-rui' data-p='ru'>類題</button>";
   h+="<span class='sp'></span>";
   if(!opt.noJudge)h+="<span class='judge'><button class='o' data-j='o' title='できた'>○</button><button class='s' data-j='s' title='あやしい'>△</button><button class='x' data-j='x' title='できなかった'>×</button></span>";
   h+="</div><div class='pnls'></div>";el.innerHTML=h;
+  const tb=el.querySelector(".tagbtn");tb.onclick=()=>{const t=el.querySelector(".taglist");t.hidden=!t.hidden;tb.classList.toggle("open",!t.hidden)};
   const cb=el.querySelector(".ctxbtn");if(cb)cb.onclick=()=>{const im=el.querySelector(".ctximg");im.hidden=!im.hidden;cb.textContent=im.hidden?"▼ 大問の本文・図を見る":"▲ 大問の本文・図をかくす"};
-  const order=["an","kx"].concat((q.rui||[]).map((r,i)=>"r"+i));
+  const order=["an","ru"];
   el.querySelectorAll(".btns [data-p]").forEach(b=>b.onclick=()=>{
     const p=b.dataset.p,box=el.querySelector(".pnls");let pn=box.querySelector("[data-k='"+p+"']");
     if(pn){pn.remove();b.classList.remove("open");return}
@@ -96,14 +98,16 @@ NK.card=function(q,D,opt){
   const paint=()=>{const r=NK.getRec(q.id);el.querySelectorAll(".judge button").forEach(b=>b.classList.toggle("on",!!r&&r.r===b.dataset.j))};
   el.querySelectorAll(".judge button").forEach(b=>b.onclick=()=>{const r=NK.getRec(q.id);NK.setRec(q.id,{r:r&&r.r===b.dataset.j?"":b.dataset.j,subj:q.subj,rate:q.rate});paint();opt.onJudge&&opt.onJudge(q)});
   paint();if(opt.bindAudio!==false)NK.bindAudio(el);return el};
+/* 問題の中身：打ち直しHTML（文字列）か画像（data:）か */
+NK.qbody=(v,alt)=>!v?"":/^data:|\.(jpe?g|png)$/.test(v)?"<img loading='lazy' src='"+v+"' alt='"+alt+"'>":"<div class='qtx'>"+v+"</div>";
 NK.panel=function(q,p){
   const d=document.createElement("div");d.dataset.k=p;
-  if(p==="an"){d.className="pnl an";d.innerHTML="<div class='ph'>答え</div><div class='pb'><div class='anslist'>"+q.parts.map(x=>"<span class='chip'>"+(q.parts.length>1?"<b>"+NK.esc(x.l)+"</b>":"")+"<span>"+x.a+"</span><small>"+x.pt+"点・正答率"+x.rate+"%</small></span>").join("")+"</div>"+
-    (q.parts.some(x=>x.miss)?"<div class='missline'>よくある誤答："+q.parts.filter(x=>x.miss).map(x=>NK.esc(x.miss)).join("／")+"</div>":"")+"</div>"}
-  else if(p==="kx"){d.className="pnl";d.innerHTML="<div class='ph'>解説</div><div class='pb'>"+kx(q.kx)+"</div>"}
-  else{const r=q.rui[+p.slice(1)];d.className="pnl ru";
-    d.innerHTML="<div class='ph'>類題"+(+p.slice(1)+1)+"</div><div class='pb'><div class='ruiq'><span class='ruisrc"+(r.src==="past"?" past":"")+"'>"+(r.src==="past"?NK.esc(r.from||"過去問"):"新作")+"</span>"+(r.img?"<div class='ruiimg'><img loading='lazy' src='"+r.img+"'></div>":"")+(q.vt?"<div class='vtq'>"+r.q+"</div>":r.q)+"</div><button class='reveal'>答えと解説を見る</button><div class='ruia' hidden><div class='anslist' style='margin:6px 0'><span class='chip'><span>"+r.a+"</span></span></div>"+kx(r.kx)+"</div></div>";
-    d.querySelector(".reveal").onclick=e=>{const a=d.querySelector(".ruia");a.hidden=!a.hidden;e.target.textContent=a.hidden?"答えと解説を見る":"答えをかくす"}}
+  if(p==="an"){d.className="pnl an";const multi=q.parts.length>1;
+    d.innerHTML="<div class='ph'>答えと解説</div><div class='pb'><div class='anslist'>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b>":"")+"<span>"+x.a+"</span>"+(multi?"<small>"+x.pt+"点・"+NK.pct(x.rate)+"</small>":"")+"</span>").join("")+"</div>"+kx(q.kx)+"</div>"}
+  else{d.className="pnl ru";
+    d.innerHTML="<div class='ph'>類題</div><div class='pb'>"+q.rui.map((r,i)=>"<div class='ruiq'><div class='ruihd'><b>類題"+(i+1)+"</b><span class='ruisrc"+(r.src==="past"?" past":"")+"'>"+(r.src==="past"?NK.esc(r.from||"過去問"):"新作")+"</span></div>"+(r.qh?"<div class='qtx'>"+r.qh+"</div>":r.img?"<div class='ruiimg'><img loading='lazy' src='"+r.img+"'></div>":"")+(q.vt?"<div class='vtq'>"+r.q+"</div>":r.q)+
+      "<button class='reveal'>答えと解説を見る</button><div class='ruia' hidden><div class='anslist' style='margin:6px 0'><span class='chip'><span>"+r.a+"</span></span></div>"+kx(r.kx)+"</div></div>").join("")+"</div>";
+    d.querySelectorAll(".reveal").forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"答えと解説を見る":"答えと解説をかくす"})}
   return d};
 /* ---------- リスニング ---------- */
 NK.audioBar=function(a){return "<div class='listen' data-file='"+a.file+"'><button class='play' data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button>"+a.segs.map(s=>"<button data-t='"+s[1]+"' data-end='"+(s[2]||"")+"'>"+NK.esc(s[0])+"</button>").join("")+"<button data-stop='1'>■</button></div>"};

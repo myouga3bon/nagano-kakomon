@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>長野公立入試 R7｜過去問＆解説</title><meta name="theme-color" content="#dc7aa0">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=5">
 <style>
 .appbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--main);color:#fff;padding:6px 14px;position:sticky;top:0;z-index:10}
 .appname{font-weight:900;font-size:1rem}
@@ -27,10 +27,10 @@ h2.sec{font-size:1.05rem;border-left:6px solid var(--main);background:var(--pale
 <div class="hd"><div><h1 id="ttl">令和7年度 長野県公立高校入試 過去問＆解説</h1><div class="sub" id="ttlsub">後期選抜 学力検査</div></div><span id="logo"></span></div>
 <div class="tabs" id="tabs"><button data-t="all" class="on">問題・解説</button><button data-t="unit">単元別</button><button data-t="line">平均点ライン</button><button data-t="rev">復習<span class="cnt" id="revn">0</span></button><button data-t="adv">対策アドバイス</button></div>
 <main id="main"></main>
-<div class="foot"><button id="openAll">すべての解説を開く</button><button id="closeAll">すべて閉じる</button><button onclick="scrollTo(0,0)">▲ 上へ</button></div>
+<div class="foot"><button id="openAll">すべての答えと解説を開く</button><button id="closeAll">すべて閉じる</button><button onclick="scrollTo(0,0)">▲ 上へ</button></div>
 <script src="core.js" data-page="A_jousai"></script>
 <script>
-let SUB=NK.ls.get("nkSubA","math"),TAB="all",D=null,UNIT=null;
+let SUB=NK.ls.get("nkSubA","math"),TAB="all",D=null,UNIT=null,UV=NK.ls.get("nkUV","g");
 document.getElementById("logo").innerHTML=NK.logo;NK.whoBtn(document.getElementById("who"));
 const sb=document.getElementById("subjbar");
 sb.innerHTML=NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"'>"+n+"</button>").join("");
@@ -46,17 +46,25 @@ function draw(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB));
   const M=document.getElementById("main");M.innerHTML="";if(!D)return;cnt();const m=D.meta;
   document.getElementById("ttl").textContent="令和7年度 長野県公立高校入試 "+m.subj+" 過去問＆解説";
-  document.getElementById("ttlsub").textContent="後期選抜 学力検査　小問"+m.n+"題　県の正答率から出した平均点の目安 "+m.avg+"点";
+  document.getElementById("ttlsub").textContent="小問"+m.n+"題　平均点の目安 "+Math.round(m.avg)+"点";
   if(TAB==="all"){let last="";D.q.forEach(q=>{if(q.daiHead+q.daiTitle!==last){last=q.daiHead+q.daiTitle;const h=document.createElement("h2");h.className="sec";h.textContent=q.daiHead+"　"+q.daiTitle;M.appendChild(h)}M.appendChild(NK.card(q,D,{ctxOpen:false}))})}
   if(TAB==="unit"){const us=[...new Set(D.q.map(q=>q.unit))];if(!UNIT)UNIT=us[0];
-    M.insertAdjacentHTML("beforeend","<h2 class='sec'>単元別に見る</h2><div class='note'>同じ単元の問題だけを並べます。苦手な単元の練習に。かっこ内は問題数。</div>");
-    const c=document.createElement("div");c.className="chips";c.innerHTML=us.map(u=>"<button class='"+(u===UNIT?"on":"")+"'>"+NK.esc(u)+"（"+D.q.filter(q=>q.unit===u).length+"）</button>").join("");
-    c.onclick=e=>{const i=[...c.children].indexOf(e.target);if(i>=0){UNIT=us[i];draw()}};M.appendChild(c);cards(D.q.filter(q=>q.unit===UNIT),M,{ctxOpen:true})}
-  if(TAB==="line"){M.insertAdjacentHTML("beforeend","<h2 class='sec'>平均点ライン</h2><div class='note'>県の正答率が高い順に点数を足していくと、<b>緑の問題を全部取ると平均点（約"+Math.round(m.avg)+"点）</b>に届きます。黄色はさらに+10点、灰色は差がつく問題です。</div>");
+    const gOf=u=>D.q.find(q=>q.unit===u).grade,fOf=u=>NK.FIELD(D.q.find(q=>q.unit===u));
+    const chip=u=>"<button class='uchip "+NK.GCOL(gOf(u))+(u===UNIT?" on":"")+"' data-u='"+NK.esc(u)+"'>"+NK.esc(u)+"（"+D.q.filter(q=>q.unit===u).length+"）</button>";
+    let h="<div class='uview'><button data-v='g' class='"+(UV==="g"?"on":"")+"'>学年別</button><button data-v='f' class='"+(UV==="f"?"on":"")+"'>分野別</button></div>";
+    if(UV==="g"){const gs=[...new Set(us.map(gOf))].sort((a,b)=>(NK.GCOL(a)==="g0")-(NK.GCOL(b)==="g0")||a.localeCompare(b));
+      h+=gs.map(g=>"<div class='ugrp "+NK.GCOL(g)+"'><h3>"+NK.esc(g)+"</h3><div class='chips'>"+us.filter(u=>gOf(u)===g).map(chip).join("")+"</div></div>").join("")}
+    else{const fs=[...new Set(us.map(fOf))];
+      h+="<div class='glegend'><span class='tag g1'>中1</span><span class='tag g2'>中2</span><span class='tag g3'>中3</span><span class='tag g0'>複数学年</span></div>";
+      h+=fs.map(f=>"<div class='ugrp fd'><h3>"+NK.esc(f)+"</h3><div class='chips'>"+us.filter(u=>fOf(u)===f).map(chip).join("")+"</div></div>").join("")}
+    const w=document.createElement("div");w.innerHTML=h;M.appendChild(w);
+    w.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v){UV=b.dataset.v;NK.ls.set("nkUV",UV);draw()}else if(b.dataset.u){UNIT=b.dataset.u;draw()}};
+    M.insertAdjacentHTML("beforeend","<h2 class='sec'>"+NK.esc(UNIT)+"</h2>");cards(D.q.filter(q=>q.unit===UNIT),M,{ctxOpen:true})}
+  if(TAB==="line"){M.insertAdjacentHTML("beforeend","<h2 class='sec'>平均点ライン</h2><div class='note'>緑を全部取ると平均点（約"+Math.round(m.avg)+"点）。</div>");
     ["must","plus","hard"].forEach(b=>{const L=D.q.filter(q=>q.band===b).sort((x,y)=>y.rate-x.rate);const pt=L.reduce((s,q)=>s+q.pt,0);
       M.insertAdjacentHTML("beforeend","<div class='zone "+b+"'><h3>"+NK.BAND[b]+"（"+L.length+"題・"+pt+"点分）</h3><div style='font-size:.85rem'>"+NK.BANDTIP[b]+"</div></div>");cards(L,M,{ctxOpen:true})})}
   if(TAB==="rev"){const R=NK.recs();const L=D.q.filter(q=>R[q.id]&&(R[q.id].r==="x"||R[q.id].r==="s"));
-    M.insertAdjacentHTML("beforeend","<h2 class='sec'>復習</h2><div class='note'>×か△をつけた問題が集まります。できたら○に変えると消えます。記録は名前ごとに保存されます。</div>");
+    M.insertAdjacentHTML("beforeend","<h2 class='sec'>復習</h2><div class='note'>×・△の問題。○にすると消えます。</div>");
     if(!L.length)M.insertAdjacentHTML("beforeend","<p>まだありません。</p>");cards(L,M,{ctxOpen:true})}
   if(TAB==="adv"){const by=b=>D.q.filter(q=>q.band===b);const R=NK.recs();
     const got=D.q.filter(q=>R[q.id]&&R[q.id].r==="o").reduce((s,q)=>s+q.pt,0);
@@ -66,7 +74,7 @@ function draw(){
      "<div class='zone hard'><h3>差がつく問題</h3>"+by("hard").map(q=>"問"+q.no).join("、")+"</div>"+
      "<p>あなたが○をつけた問題の配点合計：<b>"+got+"点</b></p>")}
 }
-document.getElementById("openAll").onclick=()=>document.querySelectorAll(".qcard .b-kx:not(.open)").forEach(b=>b.click());
+document.getElementById("openAll").onclick=()=>document.querySelectorAll(".qcard .b-ans:not(.open)").forEach(b=>b.click());
 document.getElementById("closeAll").onclick=()=>document.querySelectorAll(".qcard .btns button.open").forEach(b=>b.click());
 NK.askName().then(go);
 </script></body></html>
