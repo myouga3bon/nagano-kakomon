@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>デザイン案をくらべる｜長野県公立高校入試 カコモン</title>
+<style>
+body{margin:0;background:#f6f6f4;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222}
+.w{max-width:1150px;margin:0 auto;padding:18px 16px 50px}
+h1{margin:0 0 4px;font-size:1.5rem}.lead{color:#555;margin:0 0 16px;font-size:.92rem}
+.pl{background:#fff;border-radius:16px;padding:14px 16px;margin:14px 0;display:grid;grid-template-columns:260px 1fr;gap:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:8px solid var(--c)}
+.pl h2{margin:0;font-size:1.4rem;color:var(--c)}.pl h2 span{font-size:.95rem;color:#333}
+.pl ul{margin:8px 0;padding-left:1.2em;font-size:.88rem;line-height:1.7}
+.pl a.go{display:inline-block;background:var(--c);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:8px 16px;margin-top:4px}
+.sh{display:flex;gap:10px;align-items:flex-start;overflow-x:auto}
+.sh img{border:1px solid #ddd;border-radius:8px;height:300px;width:auto}
+@media(max-width:760px){.pl{grid-template-columns:1fr}.sh img{height:220px}}
+</style></head><body><div class="w">
+<h1>🎨 デザイン案A〜Eをくらべる</h1>
+<p class="lead">中身（問題・解説・類題・記録）は5案とも同じです。ちがうのは、トップページの並べ方と全体の見た目です。気に入った案の「この案で開く」を押して、実際にさわってみてください。問題ページも、その案の色・形になります。</p>
+<div id="L"></div></div>
+<script>
+const P=[
+["A","タイル3段","#f08a3c","index.html",["年度 → 教科 → やること を上から順にタイルで選ぶ","1ページで全部見えて、選んだところが色で光る","やることタイルに「どんなときに使うか」の説明つき"]],
+["B","1画面ずつ（アプリ風）","#2563eb","top-b.html",["1画面に1つの質問だけ（何年？→どの教科？→何をする？）","ボタンが大きく、文字も大きめ。スマホ・タブレット向き","迷わないが、選び直すときは「もどる」を押す"]],
+["C","一覧表","#1e3a8a","top-c.html",["年度をタブで選び、表（教科×やること）のボタンを1回押すだけ","全部の行き先が1画面で見える。いちばん早い","方眼ノート風。表なので情報が多めに見える"]],
+["D","サイドメニュー","#111827","top-d.html",["左に年度・教科のメニュー、右にその教科の成績と5つのやること","○の数・×△の数・平均点がカードで見える（ダッシュボード）","PC・タブレット横向き向き。スマホでは上にメニュー"]],
+["E","黒板とカード","#2f4f3a","top-e.html",["黒板に5教科のカードが貼ってあり、カードの中のボタンを押すだけ","手書き風の文字で、教室の雰囲気。楽しく見える","年度は黒板の上で選ぶ"]]];
+document.getElementById("L").innerHTML=P.map(([k,n,c,u,pts])=>"<div class='pl' style='--c:"+c+"'><div><h2>案"+k+" <span>"+n+"</span></h2><ul>"+pts.map(p=>"<li>"+p+"</li>").join("")+"</ul><a class='go' href='"+u+"'>この案で開く ▶</a></div><div class='sh'><img src='kurabe/"+k+"_pc.jpg' alt='案"+k+" PC'><img src='kurabe/"+k+"_sp.jpg' alt='案"+k+" スマホ'></div></div>").join("");
+</script></body></html>

@@ -14,7 +14,7 @@ NK.load=function(key){
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="6";
+NK.VER="7";
 /* ---------- 生徒・記録 ---------- */
 NK.name=()=>NK.ls.get("nkName","");
 NK.askName=function(force){
@@ -139,14 +139,17 @@ NK.MODES=[
  {k:"e",icon:"🔁",name:"まちがい直し",col:"#8a5cc2",when:"×と△を解き直したいとき",what:"×と△をつけた問題が集まります。解き直して○にすると、リストから外れます。"}];
 NK.param=function(){const u=new URLSearchParams(location.search);
   let y=u.get("y")||NK.ls.get("nkYear","R7"),s=u.get("s")||NK.ls.get("nkSub","math");
-  if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);return {y,s}};
-NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s;
-NK.top=(y,s)=>"index.html#y="+y+(s?"&s="+s:"");
+  let t=u.get("t")||NK.ls.get("nkTheme","A");if(!NK.THEMES[t])t="A";NK.T=t;
+  if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);NK.ls.set("nkTheme",t);return {y,s,t}};
+NK.THEMES={A:"index.html",B:"top-b.html",C:"top-c.html",D:"top-d.html",E:"top-e.html"};
+NK.T=NK.ls.get("nkTheme","A");
+NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s+"&t="+(NK.T||"A");
+NK.top=(y,s)=>(NK.THEMES[NK.T]||"index.html")+"#y="+y+(s?"&s="+s:"");
 
 /* ---------- ページの枠 ---------- */
 NK.shell=function(o){
   const P=NK.param(),M=NK.MODES.find(x=>x.k===o.mode);let cur=P.s;
-  const el=document.getElementById("shell");
+  const el=document.getElementById("shell");document.body.classList.add("th-"+P.t);if(P.t==="E"&&!document.getElementById("kfont")){const l=document.createElement("link");l.id="kfont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap";document.head.appendChild(l)}
   document.documentElement.style.setProperty("--main",M.col);
   const render=()=>{
    el.innerHTML="<div class='appbar'><a class='back' href='"+NK.top(P.y,o.subj?cur:"")+"'>🏠 トップ</a><span class='crumb'><a href='"+NK.top(P.y)+"'>"+NK.yname(P.y)+"</a> › "+(o.subj?"<a href='"+NK.top(P.y,cur)+"'>"+NK.SICON[cur]+" "+NK.subjName(cur)+"</a>":"全教科")+" › <b>"+M.icon+" "+M.name+"</b></span><span style='flex:1'></span><span class='sync' id='sync'></span><button class='who' id='who'></button></div>"+
@@ -159,3 +162,9 @@ NK.shell=function(o){
 NK.subjName=k=>(NK.SUBJ.find(x=>x[0]===k)||[,""])[1];
 NK.score=D=>{const R=NK.recs();return D.q.filter(q=>R[q.id]&&R[q.id].r==="o").reduce((s,q)=>s+q.pt,0)};
 NK.meter=function(got,avg,lab){return "<div class='meter'><div class='fill' style='width:"+got+"%'></div><div class='mk' style='left:"+avg+"%'><span>平均"+Math.round(avg)+"点</span></div><div class='lab'>"+(lab||"")+got+"点 / 100</div></div>"};
+/* ---------- トップページ用 ---------- */
+NK.PRE={math:"m",eng:"e",sci:"s",soc:"c",jpn:"j"};
+NK.cnt=function(k){const R=NK.recs();let o=0,x=0;for(const id in R)if(id.startsWith("R7"+NK.PRE[k])){if(R[id].r==="o")o++;else if(R[id].r==="x"||R[id].r==="s")x++}return{o,x}};
+NK.topState=function(t){NK.T=t;NK.ls.set("nkTheme",t);const h=new URLSearchParams(location.hash.slice(1));
+  let y=h.get("y")||NK.ls.get("nkYear","R7"),s=h.get("s")||"";if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";
+  return {y,s,save(){NK.ls.set("nkYear",this.y);if(this.s)NK.ls.set("nkSub",this.s);history.replaceState(null,"","#y="+this.y+(this.s?"&s="+this.s:""))}}};
