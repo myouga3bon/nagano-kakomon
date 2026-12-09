@@ -14,7 +14,7 @@ NK.load=function(key){
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="5";
+NK.VER="6";
 /* ---------- 生徒・記録 ---------- */
 NK.name=()=>NK.ls.get("nkName","");
 NK.askName=function(force){
@@ -125,18 +125,37 @@ NK.logo="<span class='logo-sign'><span class='logo-tiles'><span class='t1'>学</
 NK.whoBtn=function(el){const upd=()=>el.textContent="👤 "+(NK.name()||"名前");upd();document.addEventListener("nkname",upd);el.onclick=()=>NK.askName(true)};
 NK.flush();
 
+/* ---------- サイトの構成（年度・教科・モード） ---------- */
+NK.YEARS=[["R8",2026,0],["R7",2025,1],["R6",2024,0],["R5",2023,0],["R4",2022,0],["R3",2021,0],["R2",2020,0],["R1",2019,0]];
+NK.yname=y=>"令和"+y.slice(1)+"年度";
+NK.META={"math": {"avg": 54.3, "n": 31, "adv": "平均点（約54点）は、<b>問1の計算・小問集合</b>と<b>問2のデータの活用</b>、<b>問3の(1)(2)</b>でほぼ届きます。まずは問1を全問正解できるように。問4の(2)(3)や問3の最後は県全体でも正答率が低いので、後回しでかまいません。"}, "eng": {"avg": 51.7, "n": 29, "adv": "平均点（約52点）は<b>リスニング（問1）</b>でまず20点以上を取り、問2の文法・問3問4の内容理解の記号問題を落とさないことで届きます。自由英作文は正答率が低いですが部分点があるので、短くても必ず書きましょう。"}, "sci": {"avg": 52.1, "n": 33, "adv": "平均点（約52点）は、<b>各大問の(1)(2)の基本問題</b>で届きます。用語と実験の手順を正確に。計算（密度・電力・仕事）と、金星の見え方などの作図・思考問題は差がつく問題です。"}, "soc": {"avg": 67.9, "n": 31, "adv": "平均点（約68点）が高い教科です。<b>資料の読み取り問題は正答率が80〜90%台</b>なので確実に。歴史の並べかえ・選挙権の変化・条件作文が差がつきます。年代の順番を年表で覚えましょう。"}, "jpn": {"avg": 53.4, "n": 27, "adv": "平均点（約53点）は、<b>漢字の読み・話し合い（問二）・古典の基本（仮名遣い・内容）</b>で届きます。漢字の誤字訂正（問三）は正答率が低めなので、ここを取ると+10点。記述・作文は無答をなくし、部分点をねらいましょう。"}};
+NK.SCOL={math:"#3b7dd8",eng:"#e0566b",sci:"#2ea36b",soc:"#e08a2c",jpn:"#8a5cc2"};
+NK.SICON={math:"📐",eng:"🔤",sci:"🔬",soc:"🗾",jpn:"📝"};
+NK.MODES=[
+ {k:"a",icon:"📖",name:"問題と解説",col:"#dc7aa0",when:"はじめて解くとき",what:"大問の順に全部の問題がならびます。1問ずつ解いて「答えと解説」ボタンで確かめ、○△×をつけます。"},
+ {k:"b",icon:"🎯",name:"平均点ドリル",col:"#3aa55a",when:"まず平均点を取りたいとき",what:"県の正答率が高い問題から1問ずつ出ます。○をつけると点数メーターがのび、平均点まであと何点かがわかります。"},
+ {k:"c",icon:"🧩",name:"単元でえらぶ",col:"#2f86c8",when:"苦手な単元を練習したいとき",what:"単元のタイルを押すと、その単元の問題だけがならびます。タイルの色は県の正答率、緑のバーは自分の○の割合です。"},
+ {k:"d",icon:"⏱",name:"本番テスト",col:"#2c3e66",when:"時間を計って解きたいとき",what:"「スタート」で50分のタイマーが動きます。答えは紙に書き、終わったら○×をつけて点数を出します。"},
+ {k:"e",icon:"🔁",name:"まちがい直し",col:"#8a5cc2",when:"×と△を解き直したいとき",what:"×と△をつけた問題が集まります。解き直して○にすると、リストから外れます。"}];
+NK.param=function(){const u=new URLSearchParams(location.search);
+  let y=u.get("y")||NK.ls.get("nkYear","R7"),s=u.get("s")||NK.ls.get("nkSub","math");
+  if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);return {y,s}};
+NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s;
+NK.top=(y,s)=>"index.html#y="+y+(s?"&s="+s:"");
+
 /* ---------- ページの枠 ---------- */
 NK.shell=function(o){
+  const P=NK.param(),M=NK.MODES.find(x=>x.k===o.mode);let cur=P.s;
   const el=document.getElementById("shell");
-  el.innerHTML="<div class='appbar'><a class='back' href='index.html'>◀ メニュー</a><span class='appname'>"+o.name+"</span>"+(o.subj?"<span class='subjbar' id='subjbar'></span>":"")+"<span style='flex:1'></span><span class='sync' id='sync'></span><button class='who' id='who'></button></div>"+
-   "<div class='hd'><div><h1 id='ttl'>"+o.title+"</h1><div class='sub' id='ttlsub'>"+(o.sub||"")+"</div></div><span id='logo'></span></div>";
-  document.getElementById("logo").innerHTML=NK.logo;NK.whoBtn(document.getElementById("who"));
-  if(o.subj){const sb=document.getElementById("subjbar");let cur=NK.ls.get(o.key,"math");
-    sb.innerHTML=NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"'>"+n+"</button>").join("");
-    const mark=()=>sb.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
-    sb.onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;NK.ls.set(o.key,k);mark();o.onSubj(k)}};
-    mark();return cur}
-};
+  document.documentElement.style.setProperty("--main",M.col);
+  const render=()=>{
+   el.innerHTML="<div class='appbar'><a class='back' href='"+NK.top(P.y,o.subj?cur:"")+"'>🏠 トップ</a><span class='crumb'><a href='"+NK.top(P.y)+"'>"+NK.yname(P.y)+"</a> › "+(o.subj?"<a href='"+NK.top(P.y,cur)+"'>"+NK.SICON[cur]+" "+NK.subjName(cur)+"</a>":"全教科")+" › <b>"+M.icon+" "+M.name+"</b></span><span style='flex:1'></span><span class='sync' id='sync'></span><button class='who' id='who'></button></div>"+
+   "<nav class='modebar'><span class='mlab'>やること：</span>"+NK.MODES.map(x=>"<a class='"+(x.k===o.mode?"on":"")+"' style='--mc:"+x.col+"' href='"+NK.href(x.k,cur,P.y)+"'><span class='ic'>"+x.icon+"</span>"+x.name+"</a>").join("")+"</nav>"+
+   "<div class='hd'><div class='hdl'><h1 id='ttl'>"+M.icon+" "+M.name+(o.subj?"<span class='hsub'>"+NK.yname(P.y)+"　"+NK.subjName(cur)+"</span>":"")+"</h1><div class='sub' id='ttlsub'></div><div class='how'><b>このページでできること</b>"+M.what+"</div></div>"+
+   (o.subj?"<div class='subjsw'><span>教科をかえる</span>"+NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"' class='"+(k===cur?"on":"")+"' style='--sc:"+NK.SCOL[k]+"'>"+n+"</button>").join("")+"</div>":"")+"</div>";
+   NK.whoBtn(document.getElementById("who"));
+   if(o.subj)el.querySelectorAll(".subjsw button").forEach(b=>b.onclick=()=>{if(b.dataset.k===cur)return;cur=b.dataset.k;NK.ls.set("nkSub",cur);history.replaceState(null,"",NK.href(o.mode,cur,P.y));render();o.onSubj(cur)});
+  };render();return cur};
 NK.subjName=k=>(NK.SUBJ.find(x=>x[0]===k)||[,""])[1];
 NK.score=D=>{const R=NK.recs();return D.q.filter(q=>R[q.id]&&R[q.id].r==="o").reduce((s,q)=>s+q.pt,0)};
 NK.meter=function(got,avg,lab){return "<div class='meter'><div class='fill' style='width:"+got+"%'></div><div class='mk' style='left:"+avg+"%'><span>平均"+Math.round(avg)+"点</span></div><div class='lab'>"+(lab||"")+got+"点 / 100</div></div>"};

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>平均点ドリル｜長野公立入試 R7</title><meta name="theme-color" content="#3aa55a">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=5">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=6">
 <style>
 :root{--main:#3aa55a;--dark:#24813f;--pale:#eef9f0;--line:#cfe9d5}
 .zsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
@@ -21,7 +21,7 @@ label.opt{font-size:.85rem;color:#555;display:inline-flex;gap:6px;align-items:ce
 <script src="core.js" data-page="B_heikin"></script>
 <script>
 let SUB,D=null,Z=NK.ls.get("nkZoneB","must"),I=0,ONLY=NK.ls.get("nkOnlyB",true),LIST=[];
-SUB=NK.shell({name:"平均点ドリル",title:"平均点ドリル",sub:"県の正答率が高い問題から順に。緑を全部取れば平均点",subj:true,key:"nkSubB",onSubj:k=>{SUB=k;load()}});
+SUB=NK.shell({mode:"b",subj:true,onSubj:k=>{SUB=k;load()}});
 function load(){document.getElementById("main").innerHTML="<p>読み込み中…</p>";NK.load(SUB).then(d=>{D=d;I=0;build()})}
 function filt(){const R=NK.recs();LIST=D.q.filter(q=>q.band===Z&&(!ONLY||!(R[q.id]&&R[q.id].r==="o"))).sort((a,b)=>b.rate-a.rate);if(I>=LIST.length)I=0}
 function build(){filt();draw()}

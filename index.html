@@ -1,43 +1,78 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>長野公立入試 R7 演習</title><meta name="theme-color" content="#f08a3c">
-<link rel="stylesheet" href="core.css?v=5">
+<title>長野県公立高校入試 カコモンサイト</title><meta name="theme-color" content="#f08a3c">
+<link rel="stylesheet" href="core.css?v=6">
 <style>
 :root{--main:#f08a3c;--dark:#c8661e;--pale:#fff4ea;--line:#f8dcc4}
 body{background:#fffaf5}
-.top{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+.top{max-width:1000px;margin:0 auto;padding:16px 16px 50px}
 .hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.hdr h1{margin:0;font-size:1.45rem}.hdr .s{color:#667;font-size:.9rem}
-.me{display:flex;gap:10px;align-items:center;margin:14px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;flex-wrap:wrap}
-.me .who{color:var(--dark);border-color:var(--line);font-weight:800}
-.me .st{font-size:.85rem;color:#555}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.pat{display:block;text-decoration:none;color:inherit;border-radius:18px;padding:16px 18px;background:#fff;border:3px solid;position:relative;min-height:150px}
-.pat h2{margin:0 0 6px;font-size:1.2rem}.pat p{margin:0;font-size:.88rem;color:#444}
-.pat .tag{position:absolute;right:12px;top:12px;font-size:.72rem;font-weight:800;color:#fff;border-radius:999px;padding:1px 10px}
-.pat.a{border-color:#f5d8e4}.pat.a h2{color:#c0557f}.pat.a .tag{background:#dc7aa0}
-.pat.b{border-color:#cfe9d5}.pat.b h2{color:#24813f}.pat.b .tag{background:#3aa55a}
-.pat.c{border-color:#cfe3f4}.pat.c h2{color:#1f6aa3}.pat.c .tag{background:#2f86c8}
-.pat.d{border-color:#d3d9ea}.pat.d h2{color:#1d2b4d}.pat.d .tag{background:#2c3e66}
-.pat.e{border-color:#e3d6f3}.pat.e h2{color:#6a3fa3}.pat.e .tag{background:#8a5cc2}
+.hdr h1{margin:0;font-size:1.5rem}.hdr .s{color:#667;font-size:.9rem}
+.me{display:flex;gap:10px;align-items:center;margin:12px 0 4px;font-size:.9rem;flex-wrap:wrap}
+.me .who{color:var(--dark);border:1.5px solid var(--line);font-weight:800;background:#fff}
+.step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
+.step h2{margin:0 0 10px;font-size:1.15rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step h2 .n{background:var(--main);color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+.step h2 .pick{font-size:.9rem;color:var(--dark);background:var(--pale);border-radius:999px;padding:2px 12px}
+.step.dim{opacity:.45;pointer-events:none}
+.tiles{display:grid;gap:10px}
+.yt{grid-template-columns:repeat(auto-fill,minmax(102px,1fr))}
+.yt button{border:2.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font-weight:900;font-size:1.1rem;color:var(--dark)}
+.yt button small{display:block;font-size:.75rem;font-weight:700;color:#889;margin-top:2px}
+.yt button.on{background:var(--main);color:#fff;border-color:var(--main)}.yt button.on small{color:#fff}
+.yt button:disabled{background:#f4f4f5;color:#aab;border-color:#e4e4e7}
+.st{grid-template-columns:repeat(5,1fr)}
+.st button{border:3px solid var(--sc);background:#fff;border-radius:16px;padding:14px 6px 10px;color:var(--sc);font-weight:900;font-size:1.25rem}
+.st button .i{display:block;font-size:1.9rem;line-height:1.2}
+.st button small{display:block;font-size:.75rem;font-weight:700;color:#556;margin-top:4px;line-height:1.4}
+.st button.on{background:var(--sc);color:#fff}.st button.on small{color:#fff}
+.mt{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.mt a{display:flex;gap:12px;text-decoration:none;color:inherit;border:3px solid var(--mc);border-radius:16px;padding:12px 14px;background:#fff;align-items:flex-start}
+.mt a:hover{background:#fafafa}
+.mt a .i{font-size:2rem;line-height:1}
+.mt a b{display:block;font-size:1.15rem;color:var(--mc)}
+.mt a .w{display:inline-block;font-size:.75rem;font-weight:800;color:#fff;background:var(--mc);border-radius:999px;padding:1px 10px;margin:3px 0}
+.mt a p{margin:2px 0 0;font-size:.85rem;color:#444;line-height:1.55}
+.mt a .go{margin-left:auto;align-self:center;font-weight:900;color:var(--mc);font-size:1.3rem}
+.adv{background:var(--pale);border-radius:12px;padding:10px 14px;font-size:.9rem;line-height:1.7;margin-bottom:12px}
+.adv b.h{display:block;color:var(--dark);font-size:.82rem}
 .foot2{margin-top:22px;font-size:.8rem;color:#777;line-height:1.7}
-.who{border:1.5px solid var(--line)}
+@media(max-width:700px){.st{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <div class="top">
-<div class="hdr"><div><h1>長野県公立高校入試 R7 演習</h1><div class="s">令和7年度 後期選抜 学力検査（5教科）　問題・解説・類題</div></div><span id="logo"></span></div>
-<div class="me"><span>いま使っている人：</span><button class="who" id="who"></button><span class="st" id="st"></span><span class="sync" id="sync" style="color:#3aa55a;font-size:.8rem"></span></div>
-<div class="grid">
-<a class="pat a" href="a.html"><span class="tag">A</span><h2>問題・解説（全部）</h2><p>5教科の全小問を大問ごとに。答え・解説・類題をボタンで開きます。単元別・平均点ライン・復習・対策アドバイスのタブつき。</p></a>
-<a class="pat b" href="b.html"><span class="tag">B</span><h2>平均点ドリル</h2><p>県の正答率が高い問題から1問ずつ。緑の「平均点ゾーン」を全部取ると平均点。あと何点かがメーターでわかります。</p></a>
-<a class="pat c" href="c.html"><span class="tag">C</span><h2>単元マップ</h2><p>学年・分野ごとに単元をタイルで表示。色は県の正答率、緑のバーは自分の○の割合。苦手な単元から練習。</p></a>
-<a class="pat d" href="d.html"><span class="tag">D</span><h2>本番モード（50分）</h2><p>タイマーつきで本番どおりに解き、終わったら自己採点。点数を平均点とくらべ、記録を残します。</p></a>
-<a class="pat e" href="e.html"><span class="tag">E</span><h2>まちがい直し</h2><p>×と△をつけた問題を全教科まとめて1問ずつ解き直し。○になったら卒業。まだ解いていない問題から5問も。</p></a>
-</div>
+<div class="hdr"><div><h1>長野県公立高校入試 カコモンサイト</h1><div class="s">後期選抜 学力検査（5教科）　問題・解説・類題・記録</div></div><span id="logo"></span></div>
+<div class="me"><span>使っている人：</span><button class="who" id="who"></button><span id="st"></span><span class="sync" id="sync" style="color:#3aa55a;font-size:.8rem"></span></div>
+
+<section class="step" id="s1"><h2><span class="n">1</span>年度をえらぶ<span class="pick" id="p1"></span></h2><div class="tiles yt" id="yt"></div></section>
+<section class="step" id="s2"><h2><span class="n">2</span>教科をえらぶ<span class="pick" id="p2"></span></h2><div class="tiles st" id="stl"></div></section>
+<section class="step" id="s3"><h2><span class="n">3</span>やることをえらぶ</h2><div id="adv"></div><div class="tiles mt" id="mt"></div>
+<p style="margin:12px 0 0;font-size:.9rem">🔁 全教科まとめて解き直すときは → <a id="eall" href="e.html">まちがい直し（全教科）</a></p></section>
+
 <div class="foot2">・はじめに名前（ニックネームか番号）を入れると、その名前で記録がたまります。ほかの端末でも同じ名前を入れると続きができます。<br>・「県の正答率」「平均点の目安」は長野県教育委員会の解答調査の結果から計算しています。<br>・解説・類題は学習空間 稲里教室のオリジナルです。</div>
 </div>
 <script src="core.js" data-page="index"></script>
 <script>
 document.getElementById("logo").innerHTML=NK.logo;NK.whoBtn(document.getElementById("who"));
-function st(){const R=NK.recs(),v=Object.values(R);document.getElementById("st").textContent=NK.name()?"○ "+v.filter(r=>r.r==="o").length+"問　×△ "+v.filter(r=>r.r==="x"||r.r==="s").length+"問":""}
-document.addEventListener("nkname",st);NK.askName().then(st);
+const h=new URLSearchParams(location.hash.slice(1));
+let Y=h.get("y")||NK.ls.get("nkYear","R7"),S=h.get("s")||"";
+if(!NK.YEARS.some(x=>x[0]===Y&&x[2]))Y="R7";
+function draw(){
+  NK.ls.set("nkYear",Y);if(S)NK.ls.set("nkSub",S);history.replaceState(null,"","#y="+Y+(S?"&s="+S:""));
+  document.getElementById("yt").innerHTML=NK.YEARS.map(([y,ad,ok])=>"<button data-y='"+y+"' class='"+(y===Y?"on":"")+"' "+(ok?"":"disabled")+">"+NK.yname(y).replace("年度","")+"<small>"+ad+"年"+(ok?"":"・準備中")+"</small></button>").join("");
+  document.getElementById("p1").textContent=NK.yname(Y);
+  const R=NK.recs(),okN=k=>Object.keys(R).filter(id=>id.startsWith("R7"+k.charAt(0))&&R[id].r==="o").length;
+  const PRE={math:"m",eng:"e",sci:"s",soc:"c",jpn:"j"};
+  document.getElementById("stl").innerHTML=NK.SUBJ.map(([k,n])=>{const m=NK.META[k],o=Object.keys(R).filter(id=>id.startsWith("R7"+PRE[k])&&R[id].r==="o").length;
+    return "<button data-s='"+k+"' class='"+(k===S?"on":"")+"' style='--sc:"+NK.SCOL[k]+"'><span class='i'>"+NK.SICON[k]+"</span>"+n+"<small>"+m.n+"問・平均"+Math.round(m.avg)+"点<br>○ "+o+"問</small></button>"}).join("");
+  document.getElementById("p2").textContent=S?NK.subjName(S):"";
+  const s3=document.getElementById("s3");s3.classList.toggle("dim",!S);
+  if(S){const m=NK.META[S];
+    document.getElementById("adv").innerHTML="<div class='adv'><b class='h'>"+NK.yname(Y)+" "+NK.subjName(S)+"の対策アドバイス</b>"+m.adv+"</div>";
+    document.getElementById("mt").innerHTML=NK.MODES.map(x=>"<a href='"+NK.href(x.k,S,Y)+"' style='--mc:"+x.col+"'><span class='i'>"+x.icon+"</span><span><b>"+x.name+"</b><span class='w'>"+x.when+"</span><p>"+x.what+"</p></span><span class='go'>▶</span></a>").join("")}
+  else{document.getElementById("adv").innerHTML="";document.getElementById("mt").innerHTML="<p style='color:#889'>先に教科をえらんでください。</p>"}
+}
+document.getElementById("yt").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){Y=b.dataset.y;draw()}};
+document.getElementById("stl").onclick=e=>{const b=e.target.closest("button");if(b){S=b.dataset.s;draw();document.getElementById("s3").scrollIntoView({behavior:"smooth",block:"start"})}};
+function st(){const v=Object.values(NK.recs());document.getElementById("st").textContent=NK.name()?"○ "+v.filter(r=>r.r==="o").length+"問　×△ "+v.filter(r=>r.r==="x"||r.r==="s").length+"問":""}
+document.addEventListener("nkname",()=>{st();draw()});draw();NK.askName().then(()=>{st();draw()});
 </script></body></html>

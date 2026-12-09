@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>単元マップ｜長野公立入試 R7</title><meta name="theme-color" content="#2f86c8">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=5">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=6">
 <style>
 :root{--main:#2f86c8;--dark:#1f6aa3;--pale:#eef6fd;--line:#cfe3f4}
 .gsel{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -24,7 +24,7 @@
 <script src="core.js" data-page="C_unitmap"></script>
 <script>
 let SUB,D=null,G=NK.ls.get("nkGradeC","すべて"),U=null;
-SUB=NK.shell({name:"単元マップ",title:"単元マップ",sub:"学年・分野ごとに単元を見て、苦手な単元から練習",subj:true,key:"nkSubC",onSubj:k=>{SUB=k;load()}});
+SUB=NK.shell({mode:"c",subj:true,onSubj:k=>{SUB=k;load()}});
 function load(){document.getElementById("main").innerHTML="<p>読み込み中…</p>";NK.load(SUB).then(d=>{D=d;U=null;draw()})}
 const bandOf=r=>r>=D.meta.line1?"must":r>=D.meta.line2?"plus":"hard";
 function draw(){

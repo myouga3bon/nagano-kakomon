@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>本番モード｜長野公立入試 R7</title><meta name="theme-color" content="#2c3e66">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=5">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=6">
 <style>
 :root{--main:#2c3e66;--dark:#1d2b4d;--pale:#eef1f8;--line:#d3d9ea}
 .timer{position:sticky;top:44px;z-index:8;background:#fffbe6;border-bottom:2px solid #f1d77a;display:flex;align-items:center;justify-content:center;gap:16px;padding:6px}
@@ -25,7 +25,7 @@
 <script>
 let SUB,D=null,LIM=50*60;
 const K=()=>"nkExam_"+NK.name()+"_"+SUB;
-SUB=NK.shell({name:"本番モード",title:"本番モード（50分）",sub:"時間を計って解き、あとで自己採点。平均点と比べます",subj:true,key:"nkSubD",onSubj:k=>{SUB=k;load()}});
+SUB=NK.shell({mode:"d",subj:true,onSubj:k=>{SUB=k;load()}});
 function st(){return NK.ls.get(K(),null)}function save(s){NK.ls.set(K(),s)}
 function load(){document.getElementById("main").innerHTML="<p>読み込み中…</p>";NK.load(SUB).then(d=>{D=d;route()})}
 function route(){clearInterval(window._tm);document.getElementById("tbar").innerHTML="";const s=st();

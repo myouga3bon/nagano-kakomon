@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>まちがい直し｜長野公立入試 R7</title><meta name="theme-color" content="#8a5cc2">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=5">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=6">
 <style>
 :root{--main:#8a5cc2;--dark:#6a3fa3;--pale:#f5effc;--line:#e3d6f3}
 .cnts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
@@ -23,7 +23,7 @@
 const PRE={m:"math",e:"eng",s:"sci",c:"soc",j:"jpn"};
 const keyOf=id=>PRE[id.charAt(2)];
 let SEL=NK.ls.get("nkSelE",["math","eng","sci","soc","jpn"]),MODE=NK.ls.get("nkModeE","miss"),LIST=[],I=0,ALL={};
-NK.shell({name:"まちがい直し",title:"まちがい直し",sub:"×と△の問題を、全教科まとめて1問ずつ解き直す"});
+NK.shell({mode:"e"});
 const bad=r=>r&&(r.r==="x"||r.r==="s");
 function counts(){const R=NK.recs(),c={};NK.SUBJ.forEach(([k])=>c[k]=0);Object.keys(R).forEach(id=>{if(bad(R[id])&&keyOf(id))c[keyOf(id)]++});return c}
 function need(){const R=NK.recs();if(MODE==="miss")return [...new Set(Object.keys(R).filter(id=>bad(R[id])).map(keyOf))].filter(k=>k&&SEL.includes(k));return SEL}
