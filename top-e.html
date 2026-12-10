@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>長野県公立高校入試 カコモン（案E）</title><meta name="theme-color" content="#2f4f3a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=7">
+<link rel="stylesheet" href="core.css?v=8">
 <style>
 body{margin:0;background:#8b5a2b;font-family:"Klee One",sans-serif}
 .board{max-width:1060px;margin:14px auto;background:#2f4f3a radial-gradient(circle at 30% 20%,#3a5f47,#2a4634);border:14px solid #a0703c;border-radius:10px;padding:18px 20px 30px;color:#f8f8f2;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
@@ -38,7 +38,7 @@ const S=NK.topState("E");document.getElementById("logo").innerHTML=NK.logo;NK.wh
 const ROT=["-1.2deg",".8deg","-.5deg","1.1deg","-.9deg"];
 function draw(){S.save();
  document.getElementById("yr").innerHTML="<span>年度：</span>"+NK.YEARS.map(([y,ad,ok])=>"<button data-y='"+y+"' class='"+(y===S.y?"on":"")+"' "+(ok?"":"disabled")+">"+NK.yname(y).replace("年度","")+"</button>").join("")+"<span style='font-size:.8rem;opacity:.8'>（令和7以外は準備中）</span>";
- document.getElementById("cards").innerHTML=NK.SUBJ.map(([k,n],i)=>{const m=NK.META[k],c=NK.cnt(k);return "<div class='card' style='--sc:"+NK.SCOL[k]+";--r:"+ROT[i]+"'><h2>"+NK.SICON[k]+" "+n+"</h2><div class='meta'>"+NK.yname(S.y)+"・"+m.n+"問・平均"+Math.round(m.avg)+"点　○"+c.o+"問 ×△"+c.x+"問</div><div class='ms'>"+NK.MODES.map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,k,S.y)+"'>"+x.icon+" "+x.name+"</a>").join("")+"</div><details><summary>対策アドバイスを見る</summary>"+m.adv+"</details></div>"}).join("");
+ document.getElementById("cards").innerHTML=NK.SUBJ.map(([k,n],i)=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);return "<div class='card' style='--sc:"+NK.SCOL[k]+";--r:"+ROT[i]+"'><h2>"+NK.SICON[k]+" "+n+"</h2><div class='meta'>"+NK.yname(S.y)+"・"+m.n+"問・平均"+Math.round(m.avg)+"点　○"+c.o+"問 ×△"+c.x+"問</div><div class='ms'>"+NK.MODES.map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,k,S.y)+"'>"+x.icon+" "+x.name+"</a>").join("")+"</div><details><summary>対策アドバイスを見る</summary>"+m.adv+"</details></div>"}).join("");
  document.querySelectorAll("#yr [data-y]").forEach(b=>b.onclick=()=>{S.y=b.dataset.y;draw()})}
 document.addEventListener("nkname",draw);draw();NK.askName().then(draw);
 </script></body></html>

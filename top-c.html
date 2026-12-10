@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>長野県公立高校入試 カコモン（案C）</title><meta name="theme-color" content="#1e3a8a">
-<link rel="stylesheet" href="core.css?v=7">
+<link rel="stylesheet" href="core.css?v=8">
 <style>
 body{margin:0;background:#fbfaf5 linear-gradient(#e8edf5 1px,transparent 1px) 0 0/100% 26px;color:#1f2937}
 .wrap{max-width:1040px;margin:0 auto;padding:18px 16px 50px}
@@ -43,8 +43,8 @@ const S=NK.topState("C");document.getElementById("logo").innerHTML=NK.logo;NK.wh
 function draw(){S.save();
  document.getElementById("yt").innerHTML=NK.YEARS.map(([y,ad,ok])=>"<button data-y='"+y+"' class='"+(y===S.y?"on":"")+"' "+(ok?"":"disabled")+">"+NK.yname(y)+(ok?"":"（準備中）")+"</button>").join("");
  document.getElementById("mx").innerHTML="<thead><tr><th>教科</th>"+NK.MODES.map(x=>"<th>"+x.icon+" "+x.name+"<small>"+x.when+"</small></th>").join("")+"</tr></thead><tbody>"+
-  NK.SUBJ.map(([k,n])=>{const m=NK.META[k],c=NK.cnt(k);return "<tr><th style='color:"+NK.SCOL[k]+"'>"+NK.SICON[k]+" "+n+"<small>"+m.n+"問・平均"+Math.round(m.avg)+"点・○"+c.o+"</small><div class='bar'><i style='width:"+(c.o/m.n*100)+"%'></i></div></th>"+NK.MODES.map(x=>"<td><a style='--mc:"+x.col+"' href='"+NK.href(x.k,k,S.y)+"'>"+x.icon+"<span> "+x.name+"</span></a></td>").join("")+"</tr>"}).join("")+"</tbody>";
- document.getElementById("adv").innerHTML=NK.SUBJ.map(([k,n])=>"<div style='--sc:"+NK.SCOL[k]+"'><b class='h'>"+n+"の対策</b>"+NK.META[k].adv+"</div>").join("");
+  NK.SUBJ.map(([k,n])=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);return "<tr><th style='color:"+NK.SCOL[k]+"'>"+NK.SICON[k]+" "+n+"<small>"+m.n+"問・平均"+Math.round(m.avg)+"点・○"+c.o+"</small><div class='bar'><i style='width:"+(c.o/m.n*100)+"%'></i></div></th>"+NK.MODES.map(x=>"<td><a style='--mc:"+x.col+"' href='"+NK.href(x.k,k,S.y)+"'>"+x.icon+"<span> "+x.name+"</span></a></td>").join("")+"</tr>"}).join("")+"</tbody>";
+ document.getElementById("adv").innerHTML=NK.SUBJ.map(([k,n])=>"<div style='--sc:"+NK.SCOL[k]+"'><b class='h'>"+n+"の対策</b>"+NK.meta(S.y)[k].adv+"</div>").join("");
  document.querySelectorAll("#yt [data-y]").forEach(b=>b.onclick=()=>{S.y=b.dataset.y;draw()})}
 document.addEventListener("nkname",draw);draw();NK.askName().then(draw);
 </script></body></html>

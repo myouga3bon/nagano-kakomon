@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>本番モード｜長野公立入試 R7</title><meta name="theme-color" content="#2c3e66">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=7">
+<title>本番モード｜長野公立入試</title><meta name="theme-color" content="#2c3e66">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=8">
 <style>
 :root{--main:#2c3e66;--dark:#1d2b4d;--pale:#eef1f8;--line:#d3d9ea}
 .timer{position:sticky;top:44px;z-index:8;background:#fffbe6;border-bottom:2px solid #f1d77a;display:flex;align-items:center;justify-content:center;gap:16px;padding:6px}
@@ -31,8 +31,8 @@ function load(){document.getElementById("main").innerHTML="<p>読み込み中…
 function route(){clearInterval(window._tm);document.getElementById("tbar").innerHTML="";const s=st();
   if(!s)startView();else if(!s.end)examView();else gradeView()}
 function startView(){const m=D.meta,H=NK.ls.get("nkExamHist_"+NK.name(),[]).filter(h=>h.subj===m.subj);
-  document.getElementById("ttlsub").textContent="令和7年度 "+m.subj+"　50分・100点";
-  document.getElementById("main").innerHTML="<div class='start'><div class='card'><h2 style='margin:4px 0'>"+m.subj+"　本番モード</h2><ol><li>紙とえんぴつを用意して、<b>答えは紙に</b>書きます。</li><li>「スタート」で50分のタイマーが動きます（画面を閉じても続きます）。</li><li>終わったら「採点へ」。答えを見ながら ○ / × をつけると点数が出ます。</li><li>平均点の目安は <b>"+m.avg+"点</b>（県の正答率から計算）。</li></ol>"+
+  document.getElementById("ttlsub").textContent=NK.yname(NK.Y)+" "+m.subj+"　50分・100点";
+  document.getElementById("main").innerHTML="<div class='start'><div class='card'><h2 style='margin:4px 0'>"+m.subj+"　本番モード</h2><ol><li>紙とえんぴつを用意して、<b>答えは紙に</b>書きます。</li><li>「スタート」で50分のタイマーが動きます（画面を閉じても続きます）。</li><li>終わったら「採点へ」。答えを見ながら ○ / × をつけると点数が出ます。</li><li>平均点の目安は <b>"+m.avg+"点</b>（県の発表・正答率から）。</li></ol>"+
    (m.subj==="英語"?"<p style='font-size:.85rem'>英語は最初にリスニングがあります。問1の「▶ 放送を聞く」を押してください。</p>":"")+
    "<button class='btnp' id='go'>スタート</button></div>"+(H.length?"<div class='hist'><h3>これまでの記録</h3>"+H.map(h=>new Date(h.at).toLocaleDateString()+"　"+h.score+"点（"+Math.round(h.min)+"分）").join("<br>")+"</div>":"")+"</div>";
   document.getElementById("go").onclick=()=>{save({start:Date.now(),j:{}});NK.send({qid:"EXAM_"+SUB,open:"start"});route();scrollTo(0,0)}}

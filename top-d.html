@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>長野県公立高校入試 カコモン（案D）</title><meta name="theme-color" content="#111827">
-<link rel="stylesheet" href="core.css?v=7">
+<link rel="stylesheet" href="core.css?v=8">
 <style>
 body{margin:0;background:#f3f4f6;color:#111827}
 .lay{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
@@ -41,8 +41,8 @@ body{margin:0;background:#f3f4f6;color:#111827}
 const S=NK.topState("D");if(!S.s)S.s=NK.ls.get("nkSub","math");NK.whoBtn(document.getElementById("who"));
 function draw(){S.save();
  document.getElementById("yl").innerHTML=NK.YEARS.map(([y,ad,ok])=>"<button data-y='"+y+"' class='"+(y===S.y?"on":"")+"' "+(ok?"":"disabled")+">"+NK.yname(y)+"<small>"+(ok?"":"準備中")+"</small></button>").join("");
- document.getElementById("sl").innerHTML=NK.SUBJ.map(([k,n])=>"<button data-s='"+k+"' class='"+(k===S.s?"on":"")+"' style='--sc:"+NK.SCOL[k]+"'>"+NK.SICON[k]+" "+n+"<small>○"+NK.cnt(k).o+"</small></button>").join("");
- const k=S.s,m=NK.META[k],c=NK.cnt(k);
+ document.getElementById("sl").innerHTML=NK.SUBJ.map(([k,n])=>"<button data-s='"+k+"' class='"+(k===S.s?"on":"")+"' style='--sc:"+NK.SCOL[k]+"'>"+NK.SICON[k]+" "+n+"<small>○"+NK.cnt(k,S.y).o+"</small></button>").join("");
+ const k=S.s,m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);
  document.getElementById("mn").innerHTML="<div class='big' style='--sc:"+NK.SCOL[k]+"'><span class='i'>"+NK.SICON[k]+"</span><div><small>"+NK.yname(S.y)+" 後期選抜</small><h2 style='color:"+NK.SCOL[k]+"'>"+NK.subjName(k)+"</h2></div><span style='margin-left:auto'>"+NK.logo+"</span></div>"+
   "<div class='stats' style='--sc:"+NK.SCOL[k]+"'><div class='stat'><small>問題数</small><b>"+m.n+"問</b></div><div class='stat'><small>平均点の目安</small><b>"+Math.round(m.avg)+"点</b></div><div class='stat'><small>○をつけた問題</small><b>"+c.o+"問</b><div class='prog'><i style='width:"+(c.o/m.n*100)+"%'></i></div></div><div class='stat'><small>×△（解き直し待ち）</small><b>"+c.x+"問</b></div></div>"+
   "<div class='adv'><b class='h'>対策アドバイス</b>"+m.adv+"</div>"+

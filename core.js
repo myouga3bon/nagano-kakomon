@@ -8,13 +8,15 @@ NK.esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 NK.ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ---------- データ読み込み ---------- */
 NK.loaded={};
-NK.load=function(key){
+NK.Y="R7";
+NK.dkey=(key,y)=>{y=y||NK.Y||"R7";return y==="R7"?key:y+"-"+key};
+NK.load=function(key0){const key=NK.dkey(key0);
   if(window.KK&&window.KK[key])return Promise.resolve(window.KK[key]);
   if(NK.loaded[key])return NK.loaded[key];
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="7";
+NK.VER="8";
 /* ---------- 生徒・記録 ---------- */
 NK.name=()=>NK.ls.get("nkName","");
 NK.askName=function(force){
@@ -126,9 +128,12 @@ NK.whoBtn=function(el){const upd=()=>el.textContent="👤 "+(NK.name()||"名前"
 NK.flush();
 
 /* ---------- サイトの構成（年度・教科・モード） ---------- */
-NK.YEARS=[["R8",2026,0],["R7",2025,1],["R6",2024,0],["R5",2023,0],["R4",2022,0],["R3",2021,0],["R2",2020,0],["R1",2019,0]];
+NK.YEARS=[["R8",2026,0],["R7",2025,1],["R6",2024,1],["R5",2023,0],["R4",2022,0],["R3",2021,0],["R2",2020,0],["R1",2019,0]];
 NK.yname=y=>"令和"+y.slice(1)+"年度";
-NK.META={"math": {"avg": 54.3, "n": 31, "adv": "平均点（約54点）は、<b>問1の計算・小問集合</b>と<b>問2のデータの活用</b>、<b>問3の(1)(2)</b>でほぼ届きます。まずは問1を全問正解できるように。問4の(2)(3)や問3の最後は県全体でも正答率が低いので、後回しでかまいません。"}, "eng": {"avg": 51.7, "n": 29, "adv": "平均点（約52点）は<b>リスニング（問1）</b>でまず20点以上を取り、問2の文法・問3問4の内容理解の記号問題を落とさないことで届きます。自由英作文は正答率が低いですが部分点があるので、短くても必ず書きましょう。"}, "sci": {"avg": 52.1, "n": 33, "adv": "平均点（約52点）は、<b>各大問の(1)(2)の基本問題</b>で届きます。用語と実験の手順を正確に。計算（密度・電力・仕事）と、金星の見え方などの作図・思考問題は差がつく問題です。"}, "soc": {"avg": 67.9, "n": 31, "adv": "平均点（約68点）が高い教科です。<b>資料の読み取り問題は正答率が80〜90%台</b>なので確実に。歴史の並べかえ・選挙権の変化・条件作文が差がつきます。年代の順番を年表で覚えましょう。"}, "jpn": {"avg": 53.4, "n": 27, "adv": "平均点（約53点）は、<b>漢字の読み・話し合い（問二）・古典の基本（仮名遣い・内容）</b>で届きます。漢字の誤字訂正（問三）は正答率が低めなので、ここを取ると+10点。記述・作文は無答をなくし、部分点をねらいましょう。"}};
+NK.METAY={};NK.METAY.R7={"math": {"avg": 54.3, "n": 31, "adv": "平均点（約54点）は、<b>問1の計算・小問集合</b>と<b>問2のデータの活用</b>、<b>問3の(1)(2)</b>でほぼ届きます。まずは問1を全問正解できるように。問4の(2)(3)や問3の最後は県全体でも正答率が低いので、後回しでかまいません。"}, "eng": {"avg": 51.7, "n": 29, "adv": "平均点（約52点）は<b>リスニング（問1）</b>でまず20点以上を取り、問2の文法・問3問4の内容理解の記号問題を落とさないことで届きます。自由英作文は正答率が低いですが部分点があるので、短くても必ず書きましょう。"}, "sci": {"avg": 52.1, "n": 33, "adv": "平均点（約52点）は、<b>各大問の(1)(2)の基本問題</b>で届きます。用語と実験の手順を正確に。計算（密度・電力・仕事）と、金星の見え方などの作図・思考問題は差がつく問題です。"}, "soc": {"avg": 67.9, "n": 31, "adv": "平均点（約68点）が高い教科です。<b>資料の読み取り問題は正答率が80〜90%台</b>なので確実に。歴史の並べかえ・選挙権の変化・条件作文が差がつきます。年代の順番を年表で覚えましょう。"}, "jpn": {"avg": 53.4, "n": 27, "adv": "平均点（約53点）は、<b>漢字の読み・話し合い（問二）・古典の基本（仮名遣い・内容）</b>で届きます。漢字の誤字訂正（問三）は正答率が低めなので、ここを取ると+10点。記述・作文は無答をなくし、部分点をねらいましょう。"}};
+NK.METAY.R6={"math": {"avg": 49.0, "n": 32, "adv": "平均点（約49点）は、<b>問1の小問集合</b>（(4)(6)(9)①以外）と<b>問2Ⅰ(1)</b>、<b>問2Ⅱ(1)</b>、<b>問3Ⅰ(1)</b>、<b>問4(1)(2)①あ</b>でほぼ届きます。問3の後半や問4(3)(4)は県全体でも正答率が10%前後なので、後回しでかまいません。"}, "eng": {"avg": 59.1, "n": 29, "adv": "平均点（約59点）は、<b>リスニング（問1）</b>の(1)〜(3)で15点以上、<b>問2Ⅰ(1)・Ⅱ(1)</b>、<b>問3の(1)(3)(4)</b>などの記号問題を落とさないことで届きます。英作文（問2Ⅰ(2)(3)・問3(6)）は正答率が低めですが、主語を補う・for ～ing などの基本を押さえれば部分点も取れます。"}, "sci": {"avg": 49.2, "n": 35, "adv": "平均点（49.2点）は、<b>用語・基本の選択問題</b>（根毛、デンプン、生態系、堆積、火山岩、寒冷前線、水素の性質など）と、<b>問2Ⅰ(2)(4)・問3Ⅰ(3)・問4Ⅱ(1)</b>でほぼ届きます。問1は正答率データがないため、どれも「落とせない問題」として扱っています。電気分解の気体の計算やグラフ、力の作図は差がつく問題です。"}, "soc": {"avg": 61.7, "n": 35, "adv": "平均点（61.7点）が高い教科です。<b>資料の読み取り問題は正答率が80〜90%台</b>のものが多いので確実に。鎌倉時代のできごと・高度経済成長期・共助・法律ができるまで・観光の提案の記述は差がつく問題です。年代の順と、公民の用語（社会保険＝共助、金融政策など）を正確に覚えましょう。"}, "jpn": {"avg": 54.9, "n": 27, "adv": "平均点（54.9点）は、<b>漢字の読み・話し合い（問二(1)(2)）・古文の仮名遣い・慣用句や心情の選択問題</b>で届きます。誤字訂正（問三）は正答率が3割台なので、ここを取ると+6点。作文・記述は無答をなくし、部分点をねらいましょう。"}};
+NK.meta=y=>NK.METAY[y||NK.Y]||NK.METAY.R7;
+NK.META=NK.METAY.R7;
 NK.SCOL={math:"#3b7dd8",eng:"#e0566b",sci:"#2ea36b",soc:"#e08a2c",jpn:"#8a5cc2"};
 NK.SICON={math:"📐",eng:"🔤",sci:"🔬",soc:"🗾",jpn:"📝"};
 NK.MODES=[
@@ -140,7 +145,7 @@ NK.MODES=[
 NK.param=function(){const u=new URLSearchParams(location.search);
   let y=u.get("y")||NK.ls.get("nkYear","R7"),s=u.get("s")||NK.ls.get("nkSub","math");
   let t=u.get("t")||NK.ls.get("nkTheme","A");if(!NK.THEMES[t])t="A";NK.T=t;
-  if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);NK.ls.set("nkTheme",t);return {y,s,t}};
+  if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";NK.Y=y;if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);NK.ls.set("nkTheme",t);return {y,s,t}};
 NK.THEMES={A:"index.html",B:"top-b.html",C:"top-c.html",D:"top-d.html",E:"top-e.html"};
 NK.T=NK.ls.get("nkTheme","A");
 NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s+"&t="+(NK.T||"A");
@@ -164,7 +169,7 @@ NK.score=D=>{const R=NK.recs();return D.q.filter(q=>R[q.id]&&R[q.id].r==="o").re
 NK.meter=function(got,avg,lab){return "<div class='meter'><div class='fill' style='width:"+got+"%'></div><div class='mk' style='left:"+avg+"%'><span>平均"+Math.round(avg)+"点</span></div><div class='lab'>"+(lab||"")+got+"点 / 100</div></div>"};
 /* ---------- トップページ用 ---------- */
 NK.PRE={math:"m",eng:"e",sci:"s",soc:"c",jpn:"j"};
-NK.cnt=function(k){const R=NK.recs();let o=0,x=0;for(const id in R)if(id.startsWith("R7"+NK.PRE[k])){if(R[id].r==="o")o++;else if(R[id].r==="x"||R[id].r==="s")x++}return{o,x}};
+NK.cnt=function(k,y){const R=NK.recs();let o=0,x=0;for(const id in R)if(id.startsWith((y||NK.Y)+NK.PRE[k])){if(R[id].r==="o")o++;else if(R[id].r==="x"||R[id].r==="s")x++}return{o,x}};
 NK.topState=function(t){NK.T=t;NK.ls.set("nkTheme",t);const h=new URLSearchParams(location.hash.slice(1));
-  let y=h.get("y")||NK.ls.get("nkYear","R7"),s=h.get("s")||"";if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";
-  return {y,s,save(){NK.ls.set("nkYear",this.y);if(this.s)NK.ls.set("nkSub",this.s);history.replaceState(null,"","#y="+this.y+(this.s?"&s="+this.s:""))}}};
+  let y=h.get("y")||NK.ls.get("nkYear","R7"),s=h.get("s")||"";if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";NK.Y=y;
+  return {y,s,save(){NK.Y=this.y;NK.ls.set("nkYear",this.y);if(this.s)NK.ls.set("nkSub",this.s);history.replaceState(null,"","#y="+this.y+(this.s?"&s="+this.s:""))}}};

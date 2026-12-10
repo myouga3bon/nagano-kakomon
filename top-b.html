@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>長野県公立高校入試 カコモン（案B）</title><meta name="theme-color" content="#2563eb">
-<link rel="stylesheet" href="core.css?v=7">
+<link rel="stylesheet" href="core.css?v=8">
 <style>
 body{background:#f5f8ff;color:#0f172a;font-size:17px;margin:0}
 .wrap{max-width:720px;margin:0 auto;padding:16px 18px 60px;min-height:100vh;display:flex;flex-direction:column}
@@ -39,9 +39,9 @@ document.getElementById("logo").innerHTML=NK.logo;NK.whoBtn(document.getElementB
 function draw(){S.save();[1,2,3].forEach(i=>document.getElementById("d"+i).classList.toggle("on",i<=step));const V=document.getElementById("v");
  if(step===1){V.innerHTML="<div class='stepn'>ステップ 1 / 3</div><h1>何年の問題を解く？</h1><p class='lead'>年度をえらんでください。</p><div class='list yg'>"+NK.YEARS.map(([y,ad,ok])=>"<button data-y='"+y+"' "+(ok?"":"disabled")+">"+NK.yname(y).replace("年度","")+"<small>"+ad+"年"+(ok?"":"・準備中")+"</small></button>").join("")+"</div>";
   V.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{S.y=b.dataset.y;step=2;draw()})}
- if(step===2){V.innerHTML="<div class='stepn'>ステップ 2 / 3　"+NK.yname(S.y)+"</div><h1>どの教科？</h1><p class='lead'>教科をえらんでください。</p><div class='list'>"+NK.SUBJ.map(([k,n])=>{const m=NK.META[k],c=NK.cnt(k);return "<button data-s='"+k+"'><span class='i'>"+NK.SICON[k]+"</span><span>"+n+"<small>"+m.n+"問・平均"+Math.round(m.avg)+"点　○"+c.o+"問・×△"+c.x+"問</small></span><span class='ar'>›</span></button>"}).join("")+"</div><button class='back' id='bk'>‹ 年度にもどる</button>";
+ if(step===2){V.innerHTML="<div class='stepn'>ステップ 2 / 3　"+NK.yname(S.y)+"</div><h1>どの教科？</h1><p class='lead'>教科をえらんでください。</p><div class='list'>"+NK.SUBJ.map(([k,n])=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);return "<button data-s='"+k+"'><span class='i'>"+NK.SICON[k]+"</span><span>"+n+"<small>"+m.n+"問・平均"+Math.round(m.avg)+"点　○"+c.o+"問・×△"+c.x+"問</small></span><span class='ar'>›</span></button>"}).join("")+"</div><button class='back' id='bk'>‹ 年度にもどる</button>";
   V.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.s=b.dataset.s;step=3;draw()});V.querySelector("#bk").onclick=()=>{step=1;draw()}}
- if(step===3){V.innerHTML="<div class='stepn'>ステップ 3 / 3　"+NK.yname(S.y)+"・"+NK.subjName(S.s)+"</div><h1>何をする？</h1><div class='adv'>"+NK.META[S.s].adv+"</div><div class='list'>"+NK.MODES.map(x=>"<button data-m='"+x.k+"'><span class='i'>"+x.icon+"</span><span>"+x.name+"<small>"+x.when+"</small></span><span class='ar'>›</span></button>").join("")+"</div><button class='back' id='bk'>‹ 教科にもどる</button>";
+ if(step===3){V.innerHTML="<div class='stepn'>ステップ 3 / 3　"+NK.yname(S.y)+"・"+NK.subjName(S.s)+"</div><h1>何をする？</h1><div class='adv'>"+NK.meta(S.y)[S.s].adv+"</div><div class='list'>"+NK.MODES.map(x=>"<button data-m='"+x.k+"'><span class='i'>"+x.icon+"</span><span>"+x.name+"<small>"+x.when+"</small></span><span class='ar'>›</span></button>").join("")+"</div><button class='back' id='bk'>‹ 教科にもどる</button>";
   V.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>location.href=NK.href(b.dataset.m,S.s,S.y));V.querySelector("#bk").onclick=()=>{S.s="";step=2;draw()}}
  scrollTo(0,0)}
 document.addEventListener("nkname",draw);draw();NK.askName().then(draw);

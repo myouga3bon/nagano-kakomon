@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>長野県公立高校入試 カコモンサイト</title><meta name="theme-color" content="#f08a3c">
-<link rel="stylesheet" href="core.css?v=7">
+<link rel="stylesheet" href="core.css?v=8">
 <style>
 :root{--main:#f08a3c;--dark:#c8661e;--pale:#fff4ea;--line:#f8dcc4}
 body{background:#fffaf5}
@@ -59,16 +59,16 @@ const h=new URLSearchParams(location.hash.slice(1));
 let Y=h.get("y")||NK.ls.get("nkYear","R7"),S=h.get("s")||"";
 if(!NK.YEARS.some(x=>x[0]===Y&&x[2]))Y="R7";
 function draw(){
-  NK.ls.set("nkYear",Y);if(S)NK.ls.set("nkSub",S);history.replaceState(null,"","#y="+Y+(S?"&s="+S:""));
+  NK.Y=Y;NK.ls.set("nkYear",Y);if(S)NK.ls.set("nkSub",S);history.replaceState(null,"","#y="+Y+(S?"&s="+S:""));
   document.getElementById("yt").innerHTML=NK.YEARS.map(([y,ad,ok])=>"<button data-y='"+y+"' class='"+(y===Y?"on":"")+"' "+(ok?"":"disabled")+">"+NK.yname(y).replace("年度","")+"<small>"+ad+"年"+(ok?"":"・準備中")+"</small></button>").join("");
   document.getElementById("p1").textContent=NK.yname(Y);
   const R=NK.recs(),okN=k=>Object.keys(R).filter(id=>id.startsWith("R7"+k.charAt(0))&&R[id].r==="o").length;
   const PRE={math:"m",eng:"e",sci:"s",soc:"c",jpn:"j"};
-  document.getElementById("stl").innerHTML=NK.SUBJ.map(([k,n])=>{const m=NK.META[k],o=Object.keys(R).filter(id=>id.startsWith("R7"+PRE[k])&&R[id].r==="o").length;
+  document.getElementById("stl").innerHTML=NK.SUBJ.map(([k,n])=>{const m=NK.meta(Y)[k],o=Object.keys(R).filter(id=>id.startsWith(Y+PRE[k])&&R[id].r==="o").length;
     return "<button data-s='"+k+"' class='"+(k===S?"on":"")+"' style='--sc:"+NK.SCOL[k]+"'><span class='i'>"+NK.SICON[k]+"</span>"+n+"<small>"+m.n+"問・平均"+Math.round(m.avg)+"点<br>○ "+o+"問</small></button>"}).join("");
   document.getElementById("p2").textContent=S?NK.subjName(S):"";
   const s3=document.getElementById("s3");s3.classList.toggle("dim",!S);
-  if(S){const m=NK.META[S];
+  if(S){const m=NK.meta(Y)[S];
     document.getElementById("adv").innerHTML="<div class='adv'><b class='h'>"+NK.yname(Y)+" "+NK.subjName(S)+"の対策アドバイス</b>"+m.adv+"</div>";
     document.getElementById("mt").innerHTML=NK.MODES.map(x=>"<a href='"+NK.href(x.k,S,Y)+"' style='--mc:"+x.col+"'><span class='i'>"+x.icon+"</span><span><b>"+x.name+"</b><span class='w'>"+x.when+"</span><p>"+x.what+"</p></span><span class='go'>▶</span></a>").join("")}
   else{document.getElementById("adv").innerHTML="";document.getElementById("mt").innerHTML="<p style='color:#889'>先に教科をえらんでください。</p>"}
