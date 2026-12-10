@@ -16,7 +16,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="14";
+NK.VER="15";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -56,7 +56,7 @@ NK.syncMsg=function(t){const e=document.getElementById("sync");if(e){e.textConte
 window.addEventListener("online",()=>NK.flush());
 /* ---------- 解説の型（mondai-kaisetsu） ---------- */
 const KX_LB={"見る":["miru","ここを見る"],"根拠":["miru","ここを見る"],"解く":["toku","解き方"],"ちがう":["chigau","ほかの選択肢がちがう理由"],"ミス":["miss","よくある間違い"],"覚える":["oboeru","覚えるワンポイント"],"確認":["kakunin","念のため確認"],"訳":["yaku","日本語訳"],"文法":["oboeru","文法・覚えるポイント"]};
-function kcol(h){return h.replace(/!!(.+?)!!/g,"<b class='kc-r'>$1</b>").replace(/\^\^(.+?)\^\^/g,"<b class='kc-b'>$1</b>").replace(/==(.+?)==/g,"<mark class='kc-y'>$1</mark>")}
+function kcol(h){return h.replace(/!!([\s\S]+?)!!/g,"<b class='kc-r'>$1</b>").replace(/\^\^([\s\S]+?)\^\^/g,"<b class='kc-b'>$1</b>").replace(/==(.+?)==/g,"<mark class='kc-y'>$1</mark>")}
 function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
 NK.kx=t=>kx(t);

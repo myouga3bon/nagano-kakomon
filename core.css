@@ -335,3 +335,6 @@ body.th-E{background:#f4efe3}
 .dsec h2.sec,.dsec h2.dai{border-left:0;background:color-mix(in srgb,var(--dc,#e889a8) 20%,#fff);color:#333;border-radius:8px;margin:14px 0 8px;padding:6px 12px}
 .dsec>h2:first-child{margin-top:4px}
 .jump a[style],.dnav a[style]{border-color:color-mix(in srgb,var(--dc) 60%,#fff);background:color-mix(in srgb,var(--dc) 12%,#fff);color:#333}
+/* v15 平均点ゾーン＝ピンクで目立たせる */
+.band.must,.tag.band.must{background:#ec6f9c;color:#fff;border-color:#d75488}
+.zone.must{background:#fde3ee}
