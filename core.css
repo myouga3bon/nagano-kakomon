@@ -1,4 +1,4 @@
-:root{--main:#dc7aa0;--dark:#c0557f;--pale:#fef3f7;--line:#f5d8e4;--blue:#2a6f9e;--ink:#231815;--sub:#667}
+:root{--main:#b07a8f;--dark:#8e5a6e;--pale:#faf5f7;--line:#ecdbe2;--blue:#2a6f9e;--ink:#231815;--sub:#667}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 button{font:inherit;cursor:pointer}
@@ -278,3 +278,24 @@ body.th-E{background:#f4efe3}
 .kx-yaku{background:#f2faf2;border-left:5px solid #43a047}.kx-yaku .kx-lb{background:#43a047}.kx-yl{list-style:none;margin:2px 0 0;padding:0}.kx-yl li{margin:3px 0;padding-left:1em;text-indent:-1em}.kx-yl li::before{content:'・';color:#43a047}
 .kx-bunpo{background:#f6f2fd;border-left:5px solid #7e57c2}.kx-bunpo .kx-lb{background:#7e57c2}
 .easysw{display:inline-flex;margin-left:10px;border:2px solid #16a34a;border-radius:999px;overflow:hidden;vertical-align:middle}.easysw button{border:0;background:#fff;color:#16a34a;font-weight:800;font-size:.85rem;padding:3px 12px;cursor:pointer}.easysw button.on{background:#16a34a;color:#fff}
+/* ---- v11 落ち着いた色 ---- */
+.kc-r{color:#a8463f}.kc-b{color:#3d5f86}.kc-y{background:linear-gradient(transparent 50%,#f3e7b3 50%)}
+.kx-miru{background:#f4f7fa;border-left-color:#8ea6bf}.kx-miru .kx-lb{background:#6f8aa6}
+.kx-toku{background:#f8f8f6;border-left-color:#b0b0aa}.kx-toku .kx-lb{background:#8a8a84}
+.kx-chigau{background:#faf5f4;border-left-color:#c9a09b}.kx-chigau summary{color:#94544e;border-color:#c9a09b}.kx-chigau[open] summary{background:#b8827c;color:#fff}.kx-chigau li::before{color:#b8827c}
+.kx-oboeru{background:#fbf9f0;border-color:#ddd0a0}.kx-oboeru .kx-lb{background:#a8935a}
+.kx-ob li{border-color:#ddd0a0}.kx-obk{color:#7a6a3a}.kx-ar{color:#a8935a}
+.kx-yaku{background:#f4f8f4;border-left-color:#8fb093}.kx-yaku .kx-lb{background:#6f9475}.kx-yl li::before{color:#6f9475}
+.kx-bunpo{background:#f6f4f9;border-left-color:#a89bc0}.kx-bunpo .kx-lb{background:#8a7ca6}
+.kx-bp{margin:2px 0 6px;padding:4px 8px;background:#fff;border-radius:8px;border:1.5px solid #e6dcb8}
+.kx-kakunin .kx-lb{background:#9a9a94}
+.muz{border-color:#5f8f6b;color:#5f8f6b}.muz.k{background:#5f8f6b;color:#fff}
+.easysw{border-color:#6f9475}.easysw button{color:#4f7456}.easysw button.on{background:#6f9475;color:#fff}
+.band.must{background:#eef5ef;color:#4f7456;border-color:#bcd3c0}.band.plus{background:#faf5e6;color:#8a7040;border-color:#e3d3a6}
+.btns .b-ans{background:#faf6ea;border-color:#e3d6ae;color:#6b5a30}.btns .b-rui{background:#f1f5f9;border-color:#c9d6e2;color:#3d5f86}
+.chip{border-color:#e3d6ae;background:#fdfbf5}.chip b{color:#8a7040}
+/* 同じ年度の教科バー */
+.subjbar2{display:flex;gap:6px;align-items:center;padding:6px 12px;background:#f7f6f2;border-bottom:1px solid #e5e2da;overflow-x:auto}
+.subjbar2 .sl{font-size:.8rem;font-weight:800;color:#666;white-space:nowrap}
+.subjbar2 button{border:2px solid var(--sc);color:var(--sc);background:#fff;border-radius:10px;padding:6px 14px;font-weight:900;font-size:.95rem;white-space:nowrap;cursor:pointer}
+.subjbar2 button.on{background:var(--sc);color:#fff}
