@@ -16,7 +16,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="8";
+NK.VER="9";
 /* ---------- 生徒・記録 ---------- */
 NK.name=()=>NK.ls.get("nkName","");
 NK.askName=function(force){
@@ -56,6 +56,7 @@ const KX_LB={"見る":["miru","ここを見る"],"根拠":["konkyo","根拠"],"�
 function kcol(h){return h.replace(/!!(.+?)!!/g,"<b class='kc-r'>$1</b>").replace(/\^\^(.+?)\^\^/g,"<b class='kc-b'>$1</b>").replace(/==(.+?)==/g,"<mark class='kc-y'>$1</mark>")}
 function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
+NK.kx=t=>kx(t);
 function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\s*/,"");
  if(t.indexOf("【")<0)return "<div class='kx-p'>"+kcol(t)+"</div>";
  const parts=t.split(/(?=【(?:見る|根拠|解く|ちがう|ミス|覚える|確認|図)】)/);let h="";
@@ -137,6 +138,7 @@ NK.META=NK.METAY.R7;
 NK.SCOL={math:"#3b7dd8",eng:"#e0566b",sci:"#2ea36b",soc:"#e08a2c",jpn:"#8a5cc2"};
 NK.SICON={math:"📐",eng:"🔤",sci:"🔬",soc:"🗾",jpn:"📝"};
 NK.MODES=[
+ {k:"k",icon:"💡",name:"解説のみ",col:"#c2410c",when:"解き方を読んで理解したいとき",what:"問題は出さずに、解説だけを大問の順にならべます。何を聞かれているか・答え・図・解き方・覚えるワンポイントを読んで理解します。"},
  {k:"a",icon:"📖",name:"問題と解説",col:"#dc7aa0",when:"はじめて解くとき",what:"大問の順に全部の問題がならびます。1問ずつ解いて「答えと解説」ボタンで確かめ、○△×をつけます。"},
  {k:"b",icon:"🎯",name:"平均点ドリル",col:"#3aa55a",when:"まず平均点を取りたいとき",what:"県の正答率が高い問題から1問ずつ出ます。○をつけると点数メーターがのび、平均点まであと何点かがわかります。"},
  {k:"c",icon:"🧩",name:"単元でえらぶ",col:"#2f86c8",when:"苦手な単元を練習したいとき",what:"単元のタイルを押すと、その単元の問題だけがならびます。タイルの色は県の正答率、緑のバーは自分の○の割合です。"},
@@ -144,11 +146,11 @@ NK.MODES=[
  {k:"e",icon:"🔁",name:"まちがい直し",col:"#8a5cc2",when:"×と△を解き直したいとき",what:"×と△をつけた問題が集まります。解き直して○にすると、リストから外れます。"}];
 NK.param=function(){const u=new URLSearchParams(location.search);
   let y=u.get("y")||NK.ls.get("nkYear","R7"),s=u.get("s")||NK.ls.get("nkSub","math");
-  let t=u.get("t")||NK.ls.get("nkTheme","A");if(!NK.THEMES[t])t="A";NK.T=t;
+  let t=u.get("t")||NK.ls.get("nkTheme","C");if(!NK.THEMES[t])t="C";NK.T=t;
   if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";NK.Y=y;if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);NK.ls.set("nkTheme",t);return {y,s,t}};
-NK.THEMES={A:"index.html",B:"top-b.html",C:"top-c.html",D:"top-d.html",E:"top-e.html"};
-NK.T=NK.ls.get("nkTheme","A");
-NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s+"&t="+(NK.T||"A");
+NK.THEMES={A:"top-a.html",B:"top-b.html",C:"index.html",D:"top-d.html",E:"top-e.html"};
+NK.T=NK.ls.get("nkTheme","C");
+NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s+"&t="+(NK.T||"C");
 NK.top=(y,s)=>(NK.THEMES[NK.T]||"index.html")+"#y="+y+(s?"&s="+s:"");
 
 /* ---------- ページの枠 ---------- */
