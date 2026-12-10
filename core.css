@@ -329,3 +329,9 @@ body.th-E{background:#f4efe3}
 .pnl .ph,.pnl.an .ph{background:#fdf3f7;color:#c4587e}.pnl.ru .ph{background:#eef6fd;color:#3a7bb5}
 .btns .b-ans.open{background:#f6c9d8;color:#8e3358}.btns .b-rui.open{background:#bcdcf3;color:#245d92}
 .sync{color:#5b7fa3;opacity:1}
+
+/* v14 大問ごとの色バー */
+.dsec{border-left:8px solid var(--dc,#e889a8);padding:2px 0 6px 12px;margin:22px 0;border-radius:4px 0 0 4px;background:linear-gradient(90deg,color-mix(in srgb,var(--dc,#e889a8) 7%,#fff),transparent 140px)}
+.dsec h2.sec,.dsec h2.dai{border-left:0;background:color-mix(in srgb,var(--dc,#e889a8) 20%,#fff);color:#333;border-radius:8px;margin:14px 0 8px;padding:6px 12px}
+.dsec>h2:first-child{margin-top:4px}
+.jump a[style],.dnav a[style]{border-color:color-mix(in srgb,var(--dc) 60%,#fff);background:color-mix(in srgb,var(--dc) 12%,#fff);color:#333}
