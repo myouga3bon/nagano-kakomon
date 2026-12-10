@@ -299,3 +299,33 @@ body.th-E{background:#f4efe3}
 .subjbar2 .sl{font-size:.8rem;font-weight:800;color:#666;white-space:nowrap}
 .subjbar2 button{border:2px solid var(--sc);color:var(--sc);background:#fff;border-radius:10px;padding:6px 14px;font-weight:900;font-size:.95rem;white-space:nowrap;cursor:pointer}
 .subjbar2 button.on{background:var(--sc);color:#fff}
+/* ---- v12 明るいパステル（うすいピンク・水色・グレー、ときどき緑・オレンジ） ---- */
+:root{--main:#e58fae;--dark:#c4587e;--pale:#fdf3f7;--line:#f6d3e0}
+.appbar,.th-C .appbar{background:#e6f2fb!important;color:#2f5f8f;border-bottom:2px solid #bcdcf3}
+.appbar .back,.th-C .appbar .back{color:#2f5f8f;background:#fff;border-color:#9fcbef}
+.appbar .crumb a{color:#2f5f8f}.appbar .who,.th-C .appbar .who{color:#2f5f8f;border-color:#9fcbef;background:#fff}
+.modebar,.th-C .modebar{background:#fff;border-bottom:2px solid #f6d3e0}
+.modebar a{color:#555;border-color:var(--mc);background:#fff}
+.modebar a.on{background:color-mix(in srgb,var(--mc) 22%,#fff);color:#333;border-color:var(--mc)}
+.subjbar2{background:#f6f8fa;border-bottom:1px solid #e3e7ec}
+.subjbar2 button{color:#444;border-color:var(--sc);background:#fff}
+.subjbar2 button.on{background:color-mix(in srgb,var(--sc) 25%,#fff);color:#333}
+.hd,.th-C .hd{background:#fdf3f7;border-bottom:2px solid #f6d3e0}
+.kx-lb{color:#333}
+.kx-miru{background:#eef6fd;border-left-color:#9fcbef}.kx-miru .kx-lb{background:#cfe6f8;color:#2f5f8f}
+.kx-toku{background:#f6f7f8;border-left-color:#d5d9de}.kx-toku .kx-lb{background:#e3e6ea;color:#555}
+.kx-yaku{background:#eff9f2;border-left-color:#a9dcb8}.kx-yaku .kx-lb{background:#cdeed7;color:#2f7a48}.kx-yl li::before{color:#5cba7d}
+.kx-oboeru{background:#fff6ea;border-color:#f6cf9c}.kx-oboeru .kx-lb{background:#fde2bf;color:#a35d14}
+.kx-ob li{border-color:#f6cf9c}.kx-obk{color:#a35d14}.kx-ar{color:#e59a4a}.kx-bp{border-color:#f6cf9c}
+.kx-bunpo{background:#f5f1fc;border-left-color:#cdbdf0}.kx-bunpo .kx-lb{background:#e4dbf7;color:#5b45a0}
+.kx-chigau{background:#fdf2f6;border-left-color:#f2bfd1}.kx-chigau summary{color:#c4587e;border-color:#f2bfd1;background:#fff}.kx-chigau[open] summary{background:#f9d7e3;color:#8f3558}.kx-chigau li::before{color:#e58fae}
+.kx-kakunin{background:#f6f7f8}.kx-kakunin .kx-lb{background:#e3e6ea;color:#555}
+.kc-r{color:#d04a6e}.kc-b{color:#2f7fc0}.kc-y{background:linear-gradient(transparent 50%,#fff0b3 50%)}
+.muz{border-color:#5cba7d;color:#3f9a5c}.muz.k{background:#5cba7d;color:#fff}
+.easysw{border-color:#9fcbef}.easysw button{color:#3a7bb5;background:#fff}.easysw button.on{background:#cfe6f8;color:#2f5f8f}
+.band.must{background:#e8f6ec;color:#3f9a5c;border-color:#b9e2c4}.band.plus{background:#fff1e0;color:#c4701e;border-color:#f7cf9f}.band.hard{background:#f4f5f7;color:#667;border-color:#dfe2e6}
+.btns .b-ans{background:#fdeef4;border-color:#f6c9d8;color:#b84e74}.btns .b-rui{background:#e6f2fb;border-color:#bcdcf3;color:#3a7bb5}
+.chip{border-color:#f6c9d8;background:#fff8fb}.chip b{color:#c4587e}
+.pnl .ph,.pnl.an .ph{background:#fdf3f7;color:#c4587e}.pnl.ru .ph{background:#eef6fd;color:#3a7bb5}
+.btns .b-ans.open{background:#f6c9d8;color:#8e3358}.btns .b-rui.open{background:#bcdcf3;color:#245d92}
+.sync{color:#5b7fa3;opacity:1}
