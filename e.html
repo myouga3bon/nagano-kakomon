@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>まちがい直し｜長野公立入試</title><meta name="theme-color" content="#8a5cc2">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=15">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=16">
 <style>
 :root{--main:#8a5cc2;--dark:#6a3fa3;--pale:#f5effc;--line:#e3d6f3}
 .cnts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
@@ -18,7 +18,7 @@
 </style></head><body>
 <div id="shell"></div>
 <main id="main"></main>
-<script src="core.js?v=15" data-page="E_naoshi"></script>
+<script src="core.js?v=16" data-page="E_naoshi"></script>
 <script>
 const PRE={m:"math",e:"eng",s:"sci",c:"soc",j:"jpn"};
 const keyOf=id=>PRE[id.charAt(2)];
@@ -36,7 +36,7 @@ function build(){const ks=need();document.getElementById("main").innerHTML="<p>�
     LIST=L;I=0;draw()})}
 function draw(){const M=document.getElementById("main"),c=counts();
   let h="<div class='cnts'>"+NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"' class='"+(SEL.includes(k)?"on":"")+"'>"+n+"<b>"+c[k]+"</b><small>×△</small></button>").join("")+"</div>"+
-    "<div class='modes'>"+[["miss","×と△を解き直す"],["new","まだ解いていない問題から5問"],["must","平均点ゾーンから5問"]].map(([m,t])=>"<button data-m='"+m+"' class='"+(m===MODE?"on":"")+"'>"+t+"</button>").join("")+"</div>";
+    "<div class='modes'>"+[["miss","×と△を解き直す"],["new","まだ解いていない問題から5問"],["must","平均ゾーンから5問"]].map(([m,t])=>"<button data-m='"+m+"' class='"+(m===MODE?"on":"")+"'>"+t+"</button>").join("")+"</div>";
   M.innerHTML=h;
   M.querySelectorAll(".cnts button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;SEL=SEL.includes(k)?SEL.filter(x=>x!==k):SEL.concat(k);if(!SEL.length)SEL=[k];NK.ls.set("nkSelE",SEL);build()});
   M.querySelectorAll(".modes button").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;NK.ls.set("nkModeE",MODE);build()});

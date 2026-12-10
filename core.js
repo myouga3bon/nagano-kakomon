@@ -2,8 +2,9 @@
 const NK={};
 NK.GAS_URL="https://script.google.com/macros/s/AKfycbyFMzQEidHyzUzGPG0mCdHeUbnw_juxJbNooMaTdgniriGJGbKzR05iz2WACqHUz8yIgg/exec";            /* Googleスプレッドシート受け口（Apps Script）のURL。公開時に入れる */
 NK.SUBJ=[["math","数学"],["eng","英語"],["sci","理科"],["soc","社会"],["jpn","国語"]];
-NK.BAND={must:"平均点ゾーン",plus:"+10点ゾーン",hard:"差がつく問題"};
-NK.BANDTIP={must:"ここを全部取ると平均点に届く",plus:"平均点からさらに10点上げる問題",hard:"後回しでもよい・上位を狙う人向け"};
+NK.BAND={must:"平均ゾーン",plus:"平均プラスゾーン",hard:"差がつく問題"};
+NK.BANDTIP={must:"正答率50%より高い。まずここを確実に取る",plus:"正答率40〜50%。取れると平均点を上回る",hard:"正答率40%より低い。上位を狙う人向け"};
+NK.rband=function(D){if(D&&D.q&&!D._rb){D.q.forEach(q=>{const r=q.rate==null?null:Math.round(q.rate);q.band=r==null||r>50?"must":(r>=40?"plus":"hard")});D._rb=1}return D};
 NK.esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 NK.ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ---------- データ読み込み ---------- */
@@ -11,12 +12,12 @@ NK.loaded={};
 NK.Y="R7";
 NK.dkey=(key,y)=>{y=y||NK.Y||"R7";return y==="R7"?key:y+"-"+key};
 NK.load=function(key0){const key=NK.dkey(key0);
-  if(window.KK&&window.KK[key])return Promise.resolve(window.KK[key]);
+  if(window.KK&&window.KK[key])return Promise.resolve(NK.rband(window.KK[key]));
   if(NK.loaded[key])return NK.loaded[key];
-  NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(window.KK[key]);s.onerror=ng;document.head.appendChild(s)});
+  NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="15";
+NK.VER="16";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};

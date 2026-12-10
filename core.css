@@ -338,3 +338,6 @@ body.th-E{background:#f4efe3}
 /* v15 平均点ゾーン＝ピンクで目立たせる */
 .band.must,.tag.band.must{background:#ec6f9c;color:#fff;border-color:#d75488}
 .zone.must{background:#fde3ee}
+/* v16 平均プラスゾーン＝緑 */
+.band.plus,.tag.band.plus{background:#4fae6e;color:#fff;border-color:#3a8c56}
+.zone.plus{background:#e3f5e8}
