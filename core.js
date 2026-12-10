@@ -52,18 +52,23 @@ NK.pull=function(){
 NK.syncMsg=function(t){const e=document.getElementById("sync");if(e){e.textContent=t;clearTimeout(NK._sm);NK._sm=setTimeout(()=>e.textContent="",3000)}};
 window.addEventListener("online",()=>NK.flush());
 /* ---------- 解説の型（mondai-kaisetsu） ---------- */
-const KX_LB={"見る":["miru","ここを見る"],"根拠":["konkyo","根拠"],"解く":["toku","解き方"],"ちがう":["chigau","ほかの選択肢がちがう理由"],"ミス":["miss","よくある間違い"],"覚える":["oboeru","覚えるワンポイント"],"確認":["kakunin","念のため確認"]};
+const KX_LB={"見る":["miru","ここを見る"],"根拠":["miru","ここを見る"],"解く":["toku","解き方"],"ちがう":["chigau","ほかの選択肢がちがう理由"],"ミス":["miss","よくある間違い"],"覚える":["oboeru","覚えるワンポイント"],"確認":["kakunin","念のため確認"],"訳":["yaku","日本語訳"],"文法":["bunpo","文法・語句のポイント"]};
 function kcol(h){return h.replace(/!!(.+?)!!/g,"<b class='kc-r'>$1</b>").replace(/\^\^(.+?)\^\^/g,"<b class='kc-b'>$1</b>").replace(/==(.+?)==/g,"<mark class='kc-y'>$1</mark>")}
 function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
 NK.kx=t=>kx(t);
+NK.easy=()=>NK.ls.get("nkEasy",false);
+NK.easyBtn=()=>"<span class='easysw'><button data-e='0' class='"+(NK.easy()?"":"on")+"'>ふつう</button><button data-e='1' class='"+(NK.easy()?"on":"")+"'>やさしい</button></span>";
+NK.bindEasy=function(el,redraw){el.querySelectorAll(".easysw button").forEach(b=>b.onclick=()=>{NK.ls.set("nkEasy",b.dataset.e==="1");el.querySelectorAll(".easysw button").forEach(x=>x.classList.toggle("on",x.dataset.e===b.dataset.e));redraw()})};
 function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\s*/,"");
+ t=t.indexOf("【見る】")>=0?t.replace(/【根拠】/g,"<br>"):t.replace(/【根拠】/,"【見る】").replace(/【根拠】/g,"<br>");
  if(t.indexOf("【")<0)return "<div class='kx-p'>"+kcol(t)+"</div>";
- const parts=t.split(/(?=【(?:見る|根拠|解く|ちがう|ミス|覚える|確認|図)】)/);let h="";
- for(const p of parts){const m=p.match(/^【(見る|根拠|解く|ちがう|ミス|覚える|確認|図)】([\s\S]*)$/);
+ const parts=t.split(/(?=【(?:見る|根拠|解く|訳|文法|ちがう|ミス|覚える|確認|図)】)/);let h="";
+ for(const p of parts){const m=p.match(/^【(見る|根拠|解く|訳|文法|ちがう|ミス|覚える|確認|図)】([\s\S]*)$/);
   if(!m){if(p.trim())h+="<div class='kx-p'>"+kcol(p)+"</div>";continue}
   const k=m[1],b=m[2].trim();if(!b||k==="図"||k==="ミス")continue;const [c,lb]=KX_LB[k];let body;
-  if(k==="解く"){const st=b.split(/\s*▶\s*/).filter(Boolean);body=st.length>1?"<ol>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ol>":kcol(b)}
+  if(k==="訳"){const st=b.split(/\s*▶\s*/).filter(Boolean);body="<ul class='kx-yl'>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul>"}
+  else if(k==="解く"){const st=b.split(/\s*▶\s*/).filter(Boolean);body=st.length>1?"<ol>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ol>":kcol(b)}
   else if(k==="ちがう"){h+="<details class='kx-blk kx-chigau'><summary>ほかの選択肢がちがう理由</summary><ul>"+b.split(/\s*▶\s*/).filter(Boolean).map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul></details>";continue}
   else if(k==="覚える"){const ls=b.split(/\s*[／▶]\s*/).filter(Boolean);body=ls.length>1?"<ul class='kx-ob'>"+ls.map(s=>"<li>"+kob(s)+"</li>").join("")+"</ul>":kob(b)}
   else body=kcol(b);
@@ -106,7 +111,8 @@ NK.qbody=(v,alt)=>!v?"":/^data:|\.(jpe?g|png)$/.test(v)?"<img loading='lazy' src
 NK.panel=function(q,p){
   const d=document.createElement("div");d.dataset.k=p;
   if(p==="an"){d.className="pnl an";const multi=q.parts.length>1;
-    d.innerHTML="<div class='ph'>答えと解説</div><div class='pb'><div class='anslist'>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b>":"")+"<span>"+x.a+"</span>"+(multi?"<small>"+x.pt+"点・"+NK.pct(x.rate)+"</small>":"")+"</span>").join("")+"</div>"+kx(q.kx)+"</div>"}
+    d.innerHTML="<div class='ph'>答えと解説"+(q.kxe?NK.easyBtn():"")+"</div><div class='pb'><div class='anslist'>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b>":"")+"<span>"+x.a+"</span>"+(multi?"<small>"+x.pt+"点・"+NK.pct(x.rate)+"</small>":"")+"</span>").join("")+"</div><div class='kxbody'>"+kx(NK.easy()&&q.kxe?q.kxe:q.kx)+"</div></div>";
+    NK.bindEasy(d,()=>d.querySelector(".kxbody").innerHTML=kx(NK.easy()&&q.kxe?q.kxe:q.kx))}
   else{d.className="pnl ru";
     d.innerHTML="<div class='ph'>類題</div><div class='pb'>"+q.rui.map((r,i)=>"<div class='ruiq'><div class='ruihd'><b>類題"+(i+1)+"</b><span class='ruisrc"+(r.src==="past"?" past":"")+"'>"+(r.src==="past"?NK.esc(r.from||"過去問"):"新作")+"</span></div>"+(r.qh?"<div class='qtx'>"+r.qh+"</div>":r.img?"<div class='ruiimg'><img loading='lazy' src='"+r.img+"'></div>":"")+(q.vt?"<div class='vtq'>"+r.q+"</div>":r.q)+
       "<button class='reveal'>答えと解説を見る</button><div class='ruia' hidden><div class='anslist' style='margin:6px 0'><span class='chip'><span>"+r.a+"</span></span></div>"+kx(r.kx)+"</div></div>").join("")+"</div>";
