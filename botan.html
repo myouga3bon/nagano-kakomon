@@ -3,7 +3,7 @@
 <title>ボタン解説サイト｜長野県公立高校入試</title><meta name="theme-color" content="#e8739d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=23">
+<link rel="stylesheet" href="core.css?v=24">
 <style>
 .gosite{display:inline-block;font-family:inherit;text-decoration:none;background:#fff;color:#e8739d;border:2px solid #f4abaf;border-radius:999px;padding:7px 14px;font-size:.92rem;white-space:nowrap;box-shadow:0 3px 0 #f6d9e6}.gosite:hover{background:#ffeef5}.pick .gosite{font-size:1rem;padding:8px 18px;margin-right:8px;vertical-align:middle}
 body{margin:0;font-family:"Kosugi Maru",sans-serif;background:#fff7fb;color:#333}
@@ -86,11 +86,11 @@ a{color:inherit}
 }
 </style></head><body>
 <div id="app"></div>
-<script src="core.js?v=23" data-page="botan"></script>
+<script src="core.js?v=24" data-page="botan"></script>
 <script>
 const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
 function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
-const U=new URLSearchParams(location.search);const YRS=[["R7","令和7年度"],["R6","令和6年度"],["R5","令和5年度"],["R4","令和4年度"],["R3","令和3年度"]];
+const U=new URLSearchParams(location.search);const YRS=[["R7","令和7年度"],["R6","令和6年度"],["R5","令和5年度"],["R4","令和4年度"],["R3","令和3年度"],["R2","令和2年度"]];
 let Y=U.get("y")||NK.ls.get("btY","R7");if(!YRS.some(x=>x[0]===Y))Y="R7";NK.ls.set("btY",Y);const YN=Object.fromEntries(YRS)[Y];
 const S=U.get("s");const app=document.getElementById("app");
 const SN=Object.fromEntries(NK.SUBJ);
