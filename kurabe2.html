@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>やわらかいトップページ5案｜長野県公立高校入試 カコモン</title>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff7fb;font-family:"Kosugi Maru",sans-serif;color:#333}
+.w{max-width:1150px;margin:0 auto;padding:18px 16px 50px}
+h1{margin:0 0 4px;font-size:1.5rem;color:#c2477a}.lead{color:#555;margin:0 0 16px;font-size:.92rem;line-height:1.7}
+.pl{background:#fff;border-radius:22px;padding:14px 16px;margin:16px 0;display:grid;grid-template-columns:250px 1fr;gap:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:10px solid var(--c)}
+.pl h2{margin:0;font-size:1.35rem;color:var(--c)}.pl h2 span{font-size:.95rem;color:#333}
+.pl ul{margin:8px 0;padding-left:1.2em;font-size:.88rem;line-height:1.7}
+.pl a.go{display:inline-block;background:var(--c);color:#fff;text-decoration:none;border-radius:14px;padding:8px 16px;margin-top:4px}
+.sh{display:flex;gap:10px;align-items:flex-start;overflow-x:auto}
+.sh img{border:1px solid #eee;border-radius:12px;height:300px;width:auto}
+@media(max-width:760px){.pl{grid-template-columns:1fr}.sh img{height:220px}}
+</style></head><body><div class="w">
+<h1>🌸 やわらかいトップページ 5案</h1>
+<p class="lead">文字は丸ゴシック（Kosugi 丸・Zen丸ゴシック・M PLUS Rounded）です。中身はどの案も同じで、ちがうのはトップページの並べ方と見た目です。「この案で開く」を押して、実際にさわってみてください。（画像は左がパソコン、右がスマホ）</p>
+<div id="L"></div><p><a href="index.html">← 今のトップページへ</a></p></div>
+<script>
+const P=[
+["1","ふんわりカード","#e8739d","top-m1.html",["教科ごとの丸いカードに、4つのやることボタン","ピンク→水色のグラデーション背景","○の数をバーで表示。いちばん今の形に近い"]],
+["2","①②③ステップ","#1f6fb5","top-m2.html",["①年度 ②教科 ③やること を順にえらぶ","教科は大きな丸ボタン。迷わない","やることに「どんなときに使うか」つき"]],
+["3","付せんノート","#e59a4a","top-m3.html",["ノートの罫線の上に、教科の付せんが貼ってある","付せんの中のボタンを押すだけ","年度はノートのタブでめくる"]],
+["4","ダッシュボード","#4fae6e","top-m4.html",["「こんにちは、○○さん！」と名前で呼びかけ","教科ごとに○の割合を円グラフで表示","教科をえらぶと大きなカラーボタンが出る"]],
+["5","ポップタイル","#a58bd6","top-m5.html",["教科×やることのタイルを押すだけ（今の一覧表を丸く）","いちばん少ないクリックで始められる","対策アドバイスは教科ごとのカード"]]];
+document.getElementById("L").innerHTML=P.map(([k,n,c,u,pts])=>"<div class='pl' style='--c:"+c+"'><div><h2>案"+k+" <span>"+n+"</span></h2><ul>"+pts.map(p=>"<li>"+p+"</li>").join("")+"</ul><a class='go' href='"+u+"'>この案で開く ▶</a></div><div class='sh'><img src='kurabe2/m"+k+"_pc.jpg' alt='パソコン'><img src='kurabe2/m"+k+"_sp.jpg' alt='スマホ'></div></div>").join("");
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>長野県公立高校入試 カコモン</title><meta name="theme-color" content="#e8739d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css?v=18">
+<style>
+body{margin:0;font-family:"Kosugi Maru",sans-serif;color:#3a3a3a;background:#fffdf6 repeating-linear-gradient(#fffdf6 0 31px,#dcebf7 31px 32px)}
+.w{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1{margin:0;font-size:1.7rem;color:#1f6fb5}h1 span{background:linear-gradient(transparent 60%,#ffe682 60%)}
+.sub{color:#6b7280;margin:6px 0 14px}
+.yrs{display:flex;gap:0;overflow-x:auto}
+.yrs button{font-family:inherit;border:0;background:#f1f5f9;color:#666;padding:10px 16px;font-size:.98rem;border-radius:14px 14px 0 0;margin-right:4px;cursor:pointer;white-space:nowrap}
+.yrs button.on{background:#ffd6e5;color:#b23a68}.yrs button:disabled{opacity:.45;cursor:default}
+.board{background:#ffd6e5;border-radius:0 18px 18px 18px;padding:22px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.nt{background:color-mix(in srgb,var(--c) 28%,#fffdf0);padding:14px 16px 16px;box-shadow:2px 5px 10px rgba(0,0,0,.12);position:relative;transform:rotate(var(--r));border-radius:4px 4px 18px 4px}
+.nt::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.65);transform:rotate(-3deg)}
+.nt h2{margin:0;font-size:1.45rem}.nt .m{font-size:.8rem;color:#555;margin:2px 0 10px}
+.nt a{display:flex;justify-content:space-between;text-decoration:none;color:#333;background:#fff;border-radius:12px;padding:9px 12px;margin:6px 0;font-size:1rem;border-left:6px solid var(--mc)}
+.nt a:hover{background:color-mix(in srgb,var(--mc) 20%,#fff)}.nt a::after{content:"›";color:#aaa}
+.st{display:inline-block;background:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;margin-left:4px}
+.adv{margin-top:22px;font-size:.9rem;line-height:2}
+.who{font-family:inherit;border:2px dashed #8fc6ef;background:#fff;color:#1f6fb5;border-radius:12px;padding:6px 14px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:flex-start}
+@media(max-width:600px){h1{font-size:1.3rem!important}}</style></head><body><div class="w"><div class="top"><div><h1>📒 <span>長野県公立高校入試 カコモン</span></h1><div class="sub">年度のタブをめくって、教科の付せんから始めよう</div></div><div><button class="who" data-who></button> <span data-logo></span></div></div>
+<div class="yrs" id="yr"></div><div class="board" id="bd"></div><div class="adv" id="adv"></div></div>
+<script src="core.js?v=18" data-page="topM3"></script>
+<script>
+const S=NK.topState("C");document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=NK.logo);document.querySelectorAll("[data-who]").forEach(e=>NK.whoBtn(e));
+const YR=()=>NK.YEARS.map(([y,ad,ok])=>({y,ad,ok,name:NK.yname(y),on:y===S.y}));
+const SB=()=>NK.SUBJ.map(([k,n])=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);return {k,n,ic:NK.SICON[k],col:NK.SCOL[k],m,c,pct:Math.round(c.o/m.n*100)}});
+const MO=()=>NK.MODES;
+function bindY(root){root.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{if(b.disabled)return;S.y=b.dataset.y;draw()})}
+document.addEventListener("nkname",()=>draw());
+function draw(){S.save();const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y='"+o.y+"' class='"+(o.on?"on":"")+"' "+(o.ok?"":"disabled")+">"+o.name+(o.ok?"":"（準備中）")+"</button>").join("");bindY(yr);
+const R=["-1.5deg","1deg","-.5deg","1.5deg","-1deg"];document.getElementById("bd").innerHTML=SB().map((s,i)=>"<div class='nt' style='--c:"+s.col+";--r:"+R[i]+"'><h2>"+s.ic+" "+s.n+"<span class='st'>○ "+s.c.o+" / "+s.m.n+"</span></h2><div class='m'>平均点の目安 "+Math.round(s.m.avg)+"点</div>"+MO().map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,s.k,S.y)+"'>"+x.icon+" "+x.name+"</a>").join("")+"</div>").join("");
+document.getElementById("adv").innerHTML="<b>✏️ "+NK.yname(S.y)+"の対策メモ</b><br>"+SB().map(s=>"<b style='color:"+s.col+"'>"+s.n+"</b>："+s.m.adv).join("<br>")}
+draw();NK.askName().then(draw);
+</script></body></html>

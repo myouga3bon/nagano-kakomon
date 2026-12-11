@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>長野県公立高校入試 カコモン</title><meta name="theme-color" content="#e8739d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css?v=18">
+<style>
+body{margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500;background:#f3f7fb;color:#333}
+.w{max-width:1080px;margin:0 auto;padding:18px 16px 50px}
+.hello{background:linear-gradient(120deg,#d3eafb,#fde8f0);border-radius:28px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.hello h1{margin:0;font-size:1.5rem;font-weight:800;color:#1f5f99}.hello p{margin:4px 0 0;color:#555}
+.who{font-family:inherit;font-weight:800;border:0;background:#fff;color:#c2477a;border-radius:999px;padding:8px 16px;box-shadow:0 2px 0 #f2a9c4}
+.yrs{display:flex;gap:8px;margin:16px 0;overflow-x:auto}
+.yrs button{font-family:inherit;font-weight:800;border:2px solid #cfe3f4;background:#fff;color:#5b7fa3;border-radius:14px;padding:8px 14px;white-space:nowrap;cursor:pointer}
+.yrs button.on{background:#1f6fb5;color:#fff;border-color:#1f6fb5}.yrs button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.ring{background:#fff;border-radius:24px;padding:14px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.05);cursor:pointer;border:3px solid transparent}
+.ring.on{border-color:var(--c)}
+.ring .r{width:96px;height:96px;margin:4px auto 6px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#eef0f3 0);display:grid;place-items:center}
+.ring .r div{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.9rem}
+.ring b{font-size:1.2rem;font-weight:800}.ring small{display:block;color:#777}
+.go{background:#fff;border-radius:24px;padding:16px 18px;margin-top:16px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.go h2{margin:0 0 10px;font-size:1.2rem;font-weight:800}
+.mds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mds a{text-decoration:none;color:#fff;border-radius:20px;padding:16px 10px;text-align:center;background:var(--mc);font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 color-mix(in srgb,var(--mc) 70%,#000)}
+.mds a small{display:block;font-weight:500;font-size:.75rem;opacity:.95;margin-top:4px}
+.mds a:active{transform:translateY(3px);box-shadow:none}
+.adv{margin-top:12px;font-size:.9rem;line-height:1.8;color:#444}
+@media(max-width:700px){.mds{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.ring{padding:8px 4px;border-radius:18px}.ring .r{width:60px;height:60px}.ring .r div{width:44px;height:44px;font-size:1.3rem}.ring b{font-size:1rem}.ring small{font-size:.68rem}.hello h1{font-size:1.2rem}}
+@media(max-width:600px){h1{font-size:1.3rem!important}}</style></head><body><div class="w"><div class="hello"><div><h1 id="hi">こんにちは！</h1><p>きょうも1問ずつ、平均点ゾーンから取っていこう</p></div><div><button class="who" data-who></button> <span data-logo></span></div></div>
+<div class="yrs" id="yr"></div><div class="grid" id="gr"></div><div class="go" id="go"></div></div>
+<script src="core.js?v=18" data-page="topM4"></script>
+<script>
+const S=NK.topState("C");document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=NK.logo);document.querySelectorAll("[data-who]").forEach(e=>NK.whoBtn(e));
+const YR=()=>NK.YEARS.map(([y,ad,ok])=>({y,ad,ok,name:NK.yname(y),on:y===S.y}));
+const SB=()=>NK.SUBJ.map(([k,n])=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);return {k,n,ic:NK.SICON[k],col:NK.SCOL[k],m,c,pct:Math.round(c.o/m.n*100)}});
+const MO=()=>NK.MODES;
+function bindY(root){root.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{if(b.disabled)return;S.y=b.dataset.y;draw()})}
+document.addEventListener("nkname",()=>draw());
+function draw(){if(!S.s)S.s=NK.ls.get("nkSub","math");S.save();document.getElementById("hi").textContent="こんにちは、"+(NK.name()||"")+"さん！";
+const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y='"+o.y+"' class='"+(o.on?"on":"")+"' "+(o.ok?"":"disabled")+">"+o.name+"</button>").join("");bindY(yr);
+const gr=document.getElementById("gr");gr.innerHTML=SB().map(s=>"<div class='ring "+(s.k===S.s?"on":"")+"' data-s='"+s.k+"' style='--c:"+s.col+";--p:"+s.pct+"'><div class='r'><div>"+s.ic+"</div></div><b>"+s.n+"</b><small>○ "+s.c.o+" / "+s.m.n+"問（"+s.pct+"%）</small></div>").join("");gr.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.s=b.dataset.s;draw()});
+const s=SB().find(x=>x.k===S.s);document.getElementById("go").innerHTML="<h2>"+s.ic+" "+s.n+"で何をする？</h2><div class='mds'>"+MO().map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,S.s,S.y)+"'>"+x.icon+" "+x.name+"<small>"+x.when+"</small></a>").join("")+"</div><div class='adv'>💬 "+s.m.adv+"</div>"}
+draw();NK.askName().then(draw);
+</script></body></html>
