@@ -3,7 +3,7 @@
 <title>長野県公立高校入試 カコモン</title><meta name="theme-color" content="#e8739d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=20">
+<link rel="stylesheet" href="core.css?v=21">
 <style>
 body{margin:0;font-family:"Kosugi Maru",sans-serif;background:linear-gradient(180deg,#fde8f0 0,#e1f0fc 420px,#fbfaf7 900px);color:#3a3a3a}
 .w{max-width:1040px;margin:0 auto;padding:18px 16px 50px}
@@ -26,7 +26,7 @@ h1{margin:0;font-size:1.7rem;color:#c2477a;letter-spacing:.04em}h1 small{display
 .adv h3{margin:0 0 4px;color:#c2477a;font-size:1.05rem}
 @media(max-width:600px){h1{font-size:1.3rem!important}}</style></head><body><div class="w"><div class="top"><h1>🌸 長野県公立高校入試 カコモン<small>年度をえらんで、教科のカードから始めよう</small></h1><div><button class="who" data-who></button> <span data-logo></span></div></div>
 <div class="yrs" id="yr"></div><div class="cards" id="cd"></div><div class="adv" id="adv"></div></div>
-<script src="core.js?v=20" data-page="topM1"></script>
+<script src="core.js?v=21" data-page="topM1"></script>
 <script>
 const S=NK.topState("C");document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=NK.logo);document.querySelectorAll("[data-who]").forEach(e=>NK.whoBtn(e));
 const YR=()=>NK.YEARS.map(([y,ad,ok])=>({y,ad,ok,name:NK.yname(y),on:y===S.y}));
