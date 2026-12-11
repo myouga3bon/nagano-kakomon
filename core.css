@@ -381,3 +381,6 @@ body.th-E{background:#f4efe3}
 .dsec{background:linear-gradient(90deg,color-mix(in srgb,var(--dc,#e889a8) 12%,#fff),transparent 160px)}
 .dsec h2.sec,.dsec h2.dai{background:color-mix(in srgb,var(--dc,#e889a8) 32%,#fff)}
 .jump a[style],.dnav a[style]{background:color-mix(in srgb,var(--dc) 22%,#fff);border-color:var(--dc)}
+
+/* v22 サイト行き来ボタン */
+.appbar .gobt{background:#fff;color:#2b7bb9;border:2px solid #8fc4ea;border-radius:999px;padding:3px 12px;font-size:.85rem;text-decoration:none;white-space:nowrap;font-weight:bold}.appbar .gobt:hover{background:#eaf5fd}

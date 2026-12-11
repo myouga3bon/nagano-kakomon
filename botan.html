@@ -3,8 +3,9 @@
 <title>ボタン解説サイト｜長野県公立高校入試</title><meta name="theme-color" content="#e8739d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=21">
+<link rel="stylesheet" href="core.css?v=22">
 <style>
+.gosite{display:inline-block;font-family:inherit;text-decoration:none;background:#fff;color:#e8739d;border:2px solid #f4abaf;border-radius:999px;padding:7px 14px;font-size:.92rem;white-space:nowrap;box-shadow:0 3px 0 #f6d9e6}.gosite:hover{background:#ffeef5}.pick .gosite{font-size:1rem;padding:8px 18px;margin-right:8px;vertical-align:middle}
 body{margin:0;font-family:"Kosugi Maru",sans-serif;background:#fff7fb;color:#333}
 a{color:inherit}
 .bh{position:sticky;top:0;z-index:20;background:#fff7fbee;backdrop-filter:blur(4px);border-bottom:2px solid #f6d9e6}
@@ -85,7 +86,7 @@ a{color:inherit}
 }
 </style></head><body>
 <div id="app"></div>
-<script src="core.js?v=21" data-page="botan"></script>
+<script src="core.js?v=22" data-page="botan"></script>
 <script>
 const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
 function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
@@ -100,12 +101,12 @@ NK.Y=Y;
 loadBT(Y).then(BY=>{
 if(!S||!BY[S]){
   document.title="ボタン解説サイト｜長野県公立高校入試";
-  app.innerHTML="<div class='pick'><div class='tr'>"+NK.logo+"</div><h1>"+LEAF("#8fc4ea",34)+LEAF("#f4abaf",34)+"ボタン解説サイト"+LEAF("#f9c159",34)+LEAF("#c4d710",34)+"</h1><p>長野県公立高校入試｜問題用紙の上の番号ボタンをおすと、答えと解説が出ます</p>"+
+  app.innerHTML="<div class='pick'><div class='tr'><a class='gosite' href='index.html#y="+Y+"'>📖 ノーマルサイト（カコモン）へ</a> "+NK.logo+"</div><h1>"+LEAF("#8fc4ea",34)+LEAF("#f4abaf",34)+"ボタン解説サイト"+LEAF("#f9c159",34)+LEAF("#c4d710",34)+"</h1><p>長野県公立高校入試｜問題用紙の上の番号ボタンをおすと、答えと解説が出ます</p>"+
    "<div class='yrs'>"+YRS.map(([y,n])=>"<a class='"+(y===Y?"on":"")+"' href='botan.html?y="+y+"'>"+n+"</a>").join("")+"</div>"+
    "<h2 class='yh'>"+YN+"</h2><div class='g'>"+
    NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' href='botan.html?y="+Y+"&s="+k+"'>"+LEAF(LC[k],40)+n+"<small>"+BY[k].qs.length+"問</small></a>").join("")+"</div>"+
    "<div class='how'><b>つかいかた</b><ol><li>年度と教科をえらぶ</li><li>まずは問題用紙を見て、ノートに解いてみる</li><li>「解説を見る」をおすと、赤い答えと青い番号ボタンが出る</li><li>番号ボタンをおすと、その問題の解説が右（スマホは下）に出る</li></ol></div>"+
-   "<p style='margin-top:26px;text-align:center'><a href='index.html'>ノーマルサイト（カコモン）へ</a></p></div>";
+   "</div>";
 }else start(BY);
 });
 function start(BY){Promise.all([NK.load(S),loadKai(NK.dkey(S))]).then(([D,K])=>start2(BY,D,K))}
@@ -115,7 +116,7 @@ function start2(BY,D,K){
   const ansTxt=q=>{const m=q.d.parts.length>1;return q.d.parts.map(x=>(m?"<small>"+NK.esc(x.l)+"</small>":"")+x.a).join("　")};
   const plain=h=>{const t=document.createElement("div");t.innerHTML=h;return t.textContent};
   let h="<header class='bh'><div class='in'><a class='bk' href='botan.html?y="+Y+"'>◀ もどる</a><h1 class='ttl'>"+LEAF(LC[S],26)+YN+" "+SN[S]+"</h1><nav class='sj'>"+
-    NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' class='"+(k===S?"on":"")+"' href='botan.html?y="+Y+"&s="+k+"'>"+n+"</a>").join("")+"</nav><button class='kbtn' id='kbtn'>解説を見る</button></div>"+
+    NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' class='"+(k===S?"on":"")+"' href='botan.html?y="+Y+"&s="+k+"'>"+n+"</a>").join("")+"</nav><button class='kbtn' id='kbtn'>解説を見る</button><a class='gosite' href='a.html?y="+Y+"&s="+S+"'>📖 ノーマルサイトへ</a></div>"+
     "<nav class='pgnav'>"+B.pages.map((p,i)=>"<a href='#pg"+i+"'>"+(i+1)+"枚目</a>").join("")+"</nav></header>"+
     "<div class='hint' id='hint'>問題ページ：答えはノートに書こう。「解説を見る」をおすと、答えと番号ボタンが出ます。</div><div class='lay'><div class='pages'>";
   B.pages.forEach((src,i)=>{const qs=Q.map((q,j)=>[q,j]).filter(([q])=>q.p===i);

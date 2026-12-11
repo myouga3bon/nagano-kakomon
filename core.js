@@ -17,7 +17,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="21";
+NK.VER="22";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -172,7 +172,7 @@ NK.shell=function(o){
   const el=document.getElementById("shell");document.body.classList.add("th-"+P.t);if(P.t==="E"&&!document.getElementById("kfont")){const l=document.createElement("link");l.id="kfont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap";document.head.appendChild(l)}
   document.documentElement.style.setProperty("--main",M.col);
   const render=()=>{
-   el.innerHTML="<div class='appbar'><a class='back' href='"+NK.top(P.y,o.subj?cur:"")+"'>🏠 トップ</a><span class='crumb'><a href='"+NK.top(P.y)+"'>"+NK.yname(P.y)+"</a> › "+(o.subj?"<a href='"+NK.top(P.y,cur)+"'>"+NK.SICON[cur]+" "+NK.subjName(cur)+"</a>":"全教科")+" › <b>"+M.icon+" "+M.name+"</b></span><span style='flex:1'></span><span class='sync' id='sync'></span><button class='who' id='who'></button></div>"+
+   el.innerHTML="<div class='appbar'><a class='back' href='"+NK.top(P.y,o.subj?cur:"")+"'>🏠 トップ</a><span class='crumb'><a href='"+NK.top(P.y)+"'>"+NK.yname(P.y)+"</a> › "+(o.subj?"<a href='"+NK.top(P.y,cur)+"'>"+NK.SICON[cur]+" "+NK.subjName(cur)+"</a>":"全教科")+" › <b>"+M.icon+" "+M.name+"</b></span><span style='flex:1'></span><a class='gobt' href='botan.html?y="+P.y+(o.subj?"&s="+cur:"")+"'>🔘 ボタン解説サイトへ</a><span class='sync' id='sync'></span><button class='who' id='who'></button></div>"+
    "<nav class='modebar'><span class='mlab'>やること：</span>"+NK.MODES.map(x=>"<a class='"+(x.k===o.mode?"on":"")+"' style='--mc:"+x.col+"' href='"+NK.href(x.k,cur,P.y)+"'><span class='ic'>"+x.icon+"</span>"+x.name+"</a>").join("")+"</nav>"+
    (o.subj?"<nav class='subjbar2'><span class='sl'>"+NK.yname(P.y)+"の教科：</span>"+NK.SUBJ.map(([k,n])=>"<button data-k='"+k+"' class='"+(k===cur?"on":"")+"' style='--sc:"+NK.SCOL[k]+"'>"+NK.SICON[k]+" "+n+"</button>").join("")+"</nav>":"")+
    "<div class='hd'><div class='hdl'><h1 id='ttl'>"+M.icon+" "+M.name+(o.subj?"<span class='hsub'>"+NK.yname(P.y)+"　"+NK.subjName(cur)+"</span>":"")+"</h1><div class='sub' id='ttlsub'></div><div class='how'><b>このページでできること</b>"+M.what+"</div></div>"+
