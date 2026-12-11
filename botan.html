@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ボタンで解説｜令和7年度 長野県公立高校入試</title><meta name="theme-color" content="#e8739d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css?v=18">
+<style>
+body{margin:0;font-family:"Kosugi Maru",sans-serif;background:#fff7fb;color:#333}
+a{color:inherit}
+.bh{position:sticky;top:0;z-index:20;background:#fff7fbee;backdrop-filter:blur(4px);border-bottom:2px solid #f6d9e6}
+.bh .in{max-width:1500px;margin:0 auto;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.bk{font-family:inherit;text-decoration:none;background:#ffe682;color:#7a5a00;border-radius:999px;padding:8px 14px;box-shadow:0 3px 0 #e8c64a;font-size:.95rem;white-space:nowrap}
+.ttl{font-size:1.3rem;color:#e8739d;margin:0;white-space:nowrap}
+.sj{display:flex;gap:6px;flex-wrap:wrap}
+.sj a{text-decoration:none;border-radius:999px;padding:6px 12px;font-size:.9rem;background:#fff;border:2px solid color-mix(in srgb,var(--c) 45%,#fff);color:#555}
+.sj a.on{background:var(--c);border-color:var(--c);color:#fff}
+.kbtn{margin-left:auto;font-family:inherit;font-size:1.1rem;border:0;border-radius:18px;padding:12px 22px;cursor:pointer;background:#f08a8a;color:#fff;box-shadow:0 4px 0 #c96464}
+.kbtn.on{background:#fff;color:#c2477a;box-shadow:0 4px 0 #f2c0d4;border:2px solid #f2c0d4}
+.pgnav{max-width:1500px;margin:0 auto;padding:0 14px 8px;display:flex;gap:6px;flex-wrap:wrap}
+.pgnav a{text-decoration:none;font-size:.82rem;background:#fff;border:1.5px solid #e6d3dc;border-radius:999px;padding:4px 12px;color:#777}
+.hint{max-width:1500px;margin:10px auto 0;padding:0 14px;color:#8a7380;font-size:.88rem}
+.lay{max-width:1500px;margin:0 auto;padding:10px 14px 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.pages{display:flex;flex-direction:column;gap:22px}
+.paper{background:#fff;border-radius:16px;box-shadow:0 4px 14px #e9cdda66;padding:10px;display:grid;grid-template-columns:0 minmax(0,1fr) 0;scroll-margin-top:120px}
+.paper .pn{grid-column:1/-1;font-size:.8rem;color:#b08a9c;padding:2px 6px 6px}
+.kai .paper{grid-template-columns:84px minmax(0,1fr) 22%}
+.pg{position:relative;line-height:0}.pg img{width:100%;display:block}
+.gut,.ast{position:relative;display:none}.kai .gut,.kai .ast{display:block}
+.qb{position:absolute;left:4px;transform:translateY(-2px);font-family:inherit;font-size:.82rem;line-height:1.1;border:2px solid #fff;border-radius:999px;background:#2f6fd6;color:#fff;padding:5px 7px;cursor:pointer;box-shadow:0 2px 4px #0003;max-width:80px;text-align:center}
+.qb.on{background:#ffcf33;color:#5a3d00;border-color:#2f6fd6}
+.qb.done{background:#8aa9dc}
+.qb.on.done{background:#ffcf33}
+.ra{position:absolute;left:8px;right:4px;color:#d32a2f;font-weight:bold;font-size:.95rem;line-height:1.3;cursor:pointer;word-break:break-all}
+.ra small{color:#999;font-weight:normal;margin-right:3px}
+.hl{position:absolute;left:0;right:0;background:#fff27a;mix-blend-mode:multiply;opacity:.55;pointer-events:none;display:none}
+.kai .hl.on{display:block}
+/* たて書き（国語） */
+.paper.tv{display:block!important}
+.tv .gut,.tv .ast{display:none!important}
+.tv .top{display:none;position:relative;z-index:3;height:46px;border-bottom:2px dashed #f0d0de;margin-bottom:6px}
+.kai .tv .top{display:block}
+.tv .qb{transform:translate(-50%,-110%);max-width:none;display:none;z-index:2}.kai .tv .qb{display:block}
+.tv .hl{right:auto}
+/* 解説パネル */
+.panel{position:sticky;top:130px;background:#fffdf8;border:2px solid #e9c9a6;border-radius:18px;padding:14px 16px;max-height:calc(100vh - 150px);overflow:auto}
+.panel h3{margin:0 0 6px;font-size:1.15rem;color:#7a4a2a;display:flex;align-items:center;gap:8px}
+.panel .x{margin-left:auto;border:0;background:#fbe9dc;border-radius:999px;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.panel .meta{font-size:.8rem;color:#888;margin-bottom:8px}
+.panel .ca{font-size:1.15rem;color:#d32a2f;font-weight:bold;margin:6px 0 10px;line-height:1.5}
+.panel .ca small{color:#888;font-weight:normal;font-size:.8rem;margin-right:4px}
+.panel .ask{font-size:.9rem;background:#f3f7ff;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.panel .ask .lb{display:inline-block;background:#5b6b8a;color:#fff;border-radius:999px;font-size:.72rem;padding:2px 8px;margin-right:6px}
+.panel .kfigs img{max-width:100%;border:1px solid #eee;border-radius:8px}
+.panel .kfigs figcaption{font-size:.75rem;color:#888;text-align:center}
+.panel .lv{margin:8px 0}
+.panel .empty0{color:#8a7380;font-size:.95rem;line-height:1.8}
+.panel .nx{display:flex;gap:8px;margin-top:12px}
+.panel .nx button{flex:1;font-family:inherit;border:0;border-radius:12px;padding:10px;background:#eef3fb;color:#2f5d9a;cursor:pointer;font-size:.95rem}
+/* 教科えらび */
+.pick{max-width:900px;margin:0 auto;padding:30px 16px}
+.pick h1{text-align:center;color:#e8739d;font-size:1.8rem;margin:0 0 6px}
+.pick p{text-align:center;color:#777;margin:0 0 22px}
+.pick .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.pick .g a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;background:color-mix(in srgb,var(--c) 16%,#fff);border:2px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:22px;padding:22px 10px;font-size:1.4rem;color:#444}
+.pick .g a small{font-size:.8rem;color:#888}
+.pick .tr{text-align:right;margin-bottom:10px}
+.lf{vertical-align:-6px;margin-right:4px}
+@media(max-width:900px){
+ .lay{grid-template-columns:1fr}
+ .panel{position:fixed;left:8px;right:8px;bottom:8px;top:auto;max-height:58vh;z-index:30;box-shadow:0 -4px 20px #0003;display:none}
+ .panel.open{display:block}
+ .kai .paper{grid-template-columns:56px minmax(0,1fr) 22%;padding:6px}
+ .qb{font-size:.62rem;padding:3px 4px;max-width:54px;left:1px}
+ .bh{position:static}.pgnav{display:none}.hint{font-size:.78rem}
+ .ra{font-size:.75rem;left:4px}
+ .ttl{font-size:1.05rem}.kbtn{font-size:.95rem;padding:10px 14px}
+ .bh .in{gap:6px 8px}
+}
+</style></head><body>
+<div id="app"></div>
+<script src="core.js?v=19" data-page="botan"></script>
+<script src="botan/bt.js?v=19"></script>
+<script>
+const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
+function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
+const U=new URLSearchParams(location.search);const S=U.get("s");const app=document.getElementById("app");
+const SN=Object.fromEntries(NK.SUBJ);
+function loadKai(k){if(window.KAI&&window.KAI[k])return Promise.resolve(window.KAI[k]);
+  return new Promise(ok=>{const s=document.createElement("script");s.src="kai-"+k+".js?v="+NK.VER;s.onload=()=>ok((window.KAI||{})[k]||{});s.onerror=()=>ok({});document.head.appendChild(s)})}
+if(!S||!BT[S]){
+  document.title="ボタンで解説｜令和7年度 長野県公立高校入試";
+  app.innerHTML="<div class='pick'><div class='tr'>"+NK.logo+"</div><h1>"+LEAF("#8fc4ea",34)+"ボタンで解説"+LEAF("#f9c159",34)+"</h1><p>令和7年度 長野県公立高校入試｜問題用紙の上の番号ボタンをおすと、答えと解説が出ます</p><div class='g'>"+
+   NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' href='botan.html?s="+k+"'>"+LEAF(LC[k],40)+n+"<small>"+BT[k].qs.length+"問</small></a>").join("")+"</div><p style='margin-top:26px'><a href='index.html'>カコモンのトップへ</a></p></div>";
+}else{
+  NK.Y="R7";
+  Promise.all([NK.load(S),loadKai(S)]).then(([D,K])=>start(D,K));
+}
+function start(D,K){
+  const B=BT[S],vt=B.vt;document.title=SN[S]+"｜ボタンで解説 令和7年度";
+  const Q=B.qs.map(b=>Object.assign({},b,{d:D.q.find(x=>x.no===b.no)}));
+  const ansTxt=q=>{const m=q.d.parts.length>1;return q.d.parts.map(x=>(m?"<small>"+NK.esc(x.l)+"</small>":"")+x.a).join("　")};
+  const plain=h=>{const t=document.createElement("div");t.innerHTML=h;return t.textContent};
+  let h="<header class='bh'><div class='in'><a class='bk' href='botan.html'>◀ 教科をえらぶ</a><h1 class='ttl'>"+LEAF(LC[S],26)+"令和7年度 "+SN[S]+"</h1><nav class='sj'>"+
+    NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' class='"+(k===S?"on":"")+"' href='botan.html?s="+k+"'>"+n+"</a>").join("")+"</nav><button class='kbtn' id='kbtn'>解説を見る</button></div>"+
+    "<nav class='pgnav'>"+B.pages.map((p,i)=>"<a href='#pg"+i+"'>"+(i+1)+"枚目</a>").join("")+"</nav></header>"+
+    "<div class='hint' id='hint'>問題ページ：答えはノートに書こう。「解説を見る」をおすと、答えと番号ボタンが出ます。</div><div class='lay'><div class='pages'>";
+  B.pages.forEach((src,i)=>{const qs=Q.map((q,j)=>[q,j]).filter(([q])=>q.p===i);
+    h+="<div class='paper"+(vt?" tv":"")+"' id='pg"+i+"'><div class='pn'>"+(i+1)+"枚目</div>";
+    h+="<div class='gut'>"+(vt?"":qs.map(([q,j])=>"<button class='qb' data-j='"+j+"' style='top:"+q.y+"%'>"+NK.esc(q.no)+"</button>").join(""))+"</div>";
+    h+="<div class='pg'><img src='"+src+"?v="+NK.VER+"' alt='問題 "+(i+1)+"枚目' loading='"+(i<2?"eager":"lazy")+"'>"+(vt?qs.map(([q,j])=>"<button class='qb' data-j='"+j+"' style='left:"+(q.xa+q.xb)/2+"%;top:"+q.y+"%'>"+NK.esc(q.no)+"</button>").join(""):"")+qs.map(([q,j])=>vt?"<div class='hl' data-j='"+j+"' style='left:"+q.xa+"%;width:"+(q.xb-q.xa)+"%;top:"+q.y+"%;height:"+(q.y1-q.y)+"%'></div>":"<div class='hl' data-j='"+j+"' style='top:"+q.y+"%;height:"+Math.max(1.5,q.y1-q.y)+"%'></div>").join("")+"</div>";
+    h+="<div class='ast'>"+(vt?"":qs.map(([q,j])=>{let t=ansTxt(q);if(plain(t).length>34)t=NK.esc(plain(t).slice(0,32))+"…";return "<div class='ra' data-j='"+j+"' style='top:"+q.y+"%'>"+t+"</div>"}).join(""))+"</div></div>"});
+  h+="</div><aside class='panel' id='panel'><h3>解説</h3><div class='empty0'>青い番号ボタンをおすと、ここに答えと解説が出ます。<br>赤い字＝答え、黄色＝いま見ている問題。</div></aside></div>";
+  app.innerHTML=h;
+  const body=document.body,P=document.getElementById("panel"),kb=document.getElementById("kbtn"),hint=document.getElementById("hint");
+  const setK=on=>{body.classList.toggle("kai",on);kb.classList.toggle("on",on);kb.textContent=on?"問題にもどる":"解説を見る";
+    hint.textContent=on?"解説ページ：青い番号ボタン（または赤い答え）をおすと、くわしい解説が出ます。":"問題ページ：答えはノートに書こう。「解説を見る」をおすと、答えと番号ボタンが出ます。";
+    if(!on)P.classList.remove("open");NK.ls.set("btK",on);setTimeout(stack,50)};
+  kb.onclick=()=>setK(!body.classList.contains("kai"));
+  // 赤い答えが重ならないよう下へずらす
+  function stack(){if(vt){return;document.querySelectorAll(".top").forEach(T=>{const rows=[];[...T.querySelectorAll(".qb")].sort((a,b)=>parseFloat(b.style.left)-parseFloat(a.style.left)).forEach(b=>{const w=b.offsetWidth,x=b.offsetLeft-w/2;let r=0;while((rows[r]||[]).some(([l,rr])=>x<rr+4&&x+w>l-4))r++;(rows[r]=rows[r]||[]).push([x,x+w]);b.style.top=(6+r*34)+"px"});T.style.height=(12+Math.max(1,rows.length)*34)+"px"});return}document.querySelectorAll(".paper").forEach(pp=>{let last=-1;[...pp.querySelectorAll(".ast .ra")].sort((a,b)=>parseFloat(a.style.top)-parseFloat(b.style.top)).forEach(a=>{a.style.transform="";const t=a.offsetTop;if(t<last+4)a.style.transform="translateY("+(last+4-t)+"px)";last=Math.max(t,last+4)+a.offsetHeight})})}
+  document.querySelectorAll(".pg img").forEach(im=>im.addEventListener("load",stack));window.addEventListener("resize",stack);
+  const done=new Set(NK.ls.get("btDone_"+S,[]));
+  const mark=()=>document.querySelectorAll(".qb").forEach(b=>b.classList.toggle("done",done.has(Q[+b.dataset.j].no)));
+  let cur=-1;
+  function show(j){cur=j;const q=Q[j],d=q.d,k=K[q.no]||{};done.add(q.no);NK.ls.set("btDone_"+S,[...done]);mark();
+    document.querySelectorAll(".qb,.hl").forEach(e=>e.classList.toggle("on",+e.dataset.j===j));
+    const multi=d.parts.length>1;
+    let x="<h3>問"+NK.esc(q.no)+"<button class='x' id='px' aria-label='閉じる'>✕</button></h3><div class='meta'>"+NK.esc(d.unit)+"・"+d.pt+"点・県の正答率 <b>"+NK.pct(d.rate)+"</b>　<span class='bd "+d.band+"'>"+NK.BAND[d.band]+"</span></div>"+
+      "<div class='ca'>こたえ："+d.parts.map(p=>(multi?"<small>"+NK.esc(p.l)+"</small>":"")+p.a).join("　")+"</div>"+
+      (d.audio?NK.audioBar(d.audio):"")+
+      (k.ask?"<div class='ask'><span class='lb'>何を聞かれている？</span>"+k.ask+"</div>":"")+
+      ((k.fig||[]).length?"<div class='kfigs'>"+k.fig.map(f=>"<figure><img loading='lazy' src='"+f.src+"?v="+NK.VER+"' alt='図'>"+(f.cap?"<figcaption>"+NK.esc(f.cap)+"</figcaption>":"")+"</figure>").join("")+"</div>":"")+
+      "<div class='lv'>"+NK.easyBtn()+"</div><div class='kxbody'></div><div class='nx'><button id='pv'>◀ 前の問題</button><button id='nx'>次の問題 ▶</button></div>";
+    P.innerHTML=x;P.classList.add("open");P.scrollTop=0;
+    const draw=()=>{const E=NK.easy();P.querySelector(".kxbody").innerHTML=(E&&d.rate!=null&&d.rate<=40?"<div class='hinote'>🔺 正答率"+NK.pct(d.rate)+"のハイレベル問題です。まずは考え方をつかもう。</div>":"")+NK.kx(E&&(k.kxe||d.kxe)?(k.kxe||d.kxe):(k.kx||d.kx))};
+    draw();NK.bindEasy(P.querySelector(".lv"),draw);if(d.audio)NK.bindAudio(P);
+    P.querySelector("#px").onclick=()=>{P.classList.remove("open");document.querySelectorAll(".qb.on,.hl.on").forEach(e=>e.classList.remove("on"))};
+    P.querySelector("#pv").onclick=()=>go(j-1);P.querySelector("#nx").onclick=()=>go(j+1);
+  }
+  function go(j){if(j<0||j>=Q.length)return;show(j);const b=document.querySelector(".qb[data-j='"+j+"']");if(b)b.scrollIntoView({block:"center",behavior:"smooth"})}
+  document.querySelectorAll(".qb,.ra").forEach(b=>b.onclick=()=>show(+b.dataset.j));
+  mark();setK(NK.ls.get("btK",false));
+  const m=location.hash.match(/^#q(\d+)/);if(m){setK(true);go(+m[1])}
+}
+</script></body></html>
