@@ -17,7 +17,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="16";
+NK.VER="18";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -67,19 +67,20 @@ NK.bindEasy=function(el,redraw){el.querySelectorAll(".easysw button").forEach(b=
 function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\s*/,"");
  t=t.indexOf("【見る】")>=0?t.replace(/【根拠】/g,"<br>"):t.replace(/【根拠】/,"【見る】").replace(/【根拠】/g,"<br>");
  if(t.indexOf("【")<0)return "<div class='kx-p'>"+kcol(t)+"</div>";
- const parts=t.split(/(?=【(?:見る|根拠|解く|訳|文法|ちがう|ミス|覚える|確認|図)】)/);let h="";
+ const parts=t.split(/(?=【(?:見る|根拠|解く|訳|文法|ちがう|ミス|覚える|確認|図)】)/);let h="",cg="";
  const bp=parts.find(p=>/^【文法】/.test(p)),hasOb=parts.some(p=>/^【覚える】/.test(p)&&p.length>5);const bpb=bp&&hasOb?bp.replace(/^【文法】/,"").trim():"";
  for(const p of parts){const m=p.match(/^【(見る|根拠|解く|訳|文法|ちがう|ミス|覚える|確認|図)】([\s\S]*)$/);
   if(!m){if(p.trim())h+="<div class='kx-p'>"+kcol(p)+"</div>";continue}
   const k=m[1],b=m[2].trim();if(!b||k==="図"||k==="ミス")continue;const [c,lb]=KX_LB[k];let body;
   if(k==="訳"){const st=b.split(/\s*▶\s*/).filter(Boolean);body="<ul class='kx-yl'>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul>"}
   else if(k==="解く"){const st=b.split(/\s*▶\s*/).filter(Boolean);body=st.length>1?"<ol>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ol>":kcol(b)}
-  else if(k==="ちがう"){h+="<details class='kx-blk kx-chigau'><summary>ほかの選択肢がちがう理由</summary><ul>"+b.split(/\s*▶\s*/).filter(Boolean).map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul></details>";continue}
+  else if(k==="ちがう"){cg="<details class='kx-chigau'><summary>他の選択肢は？</summary><ul>"+b.split(/\s*▶\s*/).filter(Boolean).map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul></details>";h+="%%CG%%";continue}
   else if(k==="文法"&&bpb)continue
   else if(k==="覚える"){const ls=b.split(/\s*[／▶]\s*/).filter(Boolean);body=ls.length>1?"<ul class='kx-ob'>"+ls.map(s=>"<li>"+kob(s)+"</li>").join("")+"</ul>":kob(b);if(bpb){body="<div class='kx-bp'>"+kcol(bpb)+"</div>"+(ls.length>1?body:"<ul class='kx-ob'><li>"+kob(b)+"</li></ul>");h+="<div class='kx-blk kx-oboeru'><span class='kx-lb'>文法・覚えるポイント</span>"+body+"</div>";continue}}
   else body=kcol(b);
-  h+="<div class='kx-blk kx-"+c+"'><span class='kx-lb'>"+lb+"</span>"+body+"</div>"}
- return h}
+  h+="<div class='kx-blk kx-"+c+"'><span class='kx-lb'>"+lb+"</span>"+body+(k==="解く"?"%%CGIN%%":"")+"</div>"}
+ if(cg){if(h.indexOf("%%CGIN%%")>=0){h=h.replace("%%CGIN%%",cg).replace("%%CG%%","")}else h=h.replace("%%CG%%","<div class='kx-blk kx-cgwrap'>"+cg+"</div>")}
+ return h.replace(/%%CGIN%%|%%CG%%/g,"")}
 /* ---------- 問題カード ---------- */
 NK.pct=r=>r==null?"−":Math.round(r)+"%";
 NK.GCOL=g=>/中1/.test(g)&&!/中2|中3/.test(g)?"g1":/^中2$/.test(g)?"g2":/^中3$/.test(g)?"g3":"g0";
