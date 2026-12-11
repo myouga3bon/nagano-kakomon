@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>ボタンで解説｜令和7年度 長野県公立高校入試</title><meta name="theme-color" content="#e8739d">
+<title>ボタン解説サイト｜長野県公立高校入試</title><meta name="theme-color" content="#e8739d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="core.css?v=18">
@@ -64,6 +64,12 @@ a{color:inherit}
 .pick .g a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;background:color-mix(in srgb,var(--c) 16%,#fff);border:2px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:22px;padding:22px 10px;font-size:1.4rem;color:#444}
 .pick .g a small{font-size:.8rem;color:#888}
 .pick .tr{text-align:right;margin-bottom:10px}
+.yrs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.yrs a{text-decoration:none;background:#fff;color:#888;border-radius:14px;padding:8px 16px;box-shadow:0 3px 0 #f2d5e1}
+.yrs a.on{background:#ffe682;color:#7a5a00;box-shadow:0 3px 0 #e8c64a}
+.yh{text-align:center;color:#c2477a;font-size:1.2rem;margin:4px 0 12px}
+.how{margin-top:22px;background:#fff;border-radius:18px;padding:12px 18px;font-size:.92rem;line-height:1.8;border-top:6px solid #8fc4ea}
+.how ol{margin:4px 0 0;padding-left:1.4em}
 .lf{vertical-align:-6px;margin-right:4px}
 @media(max-width:900px){
  .lay{grid-template-columns:1fr}
@@ -79,29 +85,36 @@ a{color:inherit}
 </style></head><body>
 <div id="app"></div>
 <script src="core.js?v=19" data-page="botan"></script>
-<script src="botan/bt.js?v=19"></script>
 <script>
 const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
 function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
-const U=new URLSearchParams(location.search);const S=U.get("s");const app=document.getElementById("app");
+const U=new URLSearchParams(location.search);const YRS=[["R7","令和7年度"],["R6","令和6年度"]];
+let Y=U.get("y")||NK.ls.get("btY","R7");if(!YRS.some(x=>x[0]===Y))Y="R7";NK.ls.set("btY",Y);const YN=Object.fromEntries(YRS)[Y];
+const S=U.get("s");const app=document.getElementById("app");
 const SN=Object.fromEntries(NK.SUBJ);
 function loadKai(k){if(window.KAI&&window.KAI[k])return Promise.resolve(window.KAI[k]);
   return new Promise(ok=>{const s=document.createElement("script");s.src="kai-"+k+".js?v="+NK.VER;s.onload=()=>ok((window.KAI||{})[k]||{});s.onerror=()=>ok({});document.head.appendChild(s)})}
-if(!S||!BT[S]){
-  document.title="ボタンで解説｜令和7年度 長野県公立高校入試";
-  app.innerHTML="<div class='pick'><div class='tr'>"+NK.logo+"</div><h1>"+LEAF("#8fc4ea",34)+"ボタンで解説"+LEAF("#f9c159",34)+"</h1><p>令和7年度 長野県公立高校入試｜問題用紙の上の番号ボタンをおすと、答えと解説が出ます</p><div class='g'>"+
-   NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' href='botan.html?s="+k+"'>"+LEAF(LC[k],40)+n+"<small>"+BT[k].qs.length+"問</small></a>").join("")+"</div><p style='margin-top:26px'><a href='index.html'>カコモンのトップへ</a></p></div>";
-}else{
-  NK.Y="R7";
-  Promise.all([NK.load(S),loadKai(S)]).then(([D,K])=>start(D,K));
-}
-function start(D,K){
-  const B=BT[S],vt=B.vt;document.title=SN[S]+"｜ボタンで解説 令和7年度";
+function loadBT(y){return new Promise(ok=>{if(window.BT&&BT[y])return ok(BT[y]);const s=document.createElement("script");s.src="botan/bt-"+y+".js?v="+NK.VER;s.onload=()=>ok(BT[y]);document.head.appendChild(s)})}
+NK.Y=Y;
+loadBT(Y).then(BY=>{
+if(!S||!BY[S]){
+  document.title="ボタン解説サイト｜長野県公立高校入試";
+  app.innerHTML="<div class='pick'><div class='tr'>"+NK.logo+"</div><h1>"+LEAF("#8fc4ea",34)+LEAF("#f4abaf",34)+"ボタン解説サイト"+LEAF("#f9c159",34)+LEAF("#c4d710",34)+"</h1><p>長野県公立高校入試｜問題用紙の上の番号ボタンをおすと、答えと解説が出ます</p>"+
+   "<div class='yrs'>"+YRS.map(([y,n])=>"<a class='"+(y===Y?"on":"")+"' href='botan.html?y="+y+"'>"+n+"</a>").join("")+"</div>"+
+   "<h2 class='yh'>"+YN+"</h2><div class='g'>"+
+   NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' href='botan.html?y="+Y+"&s="+k+"'>"+LEAF(LC[k],40)+n+"<small>"+BY[k].qs.length+"問</small></a>").join("")+"</div>"+
+   "<div class='how'><b>つかいかた</b><ol><li>年度と教科をえらぶ</li><li>まずは問題用紙を見て、ノートに解いてみる</li><li>「解説を見る」をおすと、赤い答えと青い番号ボタンが出る</li><li>番号ボタンをおすと、その問題の解説が右（スマホは下）に出る</li></ol></div>"+
+   "<p style='margin-top:26px;text-align:center'><a href='index.html'>ノーマルサイト（カコモン）へ</a></p></div>";
+}else start(BY);
+});
+function start(BY){Promise.all([NK.load(S),loadKai(NK.dkey(S))]).then(([D,K])=>start2(BY,D,K))}
+function start2(BY,D,K){
+  const B=BY[S],vt=B.vt;document.title=SN[S]+"｜ボタン解説サイト "+YN;
   const Q=B.qs.map(b=>Object.assign({},b,{d:D.q.find(x=>x.no===b.no)}));
   const ansTxt=q=>{const m=q.d.parts.length>1;return q.d.parts.map(x=>(m?"<small>"+NK.esc(x.l)+"</small>":"")+x.a).join("　")};
   const plain=h=>{const t=document.createElement("div");t.innerHTML=h;return t.textContent};
-  let h="<header class='bh'><div class='in'><a class='bk' href='botan.html'>◀ 教科をえらぶ</a><h1 class='ttl'>"+LEAF(LC[S],26)+"令和7年度 "+SN[S]+"</h1><nav class='sj'>"+
-    NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' class='"+(k===S?"on":"")+"' href='botan.html?s="+k+"'>"+n+"</a>").join("")+"</nav><button class='kbtn' id='kbtn'>解説を見る</button></div>"+
+  let h="<header class='bh'><div class='in'><a class='bk' href='botan.html?y="+Y+"'>◀ もどる</a><h1 class='ttl'>"+LEAF(LC[S],26)+YN+" "+SN[S]+"</h1><nav class='sj'>"+
+    NK.SUBJ.map(([k,n])=>"<a style='--c:"+NK.SCOL[k]+"' class='"+(k===S?"on":"")+"' href='botan.html?y="+Y+"&s="+k+"'>"+n+"</a>").join("")+"</nav><button class='kbtn' id='kbtn'>解説を見る</button></div>"+
     "<nav class='pgnav'>"+B.pages.map((p,i)=>"<a href='#pg"+i+"'>"+(i+1)+"枚目</a>").join("")+"</nav></header>"+
     "<div class='hint' id='hint'>問題ページ：答えはノートに書こう。「解説を見る」をおすと、答えと番号ボタンが出ます。</div><div class='lay'><div class='pages'>";
   B.pages.forEach((src,i)=>{const qs=Q.map((q,j)=>[q,j]).filter(([q])=>q.p===i);
@@ -119,10 +132,10 @@ function start(D,K){
   // 赤い答えが重ならないよう下へずらす
   function stack(){if(vt){return;document.querySelectorAll(".top").forEach(T=>{const rows=[];[...T.querySelectorAll(".qb")].sort((a,b)=>parseFloat(b.style.left)-parseFloat(a.style.left)).forEach(b=>{const w=b.offsetWidth,x=b.offsetLeft-w/2;let r=0;while((rows[r]||[]).some(([l,rr])=>x<rr+4&&x+w>l-4))r++;(rows[r]=rows[r]||[]).push([x,x+w]);b.style.top=(6+r*34)+"px"});T.style.height=(12+Math.max(1,rows.length)*34)+"px"});return}document.querySelectorAll(".paper").forEach(pp=>{let last=-1;[...pp.querySelectorAll(".ast .ra")].sort((a,b)=>parseFloat(a.style.top)-parseFloat(b.style.top)).forEach(a=>{a.style.transform="";const t=a.offsetTop;if(t<last+4)a.style.transform="translateY("+(last+4-t)+"px)";last=Math.max(t,last+4)+a.offsetHeight})})}
   document.querySelectorAll(".pg img").forEach(im=>im.addEventListener("load",stack));window.addEventListener("resize",stack);
-  const done=new Set(NK.ls.get("btDone_"+S,[]));
+  const done=new Set(NK.ls.get("btDone_"+Y+S,[]));
   const mark=()=>document.querySelectorAll(".qb").forEach(b=>b.classList.toggle("done",done.has(Q[+b.dataset.j].no)));
   let cur=-1;
-  function show(j){cur=j;const q=Q[j],d=q.d,k=K[q.no]||{};done.add(q.no);NK.ls.set("btDone_"+S,[...done]);mark();
+  function show(j){cur=j;const q=Q[j],d=q.d,k=K[q.no]||{};done.add(q.no);NK.ls.set("btDone_"+Y+S,[...done]);mark();
     document.querySelectorAll(".qb,.hl").forEach(e=>e.classList.toggle("on",+e.dataset.j===j));
     const multi=d.parts.length>1;
     let x="<h3>問"+NK.esc(q.no)+"<button class='x' id='px' aria-label='閉じる'>✕</button></h3><div class='meta'>"+NK.esc(d.unit)+"・"+d.pt+"点・県の正答率 <b>"+NK.pct(d.rate)+"</b>　<span class='bd "+d.band+"'>"+NK.BAND[d.band]+"</span></div>"+
