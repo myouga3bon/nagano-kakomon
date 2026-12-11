@@ -3,7 +3,7 @@
 <title>長野県公立高校入試 カコモン</title><meta name="theme-color" content="#e8739d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=24">
+<link rel="stylesheet" href="core.css?v=25">
 <style>
 body{margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500;background:#f3f7fb;color:#333}
 .w{max-width:1080px;margin:0 auto;padding:18px 16px 50px}
@@ -29,7 +29,7 @@ body{margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500;backgro
 @media(max-width:700px){.mds{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.ring{padding:8px 4px;border-radius:18px}.ring .r{width:60px;height:60px}.ring .r div{width:44px;height:44px;font-size:1.3rem}.ring b{font-size:1rem}.ring small{font-size:.68rem}.hello h1{font-size:1.2rem}}
 @media(max-width:600px){h1{font-size:1.3rem!important}}</style></head><body><div class="w"><div class="hello"><div><h1 id="hi">こんにちは！</h1><p>きょうも1問ずつ、平均点ゾーンから取っていこう</p></div><div><button class="who" data-who></button> <span data-logo></span></div></div>
 <div class="yrs" id="yr"></div><div class="grid" id="gr"></div><div class="go" id="go"></div></div>
-<script src="core.js?v=24" data-page="topM4"></script>
+<script src="core.js?v=25" data-page="topM4"></script>
 <script>
 const S=NK.topState("C");document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=NK.logo);document.querySelectorAll("[data-who]").forEach(e=>NK.whoBtn(e));
 const YR=()=>NK.YEARS.map(([y,ad,ok])=>({y,ad,ok,name:NK.yname(y),on:y===S.y}));
