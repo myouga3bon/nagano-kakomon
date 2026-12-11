@@ -15,14 +15,14 @@ table{border-collapse:separate;border-spacing:8px;width:100%}
 th.s{text-align:left;font-size:1.25rem;white-space:nowrap;padding:0 6px}th.s small{display:block;font-size:.72rem;color:#888}
 th.m{font-size:.88rem;color:#666;font-weight:500}
 td a{display:grid;place-items:center;text-decoration:none;color:#333;height:74px;border-radius:22px;font-size:1.8rem;background:color-mix(in srgb,var(--c) 18%,#fff);border:2px solid color-mix(in srgb,var(--c) 40%,#fff);transition:.15s}
-td a span{font-size:.75rem;display:block;margin-top:-6px}
+td a span{font-size:1.05rem;font-weight:700;display:block}
 td a:hover{transform:translateY(-3px) rotate(-1deg);background:color-mix(in srgb,var(--c) 35%,#fff)}
 .adv{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}
 .adv div{background:#fff;border-radius:18px;padding:10px 14px;font-size:.85rem;line-height:1.7;border-top:6px solid var(--c)}
 .who{font-family:inherit;border:0;background:#fff;color:#c2477a;border-radius:999px;padding:6px 14px;box-shadow:0 2px 0 #f2d5e1}
-.tr{text-align:right}
-@media(max-width:700px){td a{height:58px;font-size:1.4rem}td a span{display:none}th.s{font-size:1rem}th.m{font-size:.68rem}table{border-spacing:4px}}
-@media(max-width:600px){h1{font-size:1.3rem!important}}</style></head><body><div class="w"><div class="tr"><button class="who" data-who></button> <span data-logo></span></div><div class="ph"><h1>🍭 カコモン</h1><p>長野県公立高校入試｜教科とやることが交わるタイルを押してね</p></div>
+.tr{text-align:right}.lf{vertical-align:-6px;margin-right:6px;flex:none}.lf3{display:inline-flex;margin:0 8px;vertical-align:-4px}.lf3 .lf{margin:0}.lf3 .lf:nth-child(2){transform:rotate(70deg) translate(-6px,2px)}.lf3.r{transform:scaleX(-1)}
+@media(max-width:700px){td a{height:58px;padding:0 2px}td a span{font-size:.74rem;line-height:1.25;word-break:keep-all;text-align:center}th.s{font-size:1rem}th.m{font-size:.68rem}table{border-spacing:4px}}
+@media(max-width:600px){h1{font-size:1.3rem!important}}</style></head><body><div class="w"><div class="tr"><button class="who" data-who></button> <span data-logo></span></div><div class="ph"><h1><span class='lf3'></span>カコモン<span class='lf3 r'></span></h1><p>長野県公立高校入試｜教科とやることが交わるタイルを押してね</p></div>
 <div class="yrs" id="yr"></div><table id="tb"></table><div class="adv" id="adv"></div></div>
 <script src="core.js?v=18" data-page="topM5"></script>
 <script>
@@ -32,8 +32,11 @@ const SB=()=>NK.SUBJ.map(([k,n])=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);retur
 const MO=()=>NK.MODES;
 function bindY(root){root.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{if(b.disabled)return;S.y=b.dataset.y;draw()})}
 document.addEventListener("nkname",()=>draw());
+const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
+function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
+document.querySelectorAll(".lf3").forEach((e,i)=>e.innerHTML=(i?["#c4d710","#f9c159"]:["#8fc4ea","#f4abaf"]).map(c=>LEAF(c,34)).join(""));
 function draw(){S.save();const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y='"+o.y+"' class='"+(o.on?"on":"")+"' "+(o.ok?"":"disabled")+">"+o.name+"</button>").join("");bindY(yr);
-document.getElementById("tb").innerHTML="<tr><th></th>"+MO().map(x=>"<th class='m'>"+x.name+"</th>").join("")+"</tr>"+SB().map(s=>"<tr><th class='s' style='color:"+s.col+"'>"+s.ic+" "+s.n+"<small>○"+s.c.o+"/"+s.m.n+"・平均"+Math.round(s.m.avg)+"点</small></th>"+MO().map(x=>"<td><a style='--c:"+s.col+"' href='"+NK.href(x.k,s.k,S.y)+"'>"+x.icon+"<span>"+x.name+"</span></a></td>").join("")+"</tr>").join("");
+document.getElementById("tb").innerHTML=SB().map(s=>"<tr><th class='s' style='color:"+s.col+"'>"+LEAF(LC[s.k]||s.col)+s.n+"<small>○"+s.c.o+"/"+s.m.n+"・平均"+Math.round(s.m.avg)+"点</small></th>"+MO().map(x=>"<td><a style='--c:"+s.col+"' href='"+NK.href(x.k,s.k,S.y)+"'><span>"+x.name.replace(/(解説|問題と|本番|まちがい)/,"$1<wbr>")+"</span></a></td>").join("")+"</tr>").join("");
 document.getElementById("adv").innerHTML=SB().map(s=>"<div style='--c:"+s.col+"'><b>"+s.n+"の対策</b><br>"+s.m.adv+"</div>").join("")}
 draw();NK.askName().then(draw);
 </script></body></html>
