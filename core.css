@@ -398,3 +398,6 @@ body.th-E{background:#f4efe3}
 @media(max-width:640px){.kx-dl{grid-template-columns:1fr;gap:1px}.kx-dl .ja{padding-left:.6em;border-left:3px solid #d5e6f0}}
 .kx-dh{container-type:inline-size}
 @container (max-width:520px){.kx-dl{grid-template-columns:1fr;gap:1px}.kx-dl .ja{padding-left:.6em;border-left:3px solid #d5e6f0}}
+
+/* v29 解説のみ：リスニングの問題（イラスト・選択肢） */
+.kqimg{margin:6px 0;max-width:760px}.kqimg img{max-width:100%;height:auto}
