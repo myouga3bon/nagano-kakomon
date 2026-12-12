@@ -4,7 +4,8 @@ NK.GAS_URL="https://script.google.com/macros/s/AKfycbyFMzQEidHyzUzGPG0mCdHeUbnw_
 NK.SUBJ=[["math","数学"],["eng","英語"],["sci","理科"],["soc","社会"],["jpn","国語"]];
 NK.BAND={must:"平均ゾーン",plus:"平均プラスゾーン",hard:"差がつく問題"};
 NK.BANDTIP={must:"正答率50%より高い。まずここを確実に取る",plus:"正答率40〜50%。取れると平均点を上回る",hard:"正答率40%より低い。上位を狙う人向け"};
-NK.rband=function(D){if(D&&D.q&&!D._rb){D.q.forEach(q=>{const r=q.rate==null?null:Math.round(q.rate);q.band=r==null||r>50?"must":(r>=40?"plus":"hard")});D._rb=1}return D};
+NK.dh=(q,t)=>q&&q.dh&&t&&t.indexOf("【台本】")<0?t.replace(/【訳】[^【]*/,"").replace(/^(\s*【(?:かなりムズ|ムズ)】)?/,(m,a)=>(a||"")+"【台本】"+q.dh):t;
+NK.rband=function(D){if(D&&D.q&&!D._rb){D.q.forEach(q=>{q.kx=NK.dh(q,q.kx);if(q.kxe)q.kxe=NK.dh(q,q.kxe);const r=q.rate==null?null:Math.round(q.rate);q.band=r==null||r>50?"must":(r>=40?"plus":"hard")});D._rb=1}return D};
 NK.esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 NK.ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ---------- データ読み込み ---------- */
@@ -17,7 +18,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="29";
+NK.VER="30";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -72,7 +73,7 @@ function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\
  for(const p of parts){const m=p.match(/^【(台本|見る|根拠|解く|訳|文法|ちがう|ミス|覚える|確認|図)】([\s\S]*)$/);
   if(!m){if(p.trim())h+="<div class='kx-p'>"+kcol(p)+"</div>";continue}
   const k=m[1],b=m[2].trim();if(!b||k==="図"||k==="ミス")continue;const [c,lb]=KX_LB[k];let body;
-  if(k==="台本"){const st=b.split(/\s*▶\s*/).filter(Boolean);body="<span class='kx-dhn'>音声から聞き取ったものです</span><div class='kx-dh'>"+st.map(s=>{const i=s.indexOf("‖");let en=i<0?s:s.slice(0,i),ja=i<0?"":s.slice(i+1);const m=en.match(/^\s*((?:No\. ?\d|[A-Z][A-Za-z. ]{0,11})[:：]?)\s+(?=\S)/);let sp="";if(m&&/[:：]$|^No/.test(m[1])){sp="<b class='sp'>"+m[1].replace(/[:：]$/,"")+"</b>";en=en.slice(m[0].length)}return "<div class='kx-dl'><div class='en'>"+sp+kcol(en.trim())+"</div><div class='ja'>"+kcol(ja.trim())+"</div></div>"}).join("")+"</div>"}
+  if(k==="台本"){const st=b.split(/\s*▶\s*/).filter(Boolean);const kk=/^〔聞き取り〕/.test(st[0]||"");if(kk)st[0]=st[0].replace(/^〔聞き取り〕/,"");body=(kk?"<span class='kx-dhn'>音声から聞き取ったものです</span>":"")+"<div class='kx-dh'>"+st.map(s=>{const i=s.indexOf("‖");let en=i<0?s:s.slice(0,i),ja=i<0?"":s.slice(i+1);const m=en.match(/^\s*((?:No\. ?\d|[A-Z][A-Za-z. ]{0,11})[:：]?)\s+(?=\S)/);let sp="";if(m&&/[:：]$|^No/.test(m[1])){sp="<b class='sp'>"+m[1].replace(/[:：]$/,"")+"</b>";en=en.slice(m[0].length)}return "<div class='kx-dl'><div class='en'>"+sp+kcol(en.trim())+"</div><div class='ja'>"+kcol(ja.trim())+"</div></div>"}).join("")+"</div>"}
   else if(k==="訳"){const st=b.split(/\s*▶\s*/).filter(Boolean);body="<ul class='kx-yl'>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul>"}
   else if(k==="解く"){const st=b.split(/\s*▶\s*/).filter(Boolean);body=st.length>1?"<ol>"+st.map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ol>":kcol(b)}
   else if(k==="ちがう"){cg="<details class='kx-chigau'><summary>他の選択肢は？</summary><ul>"+b.split(/\s*▶\s*/).filter(Boolean).map(s=>"<li>"+kcol(s)+"</li>").join("")+"</ul></details>";h+="%%CG%%";continue}
