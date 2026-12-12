@@ -3,7 +3,7 @@
 <title>長野県公立高校入試 カコモン</title><meta name="theme-color" content="#e8739d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=26">
+<link rel="stylesheet" href="core.css?v=27">
 <style>
 body{margin:0;font-family:"Kosugi Maru",sans-serif;background:#fff7fb;color:#333}
 .w{max-width:1100px;margin:0 auto;padding:18px 16px 50px}
@@ -24,7 +24,7 @@ td a:hover{transform:translateY(-3px) rotate(-1deg);background:color-mix(in srgb
 @media(max-width:700px){td a{height:58px;padding:0 2px}td a span{font-size:.74rem;line-height:1.25;word-break:keep-all;text-align:center}th.s{font-size:1rem}th.m{font-size:.68rem}table{border-spacing:4px}}
 @media(max-width:600px){h1{font-size:1.3rem!important}}.gobt2{display:inline-block;background:#fff;color:#2b7bb9;border:2px solid #8fc4ea;border-radius:999px;padding:9px 22px;font-size:1.05rem;text-decoration:none;font-weight:bold;box-shadow:0 3px 0 #d3eafb}.gobt2:hover{background:#eaf5fd}</style></head><body><div class="w"><div class="tr"><button class="who" data-who></button> <span data-logo></span></div><div class="ph"><h1><span class='lf3'></span>カコモン<span class='lf3 r'></span></h1><p>長野県公立高校入試｜教科とやることが交わるタイルを押してね</p><p style='margin:8px 0 2px'><a class='gobt2' id='gob' href='botan.html'>🔘 ボタン解説サイトへ</a></p></div>
 <div class="yrs" id="yr"></div><table id="tb"></table><div class="adv" id="adv"></div></div>
-<script src="core.js?v=26" data-page="topM5"></script>
+<script src="core.js?v=27" data-page="topM5"></script>
 <script>
 const S=NK.topState("C");document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=NK.logo);document.querySelectorAll("[data-who]").forEach(e=>NK.whoBtn(e));
 const YR=()=>NK.YEARS.map(([y,ad,ok])=>({y,ad,ok,name:NK.yname(y),on:y===S.y}));
@@ -35,7 +35,7 @@ document.addEventListener("nkname",()=>draw());
 const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
 function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
 document.querySelectorAll(".lf3").forEach((e,i)=>e.innerHTML=(i?["#c4d710","#f9c159"]:["#8fc4ea","#f4abaf"]).map(c=>LEAF(c,34)).join(""));
-function draw(){S.save();document.getElementById('gob').href='botan.html?y='+S.y;const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y='"+o.y+"' class='"+(o.on?"on":"")+"' "+(o.ok?"":"disabled")+">"+o.name+"</button>").join("");bindY(yr);
+function draw(){S.save();document.getElementById('gob').href='botan.html?y='+NK.by(S.y);const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y='"+o.y+"' class='"+(o.on?"on":"")+"' "+(o.ok?"":"disabled")+">"+o.name+"</button>").join("");bindY(yr);
 document.getElementById("tb").innerHTML=SB().map(s=>"<tr><th class='s' style='color:"+s.col+"'>"+LEAF(LC[s.k]||s.col)+s.n+"<small>○"+s.c.o+"/"+s.m.n+"・平均"+Math.round(s.m.avg)+"点</small></th>"+MO().map(x=>"<td><a style='--c:"+s.col+"' href='"+NK.href(x.k,s.k,S.y)+"'><span>"+x.name.replace(/(解説|問題と|本番|まちがい)/,"$1<wbr>")+"</span></a></td>").join("")+"</tr>").join("");
 document.getElementById("adv").innerHTML=SB().map(s=>"<div style='--c:"+s.col+"'><b>"+s.n+"の対策</b><br>"+s.m.adv+"</div>").join("")}
 draw();NK.askName().then(draw);
