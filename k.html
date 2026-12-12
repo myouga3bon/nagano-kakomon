@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>解説のみ｜長野公立入試</title><meta name="theme-color" content="#f0a35e">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=27">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=28">
 <style>
 :root{--main:#f0a35e;--dark:#c4701e;--pale:#fff7ef;--line:#f7dcc0}
 .dnav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;position:sticky;top:0;background:#fffdf9;padding:6px 0;z-index:5;border-bottom:1px solid var(--line)}
@@ -33,7 +33,7 @@
 </style></head><body>
 <div id="shell"></div>
 <main id="main"><p>読み込み中…</p></main>
-<script src="core.js?v=27" data-page="K_kaisetsu"></script>
+<script src="core.js?v=28" data-page="K_kaisetsu"></script>
 <script>
 NK.shell({mode:"k",subj:true,onSubj:k=>{location.href=NK.href("k",k,NK.Y)}});
 const P=NK.param();
@@ -52,10 +52,10 @@ Promise.all([NK.load(P.s),loadKai()]).then(([D,K])=>{
        (k.ask?"<div class='ask'><span class='lb'>何を聞かれている？</span>"+k.ask+"</div>":"")+
        ((k.fig||[]).length?"<div class='kfigs'>"+k.fig.map(f=>"<figure><img loading='lazy' src='"+f.src+"?v="+NK.VER+"' alt='図'>"+(f.cap?"<figcaption>"+NK.esc(f.cap)+"</figcaption>":"")+"</figure>").join("")+"</div>":"")+
        "<div class='ans'><span class='lb'>答え</span>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b> ":"")+x.a+(multi?"<small>"+x.pt+"点</small>":"")+"</span>").join("")+"</div>"+
-       "<div class='kxbody' data-q='"+q.no+"'></div></div>"})});
+       (q.audio?NK.audioBar(q.audio):"")+"<div class='kxbody' data-q='"+q.no+"'></div></div>"})});
   if(curB!==null)h+="</section>";
   M.innerHTML=h;
   const draw=()=>{const E=NK.easy();M.querySelectorAll('.kxbody').forEach(el=>{const q=D.q.find(x=>x.no===el.dataset.q),k=K[q.no]||{};el.innerHTML=(E&&q.rate!=null&&q.rate<=40?"<div class='hinote'>🔺 正答率"+NK.pct(q.rate)+"のハイレベル問題です。まずは考え方をつかもう。上をめざす人は「くわしい」も見てください。</div>":"")+NK.kx(E&&(k.kxe||q.kxe)?(k.kxe||q.kxe):(k.kx||q.kx))})};
-  draw();NK.bindEasy(M.querySelector('.lvbar'),draw);
+  draw();NK.bindAudio(M);NK.bindEasy(M.querySelector('.lvbar'),draw);
 }).catch(e=>{document.getElementById("main").innerHTML="<div class='empty'>読み込めませんでした。再読み込みしてください。</div>"});
 </script></body></html>

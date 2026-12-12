@@ -384,3 +384,17 @@ body.th-E{background:#f4efe3}
 
 /* v22 サイト行き来ボタン */
 .appbar .gobt{background:#fff;color:#2b7bb9;border:2px solid #8fc4ea;border-radius:999px;padding:3px 12px;font-size:.85rem;text-decoration:none;white-space:nowrap;font-weight:bold}.appbar .gobt:hover{background:#eaf5fd}
+
+/* v28 放送台本 */
+.kx-daihon{background:#f1f8fd;border-left:5px solid #8fc9ea}.kx-daihon .kx-lb{background:#bfe3f6;color:#1d6388}
+.kx-dhn{font-size:.72rem;color:#7a8a94;margin-left:8px}
+.kx-dh{margin-top:4px}
+.kx-dl{display:grid;grid-template-columns:1.15fr 1fr;gap:4px 14px;padding:6px 2px;border-top:1px dashed #c9dfec}
+.kx-dl:first-child{border-top:0}
+.kx-dl .en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.55;color:#1c2b36}
+.kx-dl .ja{font-size:.9rem;line-height:1.6;color:#4a5a66}
+.kx-dl .sp{display:inline-block;font-family:system-ui,sans-serif;font-size:.72rem;background:#fff;border:1px solid #9cc9e3;color:#1d6388;border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:2px}
+.kx-dl .kc-b{background:linear-gradient(transparent 55%,#ffe58a 55%);color:inherit}
+@media(max-width:640px){.kx-dl{grid-template-columns:1fr;gap:1px}.kx-dl .ja{padding-left:.6em;border-left:3px solid #d5e6f0}}
+.kx-dh{container-type:inline-size}
+@container (max-width:520px){.kx-dl{grid-template-columns:1fr;gap:1px}.kx-dl .ja{padding-left:.6em;border-left:3px solid #d5e6f0}}
