@@ -1,0 +1,101 @@
+/* 解説ページ 見やすさ7パターン（サンプル）。body.calm と body.L1〜L7 */
+.k7bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #ddd;padding:8px 10px;font-family:inherit}
+.k7bar .t{font-weight:900;font-size:.95rem;margin-right:6px}
+.k7bar .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.k7bar a{display:inline-block;border:2px solid #bbb;border-radius:10px;padding:4px 10px;font-weight:800;color:#333;text-decoration:none;font-size:.88rem;background:#fff}
+.k7bar a.on{background:#333;color:#fff;border-color:#333}
+.k7bar .d{font-size:.85rem;color:#444;margin-top:6px;line-height:1.6}
+.kl,.kr{display:contents}
+
+/* ===== 共通：色をへらす（L1〜L7） ===== */
+body.calm .dnav{background:#fff!important;border-bottom:1px solid #e5e5e5}
+body.calm .dnav a{border:1.5px solid #ccc!important;color:#333!important;background:#fff!important}
+body.calm .dsec{border-left:0!important;background:none!important;padding-left:0}
+body.calm .dsec h2.dai,body.calm h2.dai{background:none!important;border:0!important;border-bottom:2px solid #333!important;border-radius:0!important;color:#222!important;padding:4px 2px!important}
+body.calm .kc{border:1.5px solid #ddd!important;box-shadow:none!important;border-radius:12px}
+body.calm .kc .no{color:#222!important}
+body.calm .kc .u{background:none!important;color:#666;padding:0}
+body.calm .bd.must,body.calm .bd.plus,body.calm .bd.hard{background:#fff!important;box-shadow:none!important;font-size:.75rem!important;padding:0 8px!important;border:1.5px solid currentColor}
+body.calm .bd.must{color:#c0396b!important}body.calm .bd.plus{color:#2f8a4f!important}body.calm .bd.hard{color:#666!important}
+body.calm .ask{background:none!important;border:0!important;padding:4px 0!important;color:#333}
+body.calm .ask .lb{background:none!important;padding:0!important;color:#777!important}
+body.calm .ask .lb::after{content:"："}
+body.calm .kfigs img,body.calm .kqimg img{border:0!important}
+body.calm .kfigs figcaption{display:none}
+body.calm .ans .lb{color:#222!important}
+body.calm .ans .chip{background:#fff!important;border:2px solid #d6336c!important;color:#d6336c}
+body.calm .lvbar{background:#f6f6f6!important;border:1px solid #ddd!important}
+body.calm .lvbar b{color:#333!important}
+body.calm .hinote{background:#fafafa!important;border:1px dashed #ccc!important;color:#555!important}
+body.calm .listen button{border-color:#bbb!important;color:#333!important;background:#fff!important}
+body.calm .listen button.play{background:#333!important;border-color:#333!important;color:#fff!important}
+body.calm .kx-blk{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.calm .kx-blk .kx-lb{background:none!important;color:#555!important;padding:0!important;border-radius:0!important;font-size:.8rem}
+body.calm .kx-ob li,body.calm .kx-bp{background:none!important;border:0!important;padding:1px 0!important}
+body.calm .kx-obk{color:#222!important}body.calm .kx-ar{color:#888!important}
+body.calm .kc-b{color:inherit!important;background:linear-gradient(transparent 60%,#ffe58a 60%)!important}
+body.calm .kc-r{color:#d6336c!important}
+body.calm .kx-yl li::before{color:#999!important}
+body.calm .kx-chigau ul{background:#f6f6f6!important}
+body.calm .kx-dl{border-top-color:#e5e5e5!important}
+body.calm .kx-dl .sp{border-color:#bbb!important;color:#555!important}
+body.calm .kx-dhn{color:#999}
+body.calm .muz{background:#fff!important;color:#c0396b!important;border-color:#c0396b!important}
+
+/* ===== L1 白とグレー：ラベルは灰色の小見出し、項目のあいだに細い線 ===== */
+body.L1 .kx-blk{padding:10px 2px!important;border-top:1px solid #e8e8e8!important}
+body.L1 .kxbody>.kx-blk:first-child{border-top:0!important}
+body.L1 .kx-blk .kx-lb{display:block;margin-bottom:4px;letter-spacing:.05em}
+
+/* ===== L2 1色（青）だけ：見出しと線は青、ほかは黒 ===== */
+body.L2 .kc{border-color:#cfe0f0!important}
+body.L2 .kx-blk{border-left:3px solid #1c74c4!important;padding:6px 12px!important;margin:10px 0!important}
+body.L2 .kx-blk .kx-lb{display:block;color:#1c74c4!important;font-weight:900;font-size:.85rem}
+body.L2 .kc-r,body.L2 .ans .chip{color:#1c74c4!important;border-color:#1c74c4!important}
+body.L2 .bd.must,body.L2 .bd.plus{color:#1c74c4!important}
+body.L2 .listen button.play{background:#1c74c4!important;border-color:#1c74c4!important}
+body.L2 .kc-b{background:linear-gradient(transparent 62%,#cfe3f7 62%)!important}
+body.L2 .dsec h2.dai{border-bottom-color:#1c74c4!important}
+
+/* ===== L3 教科書ふう：■見出し＋字下げ、背景も枠もなし ===== */
+body.L3 .kc{border:0!important;border-bottom:1px solid #ccc!important;border-radius:0!important;padding-left:0;padding-right:0}
+body.L3 .kx-blk{padding:4px 0 8px 1.2em!important}
+body.L3 .kx-blk .kx-lb{display:block;margin-left:-1.2em;color:#222!important;font-size:.95rem;font-weight:900}
+body.L3 .kx-blk .kx-lb::before{content:"■ "}
+
+/* ===== L4 見出しを左の列に：左に項目名、右に中身（表のように） ===== */
+body.L4 .kx-blk{display:grid!important;grid-template-columns:9em 1fr;column-gap:12px;padding:8px 0!important;border-top:1px solid #eee!important}
+body.L4 .kxbody>.kx-blk:first-child{border-top:0!important}
+body.L4 .kx-blk .kx-lb{grid-row:1/span 20;color:#777!important;font-weight:800;padding-top:2px!important;text-align:right}
+body.L4 .kx-blk>*:not(.kx-lb){grid-column:2}
+@media(max-width:640px){body.L4 .kx-blk{grid-template-columns:1fr}body.L4 .kx-blk .kx-lb{grid-row:auto;text-align:left}}
+
+/* ===== L5 2列：左に問題・答え・音声、右に解説（パソコン・タブレット横向き） ===== */
+@media(min-width:900px){
+ body.L5 main{max-width:1500px}
+ body.L5 .kc{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:22px;align-items:start}
+ body.L5 .kc>.qh{grid-column:1/-1}
+ body.L5 .kl{display:block;position:sticky;top:60px}
+ body.L5 .kr{display:block;border-left:1px solid #e5e5e5;padding-left:18px}
+}
+body.L5 .kx-blk{padding:8px 0!important;border-top:1px solid #eee!important}
+body.L5 .kxbody>.kx-blk:first-child{border-top:0!important}
+body.L5 .kx-blk .kx-lb{display:block;font-weight:800}
+
+/* ===== L6 番号ステップ：①②③…の順に読む ===== */
+body.L6 .kxbody{counter-reset:st;position:relative}
+body.L6 .kx-blk{counter-increment:st;position:relative;padding:6px 0 10px 2.6em!important}
+body.L6 .kx-blk::before{content:"";position:absolute;left:.85em;top:1.9em;bottom:-.2em;border-left:2px solid #e2e2e2}
+body.L6 .kxbody>.kx-blk:last-child::before{display:none}
+body.L6 .kx-blk .kx-lb{display:block;color:#222!important;font-weight:900;font-size:.92rem;margin-bottom:2px}
+body.L6 .kx-blk .kx-lb::before{content:counter(st);position:absolute;left:0;top:4px;width:1.75em;height:1.75em;line-height:1.75em;text-align:center;border-radius:50%;background:#333;color:#fff;font-size:.85rem}
+body.L6 .kx-cgwrap{counter-increment:none;padding-left:2.6em!important}
+body.L6 .kx-cgwrap::before{display:none}
+
+/* ===== L7 大きな文字・ゆったり：うすいクリーム1色、行間ひろめ ===== */
+body.L7 .kc{background:#fffdf7!important;border-color:#eee3cf!important;padding:18px 20px!important}
+body.L7 .kxbody{font-size:1.1rem;line-height:2}
+body.L7 .kx-blk{padding:10px 0!important;margin:6px 0!important}
+body.L7 .kx-blk .kx-lb{display:block;font-size:.9rem!important;color:#8a6d3b!important;font-weight:900}
+body.L7 .ask{font-size:1.05rem}
+body.L7 .kx-dl .en{font-size:1.12rem}
