@@ -1,0 +1,80 @@
+/* 解説ページ 見やすさ7パターン 第2弾（いまの形がもと・べた塗りなし）。body.line と body.M1〜M7 */
+.k7bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #ddd;padding:8px 10px}
+.k7bar .t{font-weight:900;font-size:.95rem;margin-right:6px}
+.k7bar .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.k7bar a{display:inline-block;border:2px solid #bbb;border-radius:10px;padding:4px 10px;font-weight:800;color:#333;text-decoration:none;font-size:.88rem;background:#fff}
+.k7bar a.on{background:#333;color:#fff;border-color:#333}
+.k7bar .d{font-size:.85rem;color:#444;margin-top:6px;line-height:1.6}
+.kl,.kr{display:contents}
+
+/* 項目ごとの色（いまの形と同じ色の系統） */
+body.line .kx-daihon{--bc:#3a9bd5}
+body.line .kx-miru{--bc:#2f7fd0}
+body.line .kx-toku{--bc:#7b8794}
+body.line .kx-yaku{--bc:#3aa363}
+body.line .kx-oboeru{--bc:#e08a1e}
+body.line .kx-bunpo{--bc:#8a6fd1}
+body.line .kx-kakunin{--bc:#9a9a94}
+
+/* ===== 共通：べた塗りをやめる ===== */
+body.line .dnav{background:#fff!important}
+body.line .dnav a{background:#fff!important;border-width:2px!important}
+body.line .dsec{background:none!important}
+body.line .dsec h2.dai,body.line h2.dai{background:#fff!important;border:2px solid var(--dc,#e889a8)!important;border-radius:10px!important}
+body.line .kc{box-shadow:none!important}
+body.line .bd.must,body.line .bd.plus,body.line .bd.hard{background:#fff!important;box-shadow:none!important;border:2px solid currentColor}
+body.line .bd.must{color:#d6336c!important}body.line .bd.plus{color:#2f8a4f!important}body.line .bd.hard{color:#667!important}
+body.line .kc .u{background:#fff!important;border:1px solid #ddd}
+body.line .ask{background:#fff!important}
+body.line .ask .lb{background:#fff!important;border:1.5px solid #b6c3d2}
+body.line .ans .chip{background:#fff!important}
+body.line .lvbar{background:#fff!important}
+body.line .hinote{background:#fff!important}
+body.line .listen button.play{background:#fff!important;color:#1d8fb8!important;border-color:#1daacf!important}
+body.line .kx-blk{background:#fff!important}
+body.line .kx-blk .kx-lb{background:#fff!important;color:var(--bc)!important}
+body.line .kx-ob li,body.line .kx-bp{background:#fff!important}
+body.line .kx-chigau ul{background:#fff!important;border:1.5px solid #e2e2e2}
+
+/* M1 枠だけ色：項目をその色の枠でかこむ（4辺） */
+body.M1 .kx-blk{border:2px solid var(--bc)!important;border-radius:12px!important}
+body.M1 .kx-blk .kx-lb{border:1.5px solid var(--bc);font-weight:900}
+body.M1 .kx-ob li{border-color:color-mix(in srgb,var(--bc) 40%,#fff)!important}
+
+/* M2 左の線だけ色：太い色の線＋色文字の見出し。ほかの辺は線なし */
+body.M2 .kx-blk{border:0!important;border-left:6px solid var(--bc)!important;border-radius:0 8px 8px 0!important;box-shadow:inset 0 0 0 1px #eee}
+body.M2 .kx-blk .kx-lb{display:block;padding:0!important;font-weight:900;font-size:.85rem}
+body.M2 .kx-ob li{border-color:#eee!important}
+
+/* M3 見出しラベルだけ色：枠はうすいグレー、ラベルを色の枠で */
+body.M3 .kx-blk{border:1.5px solid #dcdcdc!important;border-radius:12px!important}
+body.M3 .kx-blk .kx-lb{border:2px solid var(--bc);font-weight:900}
+body.M3 .kx-ob li{border-color:#e5e5e5!important}
+
+/* M4 うすい色＋枠：いまの形の色をずっとうすくして、枠に色 */
+body.M4 .kx-blk{background:color-mix(in srgb,var(--bc) 5%,#fff)!important;border:1.5px solid color-mix(in srgb,var(--bc) 60%,#fff)!important;border-radius:12px!important}
+body.M4 .kx-blk .kx-lb{background:transparent!important;font-weight:900;padding-left:0!important}
+body.M4 .kx-ob li{background:#fff!important;border-color:color-mix(in srgb,var(--bc) 30%,#fff)!important}
+
+/* M5 見出しに色の下線：見出しの下に色の線、中身は枠なし */
+body.M5 .kx-blk{border:0!important;padding:4px 2px 10px!important}
+body.M5 .kx-blk .kx-lb{display:block;padding:0 0 2px!important;margin-bottom:6px;border-bottom:2.5px solid var(--bc);font-weight:900;font-size:.9rem}
+body.M5 .kx-ob li{border-color:#eee!important}
+
+/* M6 枠色＋マーク：M1の枠に、項目ごとのマーク（色が見分けにくくても分かる） */
+body.M6 .kx-blk{border:2px solid var(--bc)!important;border-radius:12px!important}
+body.M6 .kx-blk .kx-lb{font-weight:900;padding-left:0!important}
+body.M6 .kx-daihon .kx-lb::before{content:"🔊 "}
+body.M6 .kx-miru .kx-lb::before{content:"👀 "}
+body.M6 .kx-toku .kx-lb::before{content:"✏️ "}
+body.M6 .kx-yaku .kx-lb::before{content:"🗣 "}
+body.M6 .kx-oboeru .kx-lb::before{content:"💡 "}
+body.M6 .kx-bunpo .kx-lb::before{content:"📘 "}
+body.M6 .kx-ob li{border-color:color-mix(in srgb,var(--bc) 40%,#fff)!important}
+
+/* M7 枠色・ゆったり：カードの外枠はグレー、項目は色の枠、文字少し大きく行間ひろめ */
+body.M7 .kc{border:1.5px solid #d9d9d9!important;padding:16px 18px!important}
+body.M7 .kx-blk{border:2px solid var(--bc)!important;border-radius:14px!important;padding:12px 16px!important;margin:12px 0!important}
+body.M7 .kx-blk .kx-lb{border:1.5px solid var(--bc);font-weight:900}
+body.M7 .kxbody{font-size:1.06rem;line-height:1.95}
+body.M7 .kx-ob li{border-color:color-mix(in srgb,var(--bc) 40%,#fff)!important}
