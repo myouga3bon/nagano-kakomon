@@ -24,4 +24,4 @@ const P=[
 ["D","サイドメニュー","#111827","top-d.html",["左に年度・教科のメニュー、右にその教科の成績と5つのやること","○の数・×△の数・平均点がカードで見える（ダッシュボード）","PC・タブレット横向き向き。スマホでは上にメニュー"]],
 ["E","黒板とカード","#2f4f3a","top-e.html",["黒板に5教科のカードが貼ってあり、カードの中のボタンを押すだけ","手書き風の文字で、教室の雰囲気。楽しく見える","年度は黒板の上で選ぶ"]]];
 document.getElementById("L").innerHTML=P.map(([k,n,c,u,pts])=>"<div class='pl' style='--c:"+c+"'><div><h2>案"+k+" <span>"+n+"</span></h2><ul>"+pts.map(p=>"<li>"+p+"</li>").join("")+"</ul><a class='go' href='"+u+"'>この案で開く ▶</a></div><div class='sh'><img src='kurabe/"+k+"_pc.jpg' alt='案"+k+" PC'><img src='kurabe/"+k+"_sp.jpg' alt='案"+k+" スマホ'></div></div>").join("");
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>

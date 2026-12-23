@@ -41,4 +41,4 @@ function draw(){S.save();
  document.getElementById("cards").innerHTML=NK.SUBJ.map(([k,n],i)=>{const m=NK.meta(S.y)[k],c=NK.cnt(k,S.y);return "<div class='card' style='--sc:"+NK.SCOL[k]+";--r:"+ROT[i]+"'><h2>"+NK.SICON[k]+" "+n+"</h2><div class='meta'>"+NK.yname(S.y)+"・"+m.n+"問・平均"+Math.round(m.avg)+"点　○"+c.o+"問 ×△"+c.x+"問</div><div class='ms'>"+NK.MODES.map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,k,S.y)+"'>"+x.icon+" "+x.name+"</a>").join("")+"</div><details><summary>対策アドバイスを見る</summary>"+m.adv+"</details></div>"}).join("");
  document.querySelectorAll("#yr [data-y]").forEach(b=>b.onclick=()=>{S.y=b.dataset.y;draw()})}
 document.addEventListener("nkname",draw);draw();NK.askName().then(draw);
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>

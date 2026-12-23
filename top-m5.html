@@ -39,4 +39,4 @@ function draw(){S.save();const yr=document.getElementById("yr");yr.innerHTML=YR(
 document.getElementById("tb").innerHTML=SB().map(s=>"<tr><th class='s' style='color:"+s.col+"'>"+LEAF(LC[s.k]||s.col)+s.n+"<small>○"+s.c.o+"/"+s.m.n+"・平均"+Math.round(s.m.avg)+"点</small></th>"+MO().map(x=>"<td><a style='--c:"+s.col+"' href='"+NK.href(x.k,s.k,S.y)+"'><span>"+x.name.replace(/(解説|問題と|本番|まちがい)/,"$1<wbr>")+"</span></a></td>").join("")+"</tr>").join("");
 document.getElementById("adv").innerHTML=SB().map(s=>"<div style='--c:"+s.col+"'><b>"+s.n+"の対策</b><br>"+s.m.adv+"</div>").join("")}
 draw();NK.askName().then(draw);
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>

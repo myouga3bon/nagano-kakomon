@@ -36,4 +36,4 @@ function draw(){S.save();const yr=document.getElementById("yr");yr.innerHTML=YR(
 const R=["-1.5deg","1deg","-.5deg","1.5deg","-1deg"];document.getElementById("bd").innerHTML=SB().map((s,i)=>"<div class='nt' style='--c:"+s.col+";--r:"+R[i]+"'><h2>"+s.ic+" "+s.n+"<span class='st'>○ "+s.c.o+" / "+s.m.n+"</span></h2><div class='m'>平均点の目安 "+Math.round(s.m.avg)+"点</div>"+MO().map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,s.k,S.y)+"'>"+x.icon+" "+x.name+"</a>").join("")+"</div>").join("");
 document.getElementById("adv").innerHTML="<b>✏️ "+NK.yname(S.y)+"の対策メモ</b><br>"+SB().map(s=>"<b style='color:"+s.col+"'>"+s.n+"</b>："+s.m.adv).join("<br>")}
 draw();NK.askName().then(draw);
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>

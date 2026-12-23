@@ -25,4 +25,4 @@ const P=[
 ["4","ダッシュボード","#4fae6e","top-m4.html",["「こんにちは、○○さん！」と名前で呼びかけ","教科ごとに○の割合を円グラフで表示","教科をえらぶと大きなカラーボタンが出る"]],
 ["5","ポップタイル","#a58bd6","top-m5.html",["教科×やることのタイルを押すだけ（今の一覧表を丸く）","いちばん少ないクリックで始められる","対策アドバイスは教科ごとのカード"]]];
 document.getElementById("L").innerHTML=P.map(([k,n,c,u,pts])=>"<div class='pl' style='--c:"+c+"'><div><h2>案"+k+" <span>"+n+"</span></h2><ul>"+pts.map(p=>"<li>"+p+"</li>").join("")+"</ul><a class='go' href='"+u+"'>この案で開く ▶</a></div><div class='sh'><img src='kurabe2/m"+k+"_pc.jpg' alt='パソコン'><img src='kurabe2/m"+k+"_sp.jpg' alt='スマホ'></div></div>").join("");
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>

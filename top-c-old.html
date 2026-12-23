@@ -47,4 +47,4 @@ function draw(){S.save();
  document.getElementById("adv").innerHTML=NK.SUBJ.map(([k,n])=>"<div style='--sc:"+NK.SCOL[k]+"'><b class='h'>"+n+"の対策</b>"+NK.meta(S.y)[k].adv+"</div>").join("");
  document.querySelectorAll("#yt [data-y]").forEach(b=>b.onclick=()=>{S.y=b.dataset.y;draw()})}
 document.addEventListener("nkname",draw);draw();NK.askName().then(draw);
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>

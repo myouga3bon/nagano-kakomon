@@ -42,4 +42,4 @@ const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y=
 const gr=document.getElementById("gr");gr.innerHTML=SB().map(s=>"<div class='ring "+(s.k===S.s?"on":"")+"' data-s='"+s.k+"' style='--c:"+s.col+";--p:"+s.pct+"'><div class='r'><div>"+s.ic+"</div></div><b>"+s.n+"</b><small>○ "+s.c.o+" / "+s.m.n+"問（"+s.pct+"%）</small></div>").join("");gr.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.s=b.dataset.s;draw()});
 const s=SB().find(x=>x.k===S.s);document.getElementById("go").innerHTML="<h2>"+s.ic+" "+s.n+"で何をする？</h2><div class='mds'>"+MO().map(x=>"<a style='--mc:"+x.col+"' href='"+NK.href(x.k,S.s,S.y)+"'>"+x.icon+" "+x.name+"<small>"+x.when+"</small></a>").join("")+"</div><div class='adv'>💬 "+s.m.adv+"</div>"}
 draw();NK.askName().then(draw);
-</script></body></html>
+</script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>
