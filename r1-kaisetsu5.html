@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>令和1年度 解説5パターン見本（大問1・2）</title>
+<meta name="claude:search" content="高校入試の過去問（5教科の大問1・2）の解説を、会話・ヒント3段・1行1ステップ・型あてはめ・ひとことの5つの書き方で見くらべるページ。教科とパターンをボタンで切りかえ、問題画像の下に解説が出る。パステル色のカード型の教材ページ。">
+<link rel="stylesheet" href="katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2b33;--sub:#6b6b78;--pink:#e8739d;--pinkp:#fde8f0;--blue:#3d8fd1;--bluep:#e3f1fc;--green:#4fae6e;--greenp:#e4f6ea;--orange:#ee9a3a;--orangep:#fff0de;--gray:#8b8f99;--grayp:#f1f2f5;--line:#e6e2e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#fbf9fb;font-size:17px;line-height:1.75}
+header{background:#fff;border-bottom:3px solid var(--pinkp);padding:12px 16px 8px;position:sticky;top:0;z-index:5}
+h1{font-size:20px;margin:0 0 6px;font-weight:900}
+h1 small{font-size:13px;color:var(--sub);font-weight:500;margin-left:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.row .lbl{font-size:13px;color:var(--sub);align-self:center;width:58px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.on{border-color:var(--pink);background:var(--pinkp);color:#b8416c}
+.ptab{border-radius:12px;padding:6px 12px;text-align:left;line-height:1.3}
+.ptab small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.ptab.on small{color:#b8416c}
+main{max-width:980px;margin:0 auto;padding:14px 12px 80px}
+.intro{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.intro b{color:#b8416c}
+.dhead{margin:26px 0 8px;font-size:18px;font-weight:900;border-left:8px solid var(--pink);padding-left:10px}
+.dhead small{font-weight:500;color:var(--sub);font-size:14px;margin-left:6px}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;margin:12px 0 18px;overflow:hidden}
+.card.z1{border-left:10px solid #f3a6c2}.card.z2{border-left:10px solid #8fd3a6}.card.z3{border-left:10px solid #b9bcc6}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px dashed var(--line)}
+.no{font-weight:900;font-size:18px}
+.unit{color:var(--sub);font-size:14px}
+.zone{font-size:12px;border-radius:999px;padding:2px 10px;font-weight:700}
+.z1 .zone{background:var(--pinkp);color:#b8416c}.z2 .zone{background:var(--greenp);color:#2f7d4a}.z3 .zone{background:var(--grayp);color:#555}
+.qimg{padding:10px 14px}
+.qimg img{max-width:100%;display:block;margin:0 auto}
+.vt .qimg img{max-height:560px}
+details.ctx{margin:0 14px 8px;border:2px solid var(--bluep);border-radius:12px}
+details.ctx summary{cursor:pointer;padding:6px 12px;font-weight:700;color:var(--blue);font-size:15px}
+details.ctx img{max-width:100%;display:block;margin:4px auto 10px}
+.listen{margin:0 14px 8px;display:flex;gap:6px;flex-wrap:wrap}
+.listen button{font:inherit;font-size:14px;border:2px solid var(--blue);background:var(--bluep);color:#1f5f93;border-radius:10px;padding:4px 12px;cursor:pointer;font-weight:700}
+.kbox{padding:6px 14px 14px}
+.ans{display:flex;gap:10px;align-items:flex-start;border:2px solid #f6c3d5;border-radius:12px;padding:8px 12px;margin:6px 0 10px;background:#fff}
+.ans .t{font-weight:900;color:#c2477a;white-space:nowrap}
+.ans .v{font-weight:700}
+.pname{font-size:13px;font-weight:900;color:#fff;background:var(--pink);display:inline-block;border-radius:8px;padding:1px 10px;margin:8px 0 4px}
+.p1 .pname{background:#e8739d}.p2 .pname{background:#3d8fd1}.p3 .pname{background:#4fae6e}.p4 .pname{background:#ee9a3a}.p5 .pname{background:#9b7fd1}.p0 .pname{background:#8b8f99}
+mark{background:linear-gradient(transparent 55%,#fff07a 55%);color:inherit;padding:0 1px}
+b.a{color:#d23c6e}
+/* 1 会話 */
+.talk{display:flex;flex-direction:column;gap:8px}
+.say{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.say .who{flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.say .bub{border-radius:14px;padding:6px 12px;border:2px solid}
+.say.t .who{background:var(--pinkp);color:#b8416c}.say.t .bub{border-color:#f6c3d5;background:#fff}
+.say.s{align-self:flex-end;flex-direction:row-reverse}.say.s .who{background:var(--bluep);color:#1f5f93}.say.s .bub{border-color:#bcdcf5;background:#f7fbff}
+/* 2 ヒント */
+.hints{display:flex;flex-direction:column;gap:8px}
+.hbtn{font:inherit;font-weight:900;font-size:16px;border:2px solid var(--blue);background:#fff;color:#1f5f93;border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left}
+.hbtn[disabled]{opacity:.45;cursor:default}
+.hbody{border:2px solid #bcdcf5;border-radius:12px;padding:8px 12px;background:#f7fbff}
+.hbody .ht{font-weight:900;color:#1f5f93;margin-right:6px}
+.hbody.last{border-color:#f6c3d5;background:#fff}.hbody.last .ht{color:#c2477a}
+.hreset{font:inherit;font-size:13px;border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;align-self:flex-start}
+/* 3 ステップ */
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #d9eee0}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st);flex:0 0 28px;height:28px;border-radius:50%;background:var(--greenp);color:#2f7d4a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+.snote{font-size:12px;color:var(--sub);margin:-2px 0 4px}
+/* 4 型 */
+.kata{border:2px solid #f7cf9f;border-radius:12px;padding:8px 12px}
+.kata .kn{font-weight:900;color:#b86a12}
+.kata ol{margin:4px 0 6px;padding-left:1.4em;color:#555}
+.kata .ap{border-top:2px dashed #f7cf9f;padding-top:6px}
+.kata .ap b.h{color:#b86a12;margin-right:6px}
+/* 5 ひとこと */
+.hito{display:grid;gap:6px}
+.hito div{border:2px solid #d8cdf2;border-radius:12px;padding:6px 12px}
+.hito .h{font-weight:900;color:#6a4fb0;margin-right:6px}
+/* 0 いまの解説 */
+.kx0 .tg{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:0 8px;margin:6px 6px 0 0;background:var(--grayp);color:#555}
+.kx0 .ar{color:#aaa;margin:0 4px}
+/* ならべる */
+.all .pbox{border-top:2px dashed var(--line);margin-top:10px;padding-top:4px}
+.all .pbox:first-of-type{border-top:0}
+footer{text-align:center;color:var(--sub);font-size:13px;margin:30px 0}
+@media(max-width:700px){header{position:static}.ptab small{display:none}.row .lbl{width:100%}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>令和1年度　解説5パターン見本<small>各教科 大問1・2／見くらべ用</small></h1>
+<div class="row" id="subjs"><span class="lbl">教科</span></div>
+<div class="row" id="pats"><span class="lbl">パターン</span></div>
+</header>
+<main>
+<div class="intro" id="intro"></div>
+<div id="list"></div>
+<footer>令和1年度（平成31年度）長野県公立高校入試　解説の書き方くらべ</footer>
+</main>
+<script>
+const SUBJ=[["math","数学"],["eng","英語"],["sci","理科"],["soc","社会"],["jpn","国語"]];
+const PATS=[
+ ["1","① 会話","先生と生徒のやりとり"],
+ ["2","② ヒント3段","ヒント→ヒント→答え"],
+ ["3","③ 1行1ステップ","正答率で行数が変わる"],
+ ["4","④ 型あてはめ","いつもの手順→この問題"],
+ ["5","⑤ ひとこと","決め手と次へ1行ずつ"],
+ ["all","5つならべる","1問ずつ全部くらべる"],
+ ["0","いまの解説","今のサイトの書き方"]];
+const DESC={
+ "1":"<b>① 会話</b>：先生と生徒のやりとりで、つまずく所を生徒が聞き、先生が答える形。読みものとして入りやすい。",
+ "2":"<b>② ヒント3段</b>：「ヒント1」「ヒント2」を押しながら自分で考え、最後に答えと解き方。自力で解く練習向け。",
+ "3":"<b>③ 1行1ステップ</b>：1行に1つの操作だけ。<b>正答率が高い問題は短く、低い問題ほど行数を多く</b>して途中を飛ばさない。",
+ "4":"<b>④ 型あてはめ</b>：先に「この問題の型」と、どの問題でも使える手順を見せ、この問題に当てはめる。類題に強くなる。",
+ "5":"<b>⑤ ひとこと</b>：答え＋「決め手」1行＋「次に出たら」1行だけ。直前の見直し・復習向け。",
+ "all":"<b>5つならべる</b>：1問ごとに①〜⑤を上から全部ならべます。どれが見やすいか、問題ごとにくらべられます。",
+ "0":"<b>いまの解説</b>：今の長野過去問サイト（令和1年度）にのっている解説です。くらべる基準として。"};
+const P=new URLSearchParams(location.search);
+let S=P.get("s")||"math",PT=P.get("p")||"1";
+const loaded={};
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function mk(s){return String(s).replace(/\^\^(.+?)\^\^/g,"<mark>$1</mark>").replace(/!!(.+?)!!/g,"<b class='a'>$1</b>")}
+function zone(r){r=Math.round(+r);return r>50?["z1","平均ゾーン"]:r>=40?["z2","平均プラスゾーン"]:["z3","差がつく問題"]}
+function ansHtml(q){return "<div class='ans'><span class='t'>答え</span><span class='v'>"+q.parts.map(p=>(q.parts.length>1?"<span style='color:#999;font-size:.85em'>"+esc(p.l)+"</span> ":"")+esc(p.a)).join("<br>")+"</div>"}
+function p1(q){return "<div class='talk'>"+q.k.kaiwa.map(([w,t])=>"<div class='say "+(w=="先"?"t":"s")+"'><div class='who'>"+(w=="先"?"先生":"生徒")+"</div><div class='bub'>"+mk(t)+"</div></div>").join("")+"</div>"}
+function p2(q,uid){const h=q.k.hint;return "<div class='hints' id='h"+uid+"' data-n='0'>"+
+ "<button class='hbtn' data-u='"+uid+"'>💡 ヒント1を見る</button><div class='hbody' hidden><span class='ht'>ヒント1</span>"+mk(h[0])+"</div>"+
+ "<button class='hbtn' data-u='"+uid+"' disabled>💡 ヒント2を見る</button><div class='hbody' hidden><span class='ht'>ヒント2</span>"+mk(h[1])+"</div>"+
+ "<button class='hbtn' data-u='"+uid+"' disabled>✅ 答えと解き方を見る</button><div class='hbody last' hidden><span class='ht'>答え</span>"+mk(h[2])+"</div>"+
+ "<button class='hreset' data-r='"+uid+"'>はじめから</button></div>"}
+function p3(q){const n=q.k.step.length;return "<div class='snote'>正答率 "+Math.round(q.rate)+"% → "+n+"行</div><ol class='steps'>"+q.k.step.map(s=>"<li><div>"+mk(s)+"</div></li>").join("")+"</ol>"}
+function p4(q){const [n,st,ap]=q.k.kata;return "<div class='kata'><div><span class='kn'>この問題の型：</span>"+mk(n)+"</div><ol>"+st.map(s=>"<li>"+mk(s)+"</li>").join("")+"</ol><div class='ap'><b class='h'>この問題では</b>"+mk(ap)+"</div></div>"}
+function p5(q){const [a,b]=q.k.hito;return "<div class='hito'><div><span class='h'>🔑 決め手</span>"+mk(a)+"</div><div><span class='h'>➡ 次に出たら</span>"+mk(b)+"</div></div>"}
+function p0(q){let s=q.kx||"";s=s.replace(/【ムズ】|【かなりムズ】/g,"");const T={"見る":"ここを見る","解く":"解き方","覚える":"覚えるワンポイント","ちがう":"他の選択肢","訳":"訳","文法":"文法・覚えるポイント"};
+ s=s.replace(/【(.+?)】/g,(m,t)=>"<br><span class='tg'>"+(T[t]||t)+"</span>").replace(/^<br>/,"").replace(/ ▶ /g,"<span class='ar'>▶</span>");return "<div class='kx0'>"+mk(s)+"</div>"}
+const FN={"1":p1,"2":p2,"3":p3,"4":p4,"5":p5,"0":p0};
+let uidc=0;
+function body(q,pt){const u=++uidc;const f=FN[pt];const showAns=pt!="2";return "<div class='p"+pt+"'><span class='pname'>"+PATS.find(x=>x[0]==pt)[1]+"</span>"+(showAns?ansHtml(q):"")+f(q,u)+"</div>"}
+function render(){
+ const D=window.K5&&window.K5[S];if(!D){document.getElementById("list").innerHTML="<p>読みこみ中…</p>";return}
+ document.getElementById("intro").innerHTML=DESC[PT]+"<br><span style='font-size:13px;color:#888'>左の色：ピンク＝平均ゾーン（正答率50%超）／緑＝平均プラスゾーン（40〜50%）／グレー＝差がつく問題（40%未満）</span>";
+ let h="",last="";uidc=0;
+ for(const q of D.q){
+  const dk=q.head;if(dk!=last){h+="<div class='dhead'>"+esc(q.head)+"<small>"+esc(q.title)+"</small></div>";last=dk}
+  const [zc,zn]=zone(q.rate);
+  h+="<div class='card "+zc+(q.vt?" vt":"")+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span><span class='unit'>"+esc(q.unit)+"</span><span class='zone'>正答率 "+Math.round(q.rate)+"%・"+zn+"</span></div>";
+  h+="<div class='qimg'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
+  if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>📄 問題の文章・図・資料を見る</summary>"+(c.startsWith("data:")?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
+  if(q.audio){const a=q.audio;h+="<div class='listen' data-file='"+a.file+"'><button data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button><button data-stop='1'>■ とめる</button></div>"}
+  h+="<div class='kbox"+(PT=="all"?" all":"")+"'>";
+  if(PT=="all"){for(const pt of ["1","2","3","4","5"])h+="<div class='pbox'>"+body(q,pt)+"</div>"}else h+=body(q,PT);
+  h+="</div></div>";
+ }
+ document.getElementById("list").innerHTML=h;
+}
+function load(s){if(window.K5&&window.K5[s]){render();return}document.getElementById("list").innerHTML="<p>読みこみ中…</p>";const sc=document.createElement("script");sc.src="k5/R1-"+s+".js?v=1";sc.onload=render;document.body.appendChild(sc)}
+function tabs(){
+ document.getElementById("subjs").innerHTML="<span class='lbl'>教科</span>"+SUBJ.map(([k,n])=>"<button class='tab"+(k==S?" on":"")+"' data-s='"+k+"'>"+n+"</button>").join("");
+ document.getElementById("pats").innerHTML="<span class='lbl'>パターン</span>"+PATS.map(([k,n,d])=>"<button class='tab ptab"+(k==PT?" on":"")+"' data-p='"+k+"'>"+n+"<small>"+d+"</small></button>").join("");
+}
+function go(){try{history.replaceState(null,"","?s="+S+"&p="+PT)}catch(e){}tabs();load(S)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.s){S=b.dataset.s;go();scrollTo(0,0);return}
+ if(b.dataset.p){PT=b.dataset.p;go();return}
+ if(b.classList.contains("hbtn")){const w=b.parentElement;b.disabled=true;b.nextElementSibling.hidden=false;const nb=b.nextElementSibling.nextElementSibling;if(nb&&nb.classList.contains("hbtn"))nb.disabled=false;b.style.display="none";return}
+ if(b.dataset.r){const w=document.getElementById("h"+b.dataset.r);const bs=w.querySelectorAll(".hbtn");bs.forEach((x,i)=>{x.style.display="";x.disabled=i>0});w.querySelectorAll(".hbody").forEach(x=>x.hidden=true);return}
+ const L=b.closest(".listen");if(L){if(!window._au){window._au=new Audio();window._au.addEventListener("timeupdate",()=>{if(window._end&&window._au.currentTime>=window._end){window._au.pause();window._end=0}})}
+  const A=window._au;if(b.dataset.stop){A.pause();return}if(!A.src.endsWith(L.dataset.file))A.src=L.dataset.file;const t=+b.dataset.t;window._end=+b.dataset.end||0;const g=()=>{A.currentTime=t;A.play()};if(A.readyState>=1)g();else A.addEventListener("loadedmetadata",g,{once:true})}
+});
+go();
+</script>
+</body>
+</html>
