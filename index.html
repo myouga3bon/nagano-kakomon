@@ -38,7 +38,6 @@ table{border-spacing:5px}
 th.s{font-size:1.05rem;padding:0 2px;width:7.5em}th.s small{font-size:.66rem}th.s .lf{width:22px;height:22px;vertical-align:-4px;margin-right:4px}
 td a{height:44px;border-radius:14px;border-width:1.5px}
 td a span{font-size:.92rem}
-td a.mh{background:#fff;border:2px dashed var(--c);color:#d6103a}td a.mh span{font-weight:800}td a.mh i{font-style:normal}@media(max-width:700px){td a.mh i{display:none}}
 td a:hover{transform:translateY(-2px)}
 .adv{gap:6px;margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .adv div{padding:6px 10px;font-size:.78rem;line-height:1.55;border-top-width:4px;border-radius:12px}
@@ -58,7 +57,7 @@ const LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"
 function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
 document.querySelectorAll(".lf3").forEach((e,i)=>e.innerHTML=(i?["#c4d710","#f9c159"]:["#8fc4ea","#f4abaf"]).map(c=>LEAF(c,34)).join(""));
 function draw(){S.save();document.getElementById('gob').href='botan.html?y='+NK.by(S.y);const yr=document.getElementById("yr");yr.innerHTML=YR().map(o=>"<button data-y='"+o.y+"' class='"+(o.on?"on":"")+"' "+(o.ok?"":"disabled")+">"+(o.ok?"":"🔒 ")+o.name+"</button>").join("");bindY(yr);
-document.getElementById("tb").innerHTML=SB().map(s=>"<tr><th class='s' style='color:"+s.col+"'>"+LEAF(LC[s.k]||s.col)+s.n+"<small>○"+s.c.o+"/"+s.m.n+"・平均"+Math.round(s.m.avg)+"点</small></th><td><a class='mh' style='--c:"+s.col+"' href='mohan.html?y="+S.y+"&s="+s.k+"'><span><i class=\'mi\'>📝</i>模範<wbr>解答</span></a></td>"+MO().map(x=>"<td><a style='--c:"+s.col+"' href='"+NK.href(x.k,s.k,S.y)+"'><span>"+x.name.replace(/(メイン|問題つき|間違い)/,"$1<wbr>")+"</span></a></td>").join("")+"</tr>").join("");
+document.getElementById("tb").innerHTML=SB().map(s=>"<tr><th class='s' style='color:"+s.col+"'>"+LEAF(LC[s.k]||s.col)+s.n+"<small>○"+s.c.o+"/"+s.m.n+"・平均"+Math.round(s.m.avg)+"点</small></th><td><a class='mh' style='--c:"+s.col+"' href='mohan.html?y="+S.y+"&s="+s.k+"'><span>模範<wbr>解答</span></a></td>"+MO().map(x=>"<td><a style='--c:"+s.col+"' href='"+NK.href(x.k,s.k,S.y)+"'><span>"+x.name.replace(/(メイン|問題つき|間違い)/,"$1<wbr>")+"</span></a></td>").join("")+"</tr>").join("");
 }
 draw();NK.askName().then(draw);
 </script><script src="https://myouga3bon.github.io/site-list/hikkoshi.js" defer></script></body></html>
