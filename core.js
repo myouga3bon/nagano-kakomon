@@ -18,7 +18,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="33";
+NK.VER="34";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -62,6 +62,17 @@ function kcol(h){return h.replace(/!!([\s\S]+?)!!/g,"<b class='kc-r'>$1</b>").re
 function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
 NK.kx=t=>kx(t);
+/* 問題ボタン（ピル2段）の番号と短い内容。みや選択 2026-12-27 */NK.DSHORT={R1:{math:{"1":"小問集合","2a":"代表値・連立","2b":"対称・作図","2c":"関数 y=ax²","3I":"一次関数","3I3":"一次関数の利用","3II":"グラフ","4I":"回転体の体積","4II":"相似の証明","4II3":"相似と面積比"},
+eng:{"1":"リスニング 絵","1b":"リスニング 応答","1c":"リスニング 発表","2I":"対話の空所","2I2":"パンフレット","2I3":"語順・語い","2II":"条件英作文","3":"長文 対話","3b":"長文 英作文","4":"長文 物語"},
+sci:{"1I":"菌類・消化","1II":"花・ふえ方","2I":"酸化銅の還元","2II":"中和とイオン","3I":"月の満ち欠け","3II":"地震","4I":"電磁誘導","4II":"凸レンズ"},
+soc:{"1I":"世界の国々","1II":"東北地方","2":"歴史 文化財","3":"人権・労働","3b":"財政・国際協力","4":"経済・エネルギー","4b":"産業革命・記述"},jpn:{}}};
+NK.dshort=(q,S,Y)=>{const DS=NK.DSHORT[Y||NK.Y]||{};const h=q.daiHead||"",t=q.daiTitle||"";
+  let m=h.match(/^(問\S+)\s*(.*)$/)||["",h,""];let num=m[1],rest=m[2]||"";
+  const r2=rest.match(/^([ⅠⅡⅢ]*(?:\(\d\))*)\s*(.*)$/);let sub=r2?r2[1]:"",word=r2?r2[2]:rest;
+  const w2=word.match(/^(.*?)(\(\d\))?$/);if(w2&&w2[2]){word=w2[1];sub=sub+w2[2]}
+  num=num+(sub?(/^[ⅠⅡⅢ]/.test(sub)?" ":"")+sub:"");
+  let c=word;if(!c){const p=t.match(/（([^）]+)）/);c=(p&&p[1].length<=10&&/[ぁ-んァ-ヶ一-龠]/.test(p[1])&&!/ノート|会話|原稿|インタビュー|説明/.test(p[1]))?p[1]:t.replace(/（.*$/,"")}
+  c=c.replace(/^リスニングテスト$/,"リスニング");if(c.length>9)c=c.slice(0,8)+"…";if(DS[S]&&DS[S][q.dai])c=DS[S][q.dai];return {num,c}};
 NK.easy=()=>NK.ls.get("nkEasy2",true);
 NK.easyBtn=()=>"<span class='easysw'><button data-e='1' class='"+(NK.easy()?"on":"")+"'>平均ねらいの説明</button><button data-e='0' class='"+(NK.easy()?"":"on")+"'>高得点ねらいの説明</button></span>";
 NK.bindEasy=function(el,redraw){el.querySelectorAll(".easysw button").forEach(b=>b.onclick=()=>{NK.ls.set("nkEasy2",b.dataset.e==="1");el.querySelectorAll(".easysw button").forEach(x=>x.classList.toggle("on",x.dataset.e===b.dataset.e));redraw()})};
