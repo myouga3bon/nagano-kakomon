@@ -95,13 +95,43 @@ body.tate .fig{writing-mode:horizontal-tb;height:calc(100% - 8px);width:max-cont
 body.tate .fig img{height:100%;width:auto;max-width:none;max-height:none}
 body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding:6px 14px 14px}
 .tnav button{font:inherit;font-size:16px;font-weight:700;border:2px solid #b9a3e0;background:#fff;color:#6b4fa8;border-radius:12px;padding:8px 18px;min-height:48px;cursor:pointer}
+/* トップ（メインのカコモンのトップに準じる、みや指示 2026-12-28） */
+body.top{background:#fff7fb}body.top header,body.top main{display:none}
+#top{display:none;max-width:880px;margin:0 auto;padding:8px 12px 30px;font-family:"Kosugi Maru","Zen Maru Gothic",sans-serif;color:#333}
+body.top #top{display:block}
+#top .tr{text-align:right;margin-top:6px}
+#top .ph{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:4px 0}
+#top h1{margin:0;font-size:1.5rem;color:#e8739d;text-shadow:2px 2px 0 #d3eafb;white-space:nowrap}
+#top h1 small{display:block;font-size:.85rem;color:#c2477a;text-shadow:none;text-align:center;font-weight:700;margin:0}
+.lf3{display:inline-flex;margin:0 4px;vertical-align:-4px}.lf3 .lf{margin:0}.lf3 .lf:nth-child(2){transform:rotate(70deg) translate(-6px,2px)}.lf3.r{transform:scaleX(-1)}
+#top .yrs{display:flex;justify-content:center;margin:6px 0 8px}
+#top .yrs span{background:#ffe682;color:#7a5a00;box-shadow:0 2px 0 #e8c64a;border-radius:10px;padding:5px 12px;font-size:.88rem}
+#top table{border-collapse:separate;border-spacing:5px;width:100%}
+#top th.s{text-align:left;white-space:nowrap;padding:0 2px;width:7.5em;font-size:1.05rem}#top th.s small{display:block;font-size:.66rem;color:#888}
+#top th.s .lf{width:22px;height:22px;vertical-align:-4px;margin-right:4px}
+#top td a{display:grid;place-items:center;text-decoration:none;color:#333;height:44px;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);transition:.15s}
+#top td a span{font-size:.92rem;font-weight:700}
+#top td a.mh span{color:#c0245c}
+#top td a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 35%,#fff)}
+#top .note{text-align:center;color:#888;font-size:.8rem;margin-top:10px}
+.logo-sign{display:inline-flex;align-items:center;gap:8px;background:#fff1dc;border:2px solid #ffc773;border-radius:12px;padding:3px 10px}
+.logo-tiles{display:inline-flex;gap:2px}.logo-tiles span{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;font-size:13px;font-weight:900;color:#231815}
+.logo-tiles .t1{background:#bbdcf4}.logo-tiles .t2{background:#f9c159}.logo-tiles .t3{background:#c4d710}.logo-tiles .t4{background:#f4abaf}
+.logo-name{font-size:15px;font-weight:900;color:#1daacf;letter-spacing:.04em}
+.hl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back,.mhl{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:3px 12px;color:#c2477a;background:#fff}
+@media(max-width:700px){#top h1{font-size:1.3rem}#top td a{height:42px}#top td a span{font-size:.8rem}#top th.s{width:auto;font-size:1rem}}
 footer{text-align:center;color:var(--sub);font-size:13px;margin:30px 0}
 @media(max-width:700px){header{position:static}body{font-size:16px}.tab{padding:6px 12px;font-size:15px}.tk li.eq{grid-template-columns:1fr;gap:0}.tk li.eq .n{padding-left:1em}}
 </style>
 </head>
 <body>
+<div id="top"><div class="tr"><span class="logo-sign"><span class="logo-tiles"><span class="t1">学</span><span class="t2">習</span><span class="t3">空</span><span class="t4">間</span></span><span class="logo-name">稲里教室</span></span></div>
+<div class="ph"><h1><span class="lf3"></span>カコモン<span class="lf3 r"></span><small>令和１年ていねい解説</small></h1></div>
+<div class="yrs"><span>令和1年度</span></div><table id="tb"></table>
+<p class="note">教科の「ていねい解説」を押してね。国語は縦書きでも読めます。</p></div>
 <header>
-<h1>令和1年度　解説<small>答え＋解き方／5教科・全問</small></h1>
+<div class="hl"><a class="back" href="?">◀ トップ</a><h1>令和1年度　ていねい解説<small>答え＋解き方</small></h1><a class="mhl" id="mhl" href="#">模範解答</a></div>
 <div class="row"><span id="subjs" style="display:contents"></span><span class="rates" id="rates"></span></div>
 </header>
 <main>
@@ -182,7 +212,7 @@ function seeLi(li){if(!document.body.classList.contains("tate")){li.scrollIntoVi
  if(r.left<a.left+10)k.scrollBy({left:r.left-a.left-40,behavior:"smooth"});else if(r.right>a.right-10)k.scrollBy({left:r.right-a.right+40,behavior:"smooth"});
  const c=k.closest(".card").getBoundingClientRect();if(c.bottom>innerHeight||c.top<0)k.scrollIntoView({block:"nearest",inline:"nearest"});}
 function tabs(){document.getElementById("subjs").innerHTML=SUBJ.map(([k,n])=>"<button class='tab"+(k==S?" on":"")+"' data-s='"+k+"'>"+n+"</button>").join("")+(S=="jpn"?"<button class='tab ttog"+(TATE?" on":"")+"' data-tate='1'>"+(TATE?"縦書き：オン":"縦書きで読む")+"</button>":"");tateMode()}
-function go(){rates();try{history.replaceState(null,"","?s="+S)}catch(e){}tabs();load(S)}
+function go(){rates();document.getElementById("mhl").href=MOH+S;try{history.replaceState(null,"","?s="+S)}catch(e){}tabs();load(S)}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.s){stopRead();S=b.dataset.s;go();scrollTo(0,0);return}
@@ -193,7 +223,13 @@ document.addEventListener("click",e=>{
  const L=b.closest(".listen");if(L){if(!window._au){window._au=new Audio();window._au.addEventListener("timeupdate",()=>{if(window._end&&window._au.currentTime>=window._end){window._au.pause();window._end=0}})}
   const A=window._au;if(b.dataset.stop){A.pause();return}if(!A.src.endsWith(L.dataset.file))A.src=L.dataset.file;const t=+b.dataset.t;window._end=+b.dataset.end||0;const g=()=>{A.currentTime=t;A.play()};if(A.readyState>=1)g();else A.addEventListener("loadedmetadata",g,{once:true})}
 });
-go();
+const TOPS=[["math","数学",32,51],["eng","英語",37,49],["sci","理科",35,44],["soc","社会",32,55],["jpn","国語",26,67]];
+const SCOL={math:"#5ea6dc",eng:"#e889a8",sci:"#5cba7d",soc:"#f0a050",jpn:"#a58bd6"},LC={math:"#1daacf",eng:"#f4abaf",sci:"#c4d710",soc:"#f9c159",jpn:"#8fc4ea"};
+const MOH=(location.pathname.indexOf("nagano-r1-teinei")>=0?"../nagano-kakomon/":"")+"mohan.html?y=R1&s=";
+function LEAF(c,w){w=w||30;return "<svg class='lf' width='"+w+"' height='"+w+"' viewBox='0 0 40 40'><path d='M6 34 C6 14 18 5 35 5 C35 22 26 34 6 34Z' fill='"+c+"'/><path d='M6 34 C14 25 22 17 30 10' stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>"}
+function topView(){document.body.classList.add("top");document.querySelectorAll(".lf3").forEach((e,i)=>e.innerHTML=(i?["#c4d710","#f9c159"]:["#8fc4ea","#f4abaf"]).map(c=>LEAF(c,24)).join(""));
+ document.getElementById("tb").innerHTML=TOPS.map(([k,n,q,a])=>"<tr><th class='s' style='color:"+SCOL[k]+"'>"+LEAF(LC[k])+n+"<small>全"+q+"問・平均"+a+"点</small></th><td><a class='mh' style='--c:"+SCOL[k]+"' href='"+MOH+k+"'><span>模範解答</span></a></td><td><a style='--c:"+SCOL[k]+"' href='?s="+k+"'><span>ていねい解説</span></a></td></tr>").join("")}
+if(!P.get("s"))topView();else go();
 </script>
 </body>
 </html>
