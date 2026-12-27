@@ -29,6 +29,15 @@ body{margin:0;background:#fff7fb;font-family:"Kosugi Maru",sans-serif;color:#333
 .pk.r{width:2.6%;margin:-1.3% 0 0 -1.3%;box-shadow:0 0 0 2px #e0157f}
 @keyframes fuwa{0%,100%{transform:scale(.8)}50%{transform:scale(1.35)}}
 
+/* 見本 ?fw=1〜5（みや 2026-12-28「もっとゆっくり、3割小さく」） */
+.sheet[class*=fw] .pk{width:1.3%;margin:-.65% 0 0 -.65%}
+.sheet[class*=fw] .pk.r{width:1.82%;margin:-.91% 0 0 -.91%;box-shadow:0 0 0 1.5px #e0157f}
+.fw1 .pk{animation:fw1 3s ease-in-out infinite}@keyframes fw1{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
+.fw2 .pk{animation:fw2 4s ease-in-out infinite}@keyframes fw2{0%,100%{transform:scale(.85)}50%{transform:scale(1.2)}}
+.fw3 .pk{animation:fw3 3.5s ease-in-out infinite}@keyframes fw3{0%,100%{transform:scale(.95);opacity:.55}50%{transform:scale(1.05);opacity:1}}
+.fw4 .pk{animation:fw4 5s ease-in-out infinite}@keyframes fw4{0%,100%{transform:scale(.9)}50%{transform:scale(1.25)}}
+.fw5 .pk{animation:fw5 4s ease-in-out infinite}@keyframes fw5{0%,60%,100%{transform:scale(1)}25%{transform:scale(1.2)}}
+.fw1 .pk,.fw2 .pk,.fw3 .pk,.fw4 .pk,.fw5 .pk{animation-delay:0s!important}
 .none{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#888}
 </style></head><body><div class="w">
 <div class="top"><a class="home" id="home" href="index.html">🏠 トップ</a><h1 id="ttl">模範解答</h1></div>
@@ -51,7 +60,7 @@ const M=document.getElementById("main");
 if(!(NK.MOHAN||[]).includes(Y)){M.innerHTML="<div class='none'>この年度の模範解答は準備中です。</div>";return}
 const sc=document.createElement("script");sc.src="mohan/"+Y+".js?v="+NK.VER+"p";
 sc.onload=()=>{const N=((window.MOHAN||{})[Y]||{})[S]||[];
-  M.innerHTML="<div class='sheet'><img src='mohan/"+Y+"-"+S+".jpg?v="+NK.VER+"p' alt='"+SN[S]+"の模範解答'>"+N.map((o,i)=>"<button class='hs' data-i='"+i+"' title='※"+o.n+"' style='left:"+o.x+"%;top:"+o.y+"%;width:"+o.w+"%;height:"+o.h+"%'></button>").join("")+(((window.MOHANPK||{})[Y]||{})[S]||[]).map(a=>"<i class='pk"+(a[2]?" r":"")+"' style='left:"+a[0]+"%;top:"+a[1]+"%;animation-delay:-"+((a[0]+a[1])%16/10)+"s'></i>").join("")+"</div>";
+  const FW=(new URLSearchParams(location.search).get('fw')||'').replace(/\D/g,'');M.innerHTML="<div class='sheet"+(FW?" fw"+FW:"")+"'><img src='mohan/"+Y+"-"+S+".jpg?v="+NK.VER+"p' alt='"+SN[S]+"の模範解答'>"+N.map((o,i)=>"<button class='hs' data-i='"+i+"' title='※"+o.n+"' style='left:"+o.x+"%;top:"+o.y+"%;width:"+o.w+"%;height:"+o.h+"%'></button>").join("")+(((window.MOHANPK||{})[Y]||{})[S]||[]).map(a=>"<i class='pk"+(a[2]?" r":"")+"' style='left:"+a[0]+"%;top:"+a[1]+"%;animation-delay:-"+((a[0]+a[1])%16/10)+"s'></i>").join("")+"</div>";
   const pop=document.getElementById("pop");
   M.querySelectorAll(".hs").forEach(b=>b.onclick=()=>{const o=N[+b.dataset.i];document.getElementById("pt").textContent="※"+o.n+"　"+o.t;document.getElementById("pb").innerHTML=o.b;pop.classList.add("on")});
   document.getElementById("px").onclick=()=>pop.classList.remove("on");
