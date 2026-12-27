@@ -18,7 +18,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="32";
+NK.VER="33";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -63,7 +63,7 @@ function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
 NK.kx=t=>kx(t);
 NK.easy=()=>NK.ls.get("nkEasy2",true);
-NK.easyBtn=()=>"<span class='easysw'><button data-e='1' class='"+(NK.easy()?"on":"")+"'>やさしい（基本）</button><button data-e='0' class='"+(NK.easy()?"":"on")+"'>くわしい（ハイレベル）</button></span>";
+NK.easyBtn=()=>"<span class='easysw'><button data-e='1' class='"+(NK.easy()?"on":"")+"'>平均ねらいの説明</button><button data-e='0' class='"+(NK.easy()?"":"on")+"'>高得点ねらいの説明</button></span>";
 NK.bindEasy=function(el,redraw){el.querySelectorAll(".easysw button").forEach(b=>b.onclick=()=>{NK.ls.set("nkEasy2",b.dataset.e==="1");el.querySelectorAll(".easysw button").forEach(x=>x.classList.toggle("on",x.dataset.e===b.dataset.e));redraw()})};
 function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\s*/,"");
  t=t.indexOf("【見る】")>=0?t.replace(/【根拠】/g,"<br>"):t.replace(/【根拠】/,"【見る】").replace(/【根拠】/g,"<br>");
