@@ -32,7 +32,7 @@
 .lvbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 0;padding:8px 12px;background:#e1f0fc;border:2px solid #8fc6ef;border-radius:12px}.lvbar b{color:#2f5f8f}
 .hinote{margin:6px 0;padding:6px 10px;background:#fff6ea;border:1.5px dashed #f6cf9c;border-radius:10px;font-size:.88rem;color:#8a5a1e}.lvbar small{color:#4b5563;flex-basis:100%}
 .empty{background:var(--pale);border-radius:14px;padding:16px;text-align:center;font-weight:800}
-</style><style>.mbtn{font-family:inherit;cursor:pointer;font-weight:800;font-size:.8rem;margin-left:8px;padding:3px 11px;border-radius:999px;border:2px solid #222;background:#222;color:#fff;vertical-align:middle}.mbtn:hover{opacity:.85}.mbtn.on{background:#e0243c;border-color:#e0243c}</style></head><body>
+</style><style>.mbtn{position:relative;cursor:pointer;width:28px;height:28px;margin-left:12px;padding:0;border:2.5px solid #9cc8ec;border-radius:5px;background:#eaf5fd;vertical-align:middle}.mbtn:hover{border-color:#6aaee0}.mbtn.on{background:#fff;border-color:#9cc8ec}.mbtn.on::after{content:'✓';position:absolute;left:1px;top:-13px;font-size:40px;font-weight:900;line-height:1;color:#e0243c;font-family:sans-serif}</style></head><body>
 <div id="shell"></div>
 <main id="main"><p>読み込み中…</p></main>
 <script src="core.js?v=37" data-page="K_kaisetsu"></script>
@@ -53,7 +53,7 @@ Promise.all([NK.load(P.s),loadKai()]).then(([D,K])=>{
       h+="<div class='kc' id='k_"+q.id+"'><div class='qh'><span class='no'>"+NK.esc(q.subj)+" 問"+NK.esc(q.no)+"</span><span class='u'>"+NK.esc(q.unit)+"</span><span class='bd "+q.band+"'>"+NK.BAND[q.band]+"</span><span class='rt'>"+q.pt+"点・県の正答率 <b>"+NK.pct(q.rate)+"</b></span></div>"+
        (k.ask?"<div class='ask'><span class='lb'>何を聞かれている？</span>"+k.ask+"</div>":"")+
        ((k.fig||[]).length?"<div class='kfigs'>"+k.fig.map(f=>"<figure><img loading='lazy' src='"+f.src+"?v="+NK.VER+"' alt='図'>"+(f.cap?"<figcaption>"+NK.esc(f.cap)+"</figcaption>":"")+"</figure>").join("")+"</div>":"")+
-       (q.audio&&!(k.fig||[]).length?"<div class='qimg kqimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>":"")+"<div class='ans'><span class='lb'>答え</span>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b> ":"")+x.a+(multi?"<small>"+x.pt+"点</small>":"")+"</span>").join("")+"<button class='mbtn' data-id='"+q.id+"'>まちがえた！</button></div>"+
+       (q.audio&&!(k.fig||[]).length?"<div class='qimg kqimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>":"")+"<div class='ans'><span class='lb'>答え</span>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b> ":"")+x.a+(multi?"<small>"+x.pt+"点</small>":"")+"</span>").join("")+"<button class='mbtn' title='まちがえた' aria-label='まちがえた' data-id='"+q.id+"'></button></div>"+
        (q.audio?NK.audioBar(q.audio):"")+"<div class='kxbody' data-q='"+q.no+"'></div></div>"})});
   if(curB!==null)h+="</section>";
   M.innerHTML=h;
