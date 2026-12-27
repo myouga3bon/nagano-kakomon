@@ -25,6 +25,10 @@ body{margin:0;background:#fff7fb;font-family:"Kosugi Maru",sans-serif;color:#333
 .pop .bd{font-size:.95rem;line-height:1.8}
 .pop .bd b{color:#2b7bc4}
 .pop button.x{float:right;font-family:inherit;border:2px solid #ddd;background:#fff;border-radius:999px;padding:3px 12px;font-weight:800;cursor:pointer}
+.pk{position:absolute;width:1.86%;aspect-ratio:1;margin:-.93% 0 0 -.93%;border-radius:50%;background:rgba(255,80,160,.45);mix-blend-mode:multiply;pointer-events:none;animation:fuwa 1.6s ease-in-out infinite}
+.pk.r{width:2.6%;margin:-1.3% 0 0 -1.3%;box-shadow:0 0 0 2px #e0157f}
+@keyframes fuwa{0%,100%{transform:scale(.8)}50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.pk{animation:none}}
 .none{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#888}
 </style></head><body><div class="w">
 <div class="top"><a class="home" id="home" href="index.html">🏠 トップ</a><h1 id="ttl">模範解答</h1></div>
@@ -45,9 +49,9 @@ document.getElementById("ttl").textContent=NK.yname(Y)+"　"+SN[S]+"　模範解
 document.title=SN[S]+" 模範解答｜"+NK.yname(Y);
 const M=document.getElementById("main");
 if(!(NK.MOHAN||[]).includes(Y)){M.innerHTML="<div class='none'>この年度の模範解答は準備中です。</div>";return}
-const sc=document.createElement("script");sc.src="mohan/"+Y+".js?v="+NK.VER;
+const sc=document.createElement("script");sc.src="mohan/"+Y+".js?v="+NK.VER+"p";
 sc.onload=()=>{const N=((window.MOHAN||{})[Y]||{})[S]||[];
-  M.innerHTML="<div class='sheet'><img src='mohan/"+Y+"-"+S+".jpg?v="+NK.VER+"' alt='"+SN[S]+"の模範解答'>"+N.map((o,i)=>"<button class='hs' data-i='"+i+"' title='※"+o.n+"' style='left:"+o.x+"%;top:"+o.y+"%;width:"+o.w+"%;height:"+o.h+"%'></button>").join("")+"</div>";
+  M.innerHTML="<div class='sheet'><img src='mohan/"+Y+"-"+S+".jpg?v="+NK.VER+"p' alt='"+SN[S]+"の模範解答'>"+N.map((o,i)=>"<button class='hs' data-i='"+i+"' title='※"+o.n+"' style='left:"+o.x+"%;top:"+o.y+"%;width:"+o.w+"%;height:"+o.h+"%'></button>").join("")+(((window.MOHANPK||{})[Y]||{})[S]||[]).map(a=>"<i class='pk"+(a[2]?" r":"")+"' style='left:"+a[0]+"%;top:"+a[1]+"%;animation-delay:-"+((a[0]+a[1])%16/10)+"s'></i>").join("")+"</div>";
   const pop=document.getElementById("pop");
   M.querySelectorAll(".hs").forEach(b=>b.onclick=()=>{const o=N[+b.dataset.i];document.getElementById("pt").textContent="※"+o.n+"　"+o.t;document.getElementById("pb").innerHTML=o.b;pop.classList.add("on")});
   document.getElementById("px").onclick=()=>pop.classList.remove("on");
