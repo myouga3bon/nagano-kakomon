@@ -80,7 +80,7 @@ mark.on{background-size:100% 100%}
 .tnav{display:none}
 body.tate .kbox{width:100%;writing-mode:vertical-rl;text-orientation:mixed;height:min(64vh,560px);overflow-x:auto;overflow-y:hidden;padding:14px 12px 10px;line-height:1.9;scroll-behavior:smooth;overscroll-behavior-x:contain}
 body.tate .box{height:100%;margin:0 0 0 14px;padding:14px 8px 14px 6px;max-height:100%}
-body.tate .box>.h{margin:0 0 0 4px}
+body.tate .box>.h{margin:0 0 0 4px}body.tate .box.t>.h{display:inline-block}
 body.tate .tk li{padding:1.1em 4px 0 4px;width:auto;height:fit-content;max-height:100%}
 body.tate .tk li.tx::before{left:auto;right:.72em;top:.15em}
 body.tate .tk li::after{left:auto;right:0;bottom:auto;top:0;width:3px;height:0}
@@ -88,7 +88,8 @@ body.tate .tk li.rd::after{width:3px;height:100%;transition:height var(--d,3s) l
 body.tate .tk li.dn::after{width:3px;height:100%}
 body.tate mark{background-image:linear-gradient(to right,transparent 46%,#ffe46b 46%);background-size:100% 0%}
 body.tate mark.on{background-size:100% 100%}
-body.tate .spk{position:static;writing-mode:horizontal-tb;margin:0 0 0 6px;align-self:flex-start}
+body.tate .spk{position:static;display:inline-flex;writing-mode:vertical-rl;margin:8px 0 0 4px;padding:10px 4px 12px;min-height:0;min-width:40px;border-radius:999px;vertical-align:top}
+body.tate .spk svg{margin-bottom:2px}
 body.tate .anv{font-size:1.1em}
 body.tate .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
 /* 縦書きの文字の向き：1〜3けたの数字・2けた＋%・英字2文字は縦中横、英字1文字は正立、ローマ数字（Ⅰ・Ⅱ）は縦中横、英単語（3文字以上）は横倒しのまま */
