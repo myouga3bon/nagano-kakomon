@@ -18,7 +18,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="39";
+NK.VER="40";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -29,9 +29,9 @@ NK.dev=()=>{let d=NK.ls.get("nkDev","");if(!d){d="端末-"+Math.random().toStrin
 NK.name=()=>NK.ls.get("nkName","")||NK.dev();
 NK.realName=()=>NK.ls.get("nkName","");
 NK.useName=function(v){v=String(v||"").trim().slice(0,20);if(!v||v===NK.realName())return false;
-  const from=NK.name(),A=NK.ls.get("nkRec_"+from,{}),B=NK.ls.get("nkRec_"+v,{});
+  const from=NK.name(),A=NK.isTok(from)?{}:NK.ls.get("nkRec_"+from,{}),B=NK.ls.get("nkRec_"+v,{});  /* 別の生徒の印からは引きつがない（共用の端末で記録がまざらないように） */
   Object.keys(A).forEach(k=>{if(!B[k]||(A[k].t||0)>(B[k].t||0))B[k]=A[k]});NK.ls.set("nkRec_"+v,B);
-  ["nkExamHist_"].forEach(p=>{const x=NK.ls.get(p+from,null);if(x&&!NK.ls.get(p+v,null))NK.ls.set(p+v,x)});
+  ["nkExamHist_"].forEach(p=>{const x=NK.isTok(from)?null:NK.ls.get(p+from,null);if(x&&!NK.ls.get(p+v,null))NK.ls.set(p+v,x)});
   NK.ls.set("nkName",v);document.dispatchEvent(new Event("nkname"));return true};
 NK.askName=function(){
   if(NK._me)return NK._me;
@@ -156,7 +156,8 @@ NK.bindAudio=function(el){el.querySelectorAll(".listen").forEach(L=>L.querySelec
 }))};
 /* ---------- 共通バー ---------- */
 NK.logo="<span class='logo-sign'><span class='logo-tiles'><span class='t1'>学</span><span class='t2'>習</span><span class='t3'>空</span><span class='t4'>間</span></span><span class='logo-name'>稲里教室</span></span>";
-NK.whoBtn=function(el){const upd=()=>{const n=NK.realName();el.textContent="👤 "+n;el.hidden=!n;el.style.display=n?"":"none"};upd();document.addEventListener("nkname",upd);el.onclick=null};
+NK.isTok=n=>/^生徒-/.test(n||"");  /* 稲里アプリの /_me が返す生徒ごとの印（名前ではない）。画面には出さない（みや 2026-12-28） */
+NK.whoBtn=function(el){const upd=()=>{const r=NK.realName(),n=NK.isTok(r)?"":r;el.textContent="👤 "+n;el.hidden=!n;el.style.display=n?"":"none"};upd();document.addEventListener("nkname",upd);el.onclick=null};
 NK.flush();
 
 /* ---------- サイトの構成（年度・教科・モード） ---------- */
