@@ -25,10 +25,10 @@ body{margin:0;background:#fff7fb;font-family:"Kosugi Maru",sans-serif;color:#333
 .pop .bd{font-size:.95rem;line-height:1.8}
 .pop .bd b{color:#2b7bc4}
 .pop button.x{float:right;font-family:inherit;border:2px solid #ddd;background:#fff;border-radius:999px;padding:3px 12px;font-weight:800;cursor:pointer}
-/* 平均点をとるための問題のマーク（みや決定 2026-12-28：こいピンク、だんだん大小、ふちどりと同じ大きさ、0.85倍⇔1.2倍を1秒で1往復） */
+/* 平均点をとるための問題のマーク（みや決定 2026-12-28：ピンク、だんだん大小、大きいほどこく小さいほどうすく、ふちどりと同じ大きさ、0.85倍⇔1.2倍を1秒で1往復） */
 .pk{position:absolute;width:1.82%;aspect-ratio:1;margin:-.91% 0 0 -.91%;border-radius:50%;background:rgba(255,40,140,.75);mix-blend-mode:multiply;pointer-events:none;animation:fuwa 1s ease-in-out infinite}
 .pk.r{box-shadow:0 0 0 1.5px #e0157f}
-@keyframes fuwa{0%,100%{transform:scale(.85)}50%{transform:scale(1.2)}}
+@keyframes fuwa{0%,100%{transform:scale(.85);background:rgba(255,80,160,.2)}50%{transform:scale(1.2);background:rgba(255,40,140,.75)}}
 .none{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#888}
 </style></head><body><div class="w">
 <div class="top"><a class="home" id="home" href="index.html">🏠 トップ</a><h1 id="ttl">模範解答</h1></div>
