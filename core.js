@@ -18,21 +18,26 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="37";
+NK.VER="38";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
 /* ---------- 生徒・記録 ---------- */
-NK.name=()=>NK.ls.get("nkName","");
-NK.askName=function(force){
-  return new Promise(ok=>{
-    if(NK.name()&&!force)return ok(NK.name());
-    const m=document.createElement("div");m.className="modal";
-    m.innerHTML="<div class='box'><b style='font-size:1.15rem'>名前を入れてください</b><div style='font-size:.85rem;color:#667;margin-top:4px'>ニックネームか塾の番号でOK。この名前で記録がたまり、ほかの端末でも続きができます。</div><input id='nkNm' maxlength='20' placeholder='例：いなさと たろう'><button class='go'>はじめる</button></div>";
-    document.body.appendChild(m);const ip=m.querySelector("input");ip.value=NK.name();ip.focus();
-    const go=()=>{const v=ip.value.trim();if(!v){ip.focus();return}NK.ls.set("nkName",v);m.remove();document.dispatchEvent(new Event("nkname"));NK.pull().finally(()=>ok(v))};
-    m.querySelector(".go").onclick=go;ip.onkeydown=e=>{if(e.key==="Enter")go()};
-  });
+/* みや指示 2026-12-28：名前の入力はなくした。記録は、前に入れた名前があればその名前、なければこの端末の自動の番号（nkDev）で残す。
+   稲里アプリの入口が生徒コードとニックネームを渡せるようになったら（/_me が {nick} を返す）、そのニックネームに切りかえ、端末の記録を引きつぐ。 */
+NK.dev=()=>{let d=NK.ls.get("nkDev","");if(!d){d="端末-"+Math.random().toString(36).slice(2,8);NK.ls.set("nkDev",d)}return d};
+NK.name=()=>NK.ls.get("nkName","")||NK.dev();
+NK.realName=()=>NK.ls.get("nkName","");
+NK.useName=function(v){v=String(v||"").trim().slice(0,20);if(!v||v===NK.realName())return false;
+  const from=NK.name(),A=NK.ls.get("nkRec_"+from,{}),B=NK.ls.get("nkRec_"+v,{});
+  Object.keys(A).forEach(k=>{if(!B[k]||(A[k].t||0)>(B[k].t||0))B[k]=A[k]});NK.ls.set("nkRec_"+v,B);
+  ["nkExamHist_"].forEach(p=>{const x=NK.ls.get(p+from,null);if(x&&!NK.ls.get(p+v,null))NK.ls.set(p+v,x)});
+  NK.ls.set("nkName",v);document.dispatchEvent(new Event("nkname"));return true};
+NK.askName=function(){
+  if(NK._me)return NK._me;
+  NK._me=fetch("/_me",{credentials:"same-origin"}).then(r=>r.ok&&/json/.test(r.headers.get("content-type")||"")?r.json():null).then(j=>{if(j&&j.nick)NK.useName(j.nick)}).catch(()=>{})
+    .then(()=>NK.realName()?NK.pull():null).catch(()=>{}).then(()=>NK.name());
+  return NK._me;
 };
 NK.recs=()=>NK.ls.get("nkRec_"+NK.name(),{});
 NK.getRec=id=>NK.recs()[id]||null;
@@ -151,7 +156,7 @@ NK.bindAudio=function(el){el.querySelectorAll(".listen").forEach(L=>L.querySelec
 }))};
 /* ---------- 共通バー ---------- */
 NK.logo="<span class='logo-sign'><span class='logo-tiles'><span class='t1'>学</span><span class='t2'>習</span><span class='t3'>空</span><span class='t4'>間</span></span><span class='logo-name'>稲里教室</span></span>";
-NK.whoBtn=function(el){const upd=()=>el.textContent="👤 "+(NK.name()||"名前");upd();document.addEventListener("nkname",upd);el.onclick=()=>NK.askName(true)};
+NK.whoBtn=function(el){const upd=()=>{const n=NK.realName();el.textContent="👤 "+n;el.hidden=!n;el.style.display=n?"":"none"};upd();document.addEventListener("nkname",upd);el.onclick=null};
 NK.flush();
 
 /* ---------- サイトの構成（年度・教科・モード） ---------- */
