@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>メイン解説｜長野公立入試</title><meta name="theme-color" content="#f0a35e">
 <link rel="stylesheet" href="katex.min.css"><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="core.css?v=40">
+<link rel="stylesheet" href="core.css?v=41">
 <style>
 :root{--main:#f0a35e;--dark:#c4701e;--pale:#fff7ef;--line:#f7dcc0}
 .dnav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;position:sticky;top:0;background:#fffdf9;padding:6px 0;z-index:5;border-bottom:1px solid var(--line)}
@@ -47,7 +47,8 @@ body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding
 </style><style>.mbtn{position:relative;cursor:pointer;width:28px;height:28px;margin-left:12px;padding:0;border:2.5px solid #9cc8ec;border-radius:5px;background:#eaf5fd;vertical-align:middle}.mbtn:hover{border-color:#6aaee0}.mbtn.on{background:#fff;border-color:#9cc8ec}.mbtn.on::after{content:'✓';position:absolute;left:1px;top:-13px;font-size:40px;font-weight:900;line-height:1;color:#e0243c;font-family:sans-serif}.mtoast{position:absolute;left:38px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#e0243c;color:#fff;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;pointer-events:none;animation:mt 1.2s forwards}.mtoast.off{background:#7a8a99}@keyframes mt{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}</style></head><body>
 <div id="shell"></div>
 <main id="main"><p>読み込み中…</p></main>
-<script src="core.js?v=40" data-page="K_kaisetsu"></script>
+<script src="core.js?v=41" data-page="K_kaisetsu"></script>
+<script src="tbox.js?v=41"></script>
 <script>
 NK.shell({mode:"k",subj:true,onSubj:k=>{location.href=NK.href("k",k,NK.Y)}});
 const P=NK.param();
@@ -65,13 +66,12 @@ Promise.all([NK.load(P.s),loadKai()]).then(([D,K])=>{
       h+="<div class='kc' id='k_"+q.id+"'><div class='qh'><span class='no'>"+NK.esc(q.subj)+" 問"+NK.esc(q.no)+"</span><span class='u'>"+NK.esc(q.unit)+"</span><span class='bd "+q.band+"'>"+NK.BAND[q.band]+"</span><span class='rt'>"+q.pt+"点・県の正答率 <b>"+NK.pct(q.rate)+"</b></span></div><div class='kv'>"+
        (k.ask?"<div class='ask'><span class='lb'>何を聞かれている？</span>"+k.ask+"</div>":"")+
        ((k.fig||[]).length?"<div class='kfigs'>"+k.fig.map(f=>"<figure><img loading='lazy' src='"+f.src+"?v="+NK.VER+"' alt='図'>"+(f.cap?"<figcaption>"+NK.esc(f.cap)+"</figcaption>":"")+"</figure>").join("")+"</div>":"")+
-       (q.audio&&!(k.fig||[]).length?"<div class='qimg kqimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>":"")+"<div class='ans'><span class='lb'>答え</span>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b> ":"")+x.a+(multi?"<small>"+x.pt+"点</small>":"")+"</span>").join("")+"<button class='mbtn' title='まちがえた' aria-label='まちがえた' data-id='"+q.id+"'></button></div>"+
-       (q.audio?NK.audioBar(q.audio):"")+"<div class='kxbody' data-q='"+q.no+"'></div></div>"+(P.s==='jpn'?"<div class='tnav'><button data-pg='-1'>◀ つぎへ</button><button data-pg='1'>もどる ▶</button></div>":"")+"</div>"})});
+       (q.audio&&!(k.fig||[]).length?"<div class='qimg kqimg"+(q.vt?" vt":"")+"'>"+NK.qbody(q.qh||q.img,"問題")+"</div>":"")+"<div class='ans'><span class='lb'>答え</span>"+q.parts.map(x=>"<span class='chip'>"+(multi?"<b>"+NK.esc(x.l)+"</b> ":"")+x.a+(multi?"<small>"+x.pt+"点</small>":"")+"</span>").join("")+"</div>"+
+       (q.audio?NK.audioBar(q.audio):"")+"<div class='kxbody' data-q='"+q.no+"'></div></div>"+(P.s==='jpn'?"<div class='tnav'><button data-pg='-1'>◀ つぎへ</button><button data-pg='1'>もどる ▶</button></div>":"")+TB.box(q.id,{subj:q.subj,rate:q.rate})+"</div>"})});
   if(curB!==null)h+="</section>";
   M.innerHTML=h;
   const draw=()=>{const E=NK.easy();M.querySelectorAll('.kxbody').forEach(el=>{const q=D.q.find(x=>x.no===el.dataset.q),k=K[q.no]||{};el.innerHTML=(E&&q.rate!=null&&q.rate<=40?"<div class='hinote'>🔺 正答率"+NK.pct(q.rate)+"のハイレベル問題です。まずは考え方をつかもう。上をめざす人は「高得点ねらいの説明」も見てください。</div>":"")+NK.kx(NK.dh(q,E&&(k.kxe||q.kxe)?(k.kxe||q.kxe):(k.kx||q.kx)))})};
-  const mp=()=>M.querySelectorAll('.mbtn').forEach(b=>{const r=NK.getRec(b.dataset.id);b.classList.toggle('on',!!r&&r.r==='x')});
-  M.querySelectorAll('.mbtn').forEach(b=>b.onclick=()=>{const q=D.q.find(x=>x.id===b.dataset.id),r=NK.getRec(q.id);const on=!(r&&r.r==='x');NK.setRec(q.id,{r:on?'x':'',subj:q.subj,rate:q.rate});mp();const t=document.createElement('span');t.className='mtoast'+(on?'':' off');t.textContent=on?'保存しました':'取り消しました';b.querySelectorAll('.mtoast').forEach(x=>x.remove());b.appendChild(t);setTimeout(()=>t.remove(),1300)});mp();
+  TB.paint(M);
   draw();NK.bindAudio(M);NK.bindEasy(M.querySelector('.lvbar'),draw);
   /* 国語の縦書き版（みや指示 2026-12-28）：解説を縦書きにして、右から左へ読む */
   if(P.s==='jpn'){let T=!NK.ls.get('nkYoko',false);const tb=document.getElementById('ttog');
