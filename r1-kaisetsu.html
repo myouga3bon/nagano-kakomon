@@ -124,6 +124,29 @@ body.top #top{display:block}
 .hl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .back,.mhl{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:3px 12px;color:#c2477a;background:#fff}
 @media(max-width:700px){#top h1{font-size:1.3rem}#top td a{height:42px}#top td a span{font-size:.8rem}#top th.s{width:auto;font-size:1rem}}
+/* 単元名（見本、みや 2026-12-28：問題番号のそばに緑字・まる囲み） */
+.unit{display:inline-block;font-size:13px;font-weight:700;color:#23934a;border:1.5px solid #7fcf98;border-radius:999px;padding:0 10px;line-height:1.7;background:#f3fbf5}
+/* 問題へとぶボタン（見本 ?nav=1〜5、みや 2026-12-28） */
+.card,.dhead{scroll-margin-top:var(--hh,140px)}
+#qnav:empty{display:none}
+#qnav{margin:4px 0 2px}
+.qn{display:flex;gap:6px;flex-wrap:wrap}
+.qn button{font:inherit;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:3px 10px;min-height:40px;font-weight:700}
+.qn.n1 button{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:4px 12px;border-color:#f2b3c9}
+.qn.n1 button b{font-size:15px;color:#c04d7a}.qn.n1 button small{font-size:11px;color:#777;font-weight:500}
+.qn.n2{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.qn.n2 button,.qn.n4 button{font-size:13px;min-height:36px;padding:2px 8px;white-space:nowrap}
+.qn button.z1{border-color:#f3a6c2}.qn button.z2{border-color:#8fd3a6}.qn button.z3{border-color:#c2c5cd}
+.qn .dl{font-size:13px;font-weight:900;color:#c04d7a;align-self:center;margin:0 2px 0 6px;white-space:nowrap}
+.qn.n3 .sub,.qn.n5 .pan{display:none;width:100%}
+.qn.n3 .sub.on{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 0}
+.qn.n3 .sub button{font-size:13px;min-height:36px}
+.qn.n3 button.dai.on{background:#fdeef4;border-color:#e07aa0}
+.qn.n4{flex-direction:column;gap:3px}.qn.n4 .rw{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.qn.n5 .tg{border-color:#e07aa0;color:#c04d7a}
+.qn.n5 .pan.on{display:block;background:#fff;border:2px solid #f2b3c9;border-radius:12px;padding:6px 10px;max-height:50vh;overflow:auto;box-shadow:0 6px 18px #0002}
+.qn.n5 .pan .rw{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.qn.n5 .pan button{font-size:13px;min-height:36px}
 footer{text-align:center;color:var(--sub);font-size:13px;margin:30px 0}
 @media(max-width:700px){header{position:static}body{font-size:16px}.tab{padding:6px 12px;font-size:15px}.tk li.eq{grid-template-columns:1fr;gap:0}.tk li.eq .n{padding-left:1em}}
 </style>
@@ -136,6 +159,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin:30px 0}
 <header>
 <div class="hl"><a class="back" href="?">◀ トップ</a><h1>令和1年度　ていねい解説<small>答え＋解き方</small></h1><a class="mhl" id="mhl" href="#">模範解答</a></div>
 <div class="row"><span id="subjs" style="display:contents"></span><span class="rates" id="rates"></span></div>
+<div id="qnav"></div>
 </header>
 <main>
 <div id="list"></div>
@@ -154,9 +178,9 @@ function render(){
  const D=window.K5&&window.K5[S];if(!D){document.getElementById("list").innerHTML="<p>読みこみ中…</p>";return}
  let h="",last="";
  for(const q of D.q){
-  if(q.head!=last){h+="<div class='dhead'>"+esc(q.head)+"<small>"+esc(q.title)+"</small></div>";last=q.head}
+  if(q.head!=last){h+="<div class='dhead' id='h"+D.q.indexOf(q)+"'>"+esc(q.head)+"<small>"+esc(q.title)+"</small></div>";last=q.head}
   const [zc,zn]=zone(q.rate);
-  h+="<div class='card "+zc+(q.vt?" vt":"")+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span>"+(zc=="z1"?"<span class='avg'>平均</span>":"")+"<span class='rate'>正答率 "+Math.round(q.rate)+"%　"+zn+"</span></div>";
+  h+="<div class='card "+zc+(q.vt?" vt":"")+"' id='c"+D.q.indexOf(q)+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span>"+(NAV&&q.unit?"<span class='unit'>"+esc(q.unit)+"</span>":"")+(zc=="z1"?"<span class='avg'>平均</span>":"")+"<span class='rate'>正答率 "+Math.round(q.rate)+"%　"+zn+"</span></div>";
   h+="<div class='qimg'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
   if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>問題の文章・資料を見る</summary>"+(c.startsWith("data:")?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
   if(q.audio){const a=q.audio;h+="<div class='listen' data-file='"+a.file+"'><button data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button><button data-stop='1'>■ とめる</button></div>"}
@@ -166,7 +190,21 @@ function render(){
  document.querySelectorAll(".kbox").forEach(k=>k.insertAdjacentHTML("afterend","<div class='tnav'><button data-pg='-1'>◀ つぎへ</button><button data-pg='1'>もどる ▶</button></div>"));
  tateMode();
  watch();
+ qnav(D);
 }
+const NAV=+(P.get("nav")||0);
+function qnav(D){const el=document.getElementById("qnav");if(!NAV){el.innerHTML="";return}
+ const G=[],dk=q=>q.no.split("-")[0];D.q.forEach((q,i)=>{let g=G.find(x=>x.dai==dk(q));if(!g){g={dai:dk(q),head:q.head,title:q.title||"",first:i,qs:[]};G.push(g)}g.qs.push([i,q])});
+ const dn=g=>"問"+g.dai,dt=g=>g.title.replace(/（.*$/,""),sn=q=>q.no.replace(/^\d+-/,""),zb=(i,q,t)=>"<button class='"+zone(q.rate)[0]+"' data-go='c"+i+"'>"+esc(t)+"</button>";
+ let h="";
+ if(NAV==1)h="<div class='qn n1'>"+G.map(g=>"<button data-go='h"+g.first+"'><b>"+esc(dn(g))+"</b><small>"+esc(dt(g))+"</small></button>").join("")+"</div>";
+ if(NAV==2)h="<div class='qn n2'>"+D.q.map((q,i)=>zb(i,q,q.no)).join("")+"</div>";
+ if(NAV==3)h="<div class='qn n3'>"+G.map(g=>"<button class='dai' data-dai='"+g.dai+"'>"+esc(dn(g))+" ▾</button>").join("")+G.map(g=>"<div class='sub' data-sub='"+g.dai+"'><button data-go='d"+g.dai+"'>"+esc(dn(g))+"のはじめ</button>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div>";
+ if(NAV==4)h="<div class='qn n4'>"+G.map(g=>"<div class='rw'><span class='dl'>"+esc(dn(g))+"</span>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div>";
+ if(NAV==5)h="<div class='qn n5'><button class='tg' data-pan='1'>問題へとぶ ▾</button><div class='pan'>"+G.map(g=>"<div class='rw'><span class='dl'>"+esc(dn(g)+"　"+dt(g))+"</span>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div></div>";
+ el.innerHTML=h;hh()}
+function hh(){const H=document.querySelector("header");document.documentElement.style.setProperty("--hh",(getComputedStyle(H).position=="sticky"?H.offsetHeight+8:8)+"px")}
+addEventListener("resize",hh);
 
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#5fb27a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5fb27a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 let RATE=+(localStorage.getItem("r1k-rate")||0.9);
@@ -215,9 +253,12 @@ function seeLi(li){if(!document.body.classList.contains("tate")){li.scrollIntoVi
  if(r.left<a.left+10)k.scrollBy({left:r.left-a.left-40,behavior:"smooth"});else if(r.right>a.right-10)k.scrollBy({left:r.right-a.right+40,behavior:"smooth"});
  const c=k.closest(".card").getBoundingClientRect();if(c.bottom>innerHeight||c.top<0)k.scrollIntoView({block:"nearest",inline:"nearest"});}
 function tabs(){document.getElementById("subjs").innerHTML=SUBJ.map(([k,n])=>"<button class='tab"+(k==S?" on":"")+"' data-s='"+k+"'>"+n+"</button>").join("")+(S=="jpn"?"<button class='tab ttog' data-tate='1'>"+(TATE?"横書きで読む":"縦書きで読む")+"</button>":"");tateMode()}
-function go(){rates();document.getElementById("mhl").href=MOH+S;try{history.replaceState(null,"","?s="+S)}catch(e){}tabs();load(S)}
+function go(){rates();try{history.replaceState(null,"","?s="+S+(NAV?"&nav="+NAV:""))}catch(e){};document.getElementById("mhl").href=MOH+S;tabs();load(S)}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go){const t=document.getElementById(b.dataset.go);if(t){t.scrollIntoView();[250,700,1400].forEach(ms=>setTimeout(()=>t.scrollIntoView(),ms));const pn=b.closest(".pan");if(pn)pn.classList.remove("on")}return}
+ if(b.dataset.dai){const on=!b.classList.contains("on");document.querySelectorAll(".qn.n3 .dai").forEach(x=>x.classList.toggle("on",on&&x===b));document.querySelectorAll(".qn.n3 .sub").forEach(x=>x.classList.toggle("on",on&&x.dataset.sub==b.dataset.dai));hh();return}
+ if(b.dataset.pan){b.nextElementSibling.classList.toggle("on");return}
  if(b.dataset.s){stopRead();S=b.dataset.s;go();scrollTo(0,0);return}
  if(b.dataset.spk){play(+b.dataset.spk);return}
  if(b.dataset.tate){stopRead();TATE=!TATE;localStorage.setItem("r1k-yoko",TATE?"0":"1");tabs();return}
