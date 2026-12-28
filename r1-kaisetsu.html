@@ -124,7 +124,7 @@ body.top #top{display:block}
 .hl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .back,.mhl{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:3px 12px;color:#c2477a;background:#fff}
 @media(max-width:700px){#top h1{font-size:1.3rem}#top td a{height:42px}#top td a span{font-size:.8rem}#top th.s{width:auto;font-size:1rem}}
-/* 単元名（見本、みや 2026-12-28：問題番号のそばに緑字・まる囲み） */
+/* 単元名（みや 2026-12-28：問題番号のそばに緑字・まる囲み） */
 .unit{display:inline-block;font-size:13px;font-weight:700;color:#23934a;border:1.5px solid #7fcf98;border-radius:999px;padding:0 10px;line-height:1.7;background:#f3fbf5}
 /* 問題へとぶボタン（見本 ?nav=1〜5、みや 2026-12-28） */
 .card,.dhead{scroll-margin-top:var(--hh,140px)}
@@ -180,7 +180,7 @@ function render(){
  for(const q of D.q){
   if(q.head!=last){h+="<div class='dhead' id='h"+D.q.indexOf(q)+"'>"+esc(q.head)+"<small>"+esc(q.title)+"</small></div>";last=q.head}
   const [zc,zn]=zone(q.rate);
-  h+="<div class='card "+zc+(q.vt?" vt":"")+"' id='c"+D.q.indexOf(q)+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span>"+(NAV&&q.unit?"<span class='unit'>"+esc(q.unit)+"</span>":"")+(zc=="z1"?"<span class='avg'>平均</span>":"")+"<span class='rate'>正答率 "+Math.round(q.rate)+"%　"+zn+"</span></div>";
+  h+="<div class='card "+zc+(q.vt?" vt":"")+"' id='c"+D.q.indexOf(q)+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span>"+(q.unit?"<span class='unit'>"+esc(q.unit)+"</span>":"")+(zc=="z1"?"<span class='avg'>平均</span>":"")+"<span class='rate'>正答率 "+Math.round(q.rate)+"%　"+zn+"</span></div>";
   h+="<div class='qimg'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
   if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>問題の文章・資料を見る</summary>"+(c.startsWith("data:")?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
   if(q.audio){const a=q.audio;h+="<div class='listen' data-file='"+a.file+"'><button data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button><button data-stop='1'>■ とめる</button></div>"}
@@ -192,7 +192,7 @@ function render(){
  watch();
  qnav(D);
 }
-const NAV=+(P.get("nav")||0);
+const NAV=+(P.get("nav")||1);  /* みや決定 2026-12-28：1＝大問ボタン（2〜5は見本） */
 function qnav(D){const el=document.getElementById("qnav");if(!NAV){el.innerHTML="";return}
  const G=[],dk=q=>q.no.split("-")[0];D.q.forEach((q,i)=>{let g=G.find(x=>x.dai==dk(q));if(!g){g={dai:dk(q),head:q.head,title:q.title||"",first:i,qs:[]};G.push(g)}g.qs.push([i,q])});
  const dn=g=>"問"+g.dai,dt=g=>g.title.replace(/（.*$/,""),sn=q=>q.no.replace(/^\d+-/,""),zb=(i,q,t)=>"<button class='"+zone(q.rate)[0]+"' data-go='c"+i+"'>"+esc(t)+"</button>";
@@ -253,7 +253,7 @@ function seeLi(li){if(!document.body.classList.contains("tate")){li.scrollIntoVi
  if(r.left<a.left+10)k.scrollBy({left:r.left-a.left-40,behavior:"smooth"});else if(r.right>a.right-10)k.scrollBy({left:r.right-a.right+40,behavior:"smooth"});
  const c=k.closest(".card").getBoundingClientRect();if(c.bottom>innerHeight||c.top<0)k.scrollIntoView({block:"nearest",inline:"nearest"});}
 function tabs(){document.getElementById("subjs").innerHTML=SUBJ.map(([k,n])=>"<button class='tab"+(k==S?" on":"")+"' data-s='"+k+"'>"+n+"</button>").join("")+(S=="jpn"?"<button class='tab ttog' data-tate='1'>"+(TATE?"横書きで読む":"縦書きで読む")+"</button>":"");tateMode()}
-function go(){rates();try{history.replaceState(null,"","?s="+S+(NAV?"&nav="+NAV:""))}catch(e){};document.getElementById("mhl").href=MOH+S;tabs();load(S)}
+function go(){rates();try{history.replaceState(null,"","?s="+S+(NAV!=1?"&nav="+NAV:""))}catch(e){};document.getElementById("mhl").href=MOH+S;tabs();load(S)}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.go){const t=document.getElementById(b.dataset.go);if(t){t.scrollIntoView();[250,700,1400].forEach(ms=>setTimeout(()=>t.scrollIntoView(),ms));const pn=b.closest(".pan");if(pn)pn.classList.remove("on")}return}
