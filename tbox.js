@@ -28,7 +28,7 @@ TB.xN=y=>{const R=TB.recs();return Object.keys(R).filter(id=>bad(R[id])&&(!y||TB
 TB.by=(y,f)=>{const R=TB.recs(),c={};Object.keys(R).forEach(id=>{if(TB.yearOf(id)!==y||!f(R[id]))return;const s=TB.subjOf(id);if(s)c[s]=(c[s]||0)+1});return c};
 
 /* 1問ぶんのボックス。meta＝{subj:"数学",rate:正答率}（記録シート用） */
-TB.box=(id,meta)=>"<div class='tbj' data-tb='"+id+"'"+(meta?" data-m='"+JSON.stringify(meta).replace(/'/g,"&#39;")+"'":"")+"><button class='o' data-j='o'>○ できた</button><button class='x' data-j='x'>✕ まちがえた</button><button class='ask' data-j='ask'></button></div>";
+TB.box=(id,meta)=>"<div class='tbj' data-tb='"+id+"'"+(meta?" data-m='"+JSON.stringify(meta).replace(/'/g,"&#39;")+"'":"")+"><button class='o' data-j='o'><i>○</i>できた</button><button class='x' data-j='x'><i>✕</i>まちがえた</button><button class='ask' data-j='ask'></button></div>";
 TB.paint=function(root){(root||document).querySelectorAll(".tbj").forEach(el=>{const r=TB.get(el.dataset.tb)||{};
   el.querySelector(".o").classList.toggle("sel",r.r==="o");el.querySelector(".x").classList.toggle("sel",bad(r));
   const a=el.querySelector(".ask");a.classList.toggle("sel",!!r.ask);a.innerHTML=r.ask?"質問に<br>入れた":"先生に<br>質問"})};
@@ -46,11 +46,11 @@ TB.two=function(y,go){
   return "<div class='tbtwo'>"+one("bx1","解きなおし",TB.by(y,bad),go.x,go.xall)+one("bx2","先生に質問",TB.by(y,r=>r.ask),go.q,go.qall)+"</div>"};
 
 const css=document.createElement("style");css.textContent=
-".tbj{display:grid;grid-template-columns:1fr 1fr calc((100% - 20px) / 6);gap:10px;margin:12px 0 4px;writing-mode:horizontal-tb}"+
-".tbj button{min-height:56px;border-radius:14px;font:inherit;font-size:19px;font-weight:700;border:3px solid;background:transparent;cursor:pointer;line-height:1.3}"+
-".tbj .o{border-color:#2e8b57;color:#2e8b57}.tbj .x{border-color:#d9534f;color:#d9534f}.tbj .ask{border-color:#6a2c8c;color:#6a2c8c;font-size:16px;padding:2px 0}"+
-".tbj .o.sel{background:#2e8b57;color:#fff}.tbj .x.sel{background:#d9534f;color:#fff}.tbj .ask.sel{background:#6a2c8c;color:#fff}"+
-"@media(max-width:600px){.tbj{gap:6px;grid-template-columns:1fr 1fr calc((100% - 12px) / 6)}.tbj button{font-size:16px;padding:4px 2px}.tbj .ask{font-size:13px;border-width:2px;padding:0;letter-spacing:-.02em}}"+
+".tbj{display:grid;grid-template-columns:repeat(3,calc((100% - 50px) / 6));justify-content:end;gap:10px;margin:12px 0 4px;writing-mode:horizontal-tb}"+
+".tbj button{height:56px;min-height:0;border-radius:14px;font:inherit;font-size:19px;font-weight:700;border:3px solid;background:transparent;cursor:pointer;line-height:1.3}"+
+".tbj .o,.tbj .x{font-size:15px;padding:2px 0;letter-spacing:-.04em;white-space:nowrap}.tbj button i{display:block;font-style:normal;font-size:1.1em;line-height:1.05}.tbj .o,.tbj .x{line-height:1.15}.tbj .o{border-color:#2e8b57;color:#2e8b57}.tbj .x{border-color:#d9534f;color:#d9534f}.tbj .ask{margin:0;background:transparent;border-color:#6a2c8c;color:#6a2c8c;font-size:16px;padding:2px 0}"+
+".tbj .o.sel{background:#2e8b57;color:#fff}.tbj .x.sel{background:#d9534f;color:#fff}.tbj .ask.sel{background:#6a2c8c!important;color:#fff}"+
+"@media(max-width:600px){.tbj{gap:6px;grid-template-columns:repeat(3,calc((100% - 24px) / 5))}.tbj button{font-size:16px;padding:4px 2px}.tbj .ask,.tbj .o,.tbj .x{font-size:13px;border-width:2px;padding:0;letter-spacing:-.02em}.tbj .x{font-size:11px;letter-spacing:-.06em}}"+
 ".tbtwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px;text-align:left}"+
 ".tbx{--c:#d9534f;border:2px solid var(--c);border-radius:14px;background:#fff;padding:8px 12px}.tbx.bx2{--c:#6a2c8c}"+
 ".tbx .bh{display:flex;align-items:center;gap:8px;min-height:36px}.tbx .bh b{font-size:17px;color:var(--c)}.tbx .bh em{font-style:normal;font-weight:700;font-size:16px;color:#231815}"+
