@@ -225,7 +225,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin:30px 0}
 #kshell .appbar .gobt:hover{background:#eaf5fd}
 #kshell{--main:#e8739d;--dark:#c2477a;--pale:#fde8f0;--line:#f4bfd3;--sub:#667;color:#231815}
 #kshell{font-family:"Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;line-height:1.6;font-size:16px}
-#kshell .appbar,#kshell .modebar{position:static}
+#kshell .modebar{position:static}
 body.top #kshell{display:none}
 header{background:#fffdf9;border-bottom:1px solid #f7dcc0;padding:0;position:sticky;top:0;z-index:5;font-family:"Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;line-height:1.6;font-size:16px}
 header .hin,#kshell .lvw{max-width:980px;margin:0 auto;padding:0 14px;box-sizing:border-box;position:relative}
@@ -246,9 +246,10 @@ header .hin,#kshell .lvw{max-width:980px;margin:0 auto;padding:0 14px;box-sizing
 #kshell .appbar .sjs button.on{background:color-mix(in srgb,var(--sc) 40%,#fff);color:#333}
 .dnav .dg.cur{outline:3px solid #e8739d;outline-offset:1px}
 @media(min-width:900px){.lay{display:grid;grid-template-columns:78px minmax(0,820px);justify-content:center;column-gap:14px;align-items:start}
- .lay>header{position:sticky;top:8px;background:none;border:0;margin-top:12px;max-height:calc(100vh - 16px);overflow-y:auto}.lay>header .hin{padding:0}
+ .lay>header{position:sticky;top:calc(var(--bh,40px) + 8px);background:none;border:0;margin-top:12px;max-height:calc(100vh - var(--bh,40px) - 16px);overflow-y:auto}.lay>header .hin{padding:0}
  .lay>header .dnav{flex-direction:column;flex-wrap:nowrap;gap:4px;padding:0}.lay>header .dg{width:100%;box-sizing:border-box;padding:2px 3px}.lay>header .dg b{font-size:.78rem}.lay>header .dg span{font-size:.58rem;line-height:1.2}
  .lay>main{margin:0;max-width:none;width:100%;box-sizing:border-box}}
+#kshell{display:contents}html{scroll-padding-top:calc(var(--bh,40px) + 10px)}header{top:var(--bh,0px)}
 </style>
 </head>
 <body>
@@ -314,7 +315,7 @@ function qnav(D){const el=document.getElementById("qnav");if(!NAV||ONLY){el.inne
  if(NAV==4)h="<div class='qn n4'>"+G.map(g=>"<div class='rw'><span class='dl'>"+esc(dn(g))+"</span>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div>";
  if(NAV==5)h="<div class='qn n5'><button class='tg' data-pan='1'>問題へとぶ ▾</button><div class='pan'>"+G.map(g=>"<div class='rw'><span class='dl'>"+esc(dn(g)+"　"+dt(g))+"</span>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div></div>";
  el.innerHTML=h;hh()}
-function hh(){const H=document.querySelector("header");document.documentElement.style.setProperty("--hh",(getComputedStyle(H).position=="sticky"&&innerWidth<900?H.offsetHeight+8:8)+"px")}
+function hh(){const H=document.querySelector("header");document.documentElement.style.setProperty("--hh",((getComputedStyle(H).position=="sticky"&&innerWidth<900?H.offsetHeight:0)+(document.querySelector(".appbar")||{offsetHeight:0}).offsetHeight+8)+"px")}
 addEventListener("scroll",()=>{const B=[...document.querySelectorAll(".dnav .dg")];let c=B[0];B.forEach(b=>{const t=document.getElementById(b.dataset.go);if(t&&t.getBoundingClientRect().top<160)c=b});B.forEach(b=>b.classList.toggle("cur",b===c))},{passive:true});
 addEventListener("resize",hh);
 
@@ -447,5 +448,5 @@ function topView(){document.body.classList.add("top");document.querySelectorAll(
 addEventListener("pageshow",e=>{if(e.persisted&&document.body.classList.contains("top"))topView()});
 if(!P.get("s"))topView();else go();
 </script>
-</body>
+<script>(function(){function f(){const a=document.querySelector(".appbar");if(a)document.documentElement.style.setProperty("--bh",a.offsetHeight+"px")}addEventListener("resize",f);addEventListener("load",f);new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});})();</script></body>
 </html>
