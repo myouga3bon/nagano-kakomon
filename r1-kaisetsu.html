@@ -173,7 +173,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin:30px 0}
 <div id="list"></div>
 <footer>令和1年度（平成31年度）長野県公立高校入試<br>音声：VOICEVOX:春日部つむぎ</footer>
 </main>
-<script>document.write('<script src="'+(location.pathname.indexOf("nagano-r1-teinei")>=0?"../nagano-kakomon/":"")+'tbox.js?v=44"><\/script>')</script>
+<script>document.write('<script src="'+(location.pathname.indexOf("nagano-r1-teinei")>=0?"../nagano-kakomon/":"")+'tbox.js?v=45"><\/script>')</script>
 <script>
 const SUBJ=[["math","数学"],["eng","英語"],["sci","理科"],["soc","社会"],["jpn","国語"]];
 const P=new URLSearchParams(location.search);
@@ -198,7 +198,7 @@ function render(){
   const [zc,zn]=zone(q.rate);
   h+="<div class='card "+zc+(q.vt?" vt":"")+"' id='c"+D.q.indexOf(q)+"' data-no='"+esc(q.no)+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span>"+(q.unit?"<span class='unit'>"+esc(q.unit)+"</span>":"")+(zc=="z1"?"<span class='avg'>平均</span>":"")+"<span class='rate'>正答率 "+Math.round(q.rate)+"%　"+zn+"</span></div>";
   h+="<div class='qimg'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
-  if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>問題の文章・資料を見る</summary>"+(c.startsWith("data:")?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
+  if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>問題の文章・資料を見る</summary>"+((/^data:|^img\//.test(c))?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
   if(q.audio){const a=q.audio;h+="<div class='listen' data-file='"+MP3+a.file+"'><button class='play' data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button>"+a.segs.map(g=>"<button data-t='"+g[1]+"' data-end='"+(g[2]||"")+"'>"+esc(g[0])+"</button>").join("")+"<button data-stop='1'>■ とめる</button></div>"}
   if(q.dh)h+="<button class='dhbtn' type='button' data-dh='1'>📄 放送文を見る</button>";
   h+="<div class='kw'><div class='kbox'><div class='box a'><span class='h'>答え</span>"+ans(q)+"</div><div class='box t' data-i='"+D.q.indexOf(q)+"'><span class='h'>解き方</span>"+(q.au?"<button class='spk' data-spk='"+D.q.indexOf(q)+"'>"+SPK+"<span>読み上げ</span></button>":"")+(q.fig?"<div class='fig'><img loading='lazy' src='"+q.fig+"' alt='解説の図'></div>":"")+toki(q)+"</div></div>"+(q.dh?dhp(q.dh):"")+"</div>"+TB.box(ID(q),{subj:SUBJ.find(x=>x[0]==S)[1],rate:q.rate})+"</div>";
@@ -261,7 +261,7 @@ function watch(){
  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll("mark").forEach((m,i)=>setTimeout(()=>m.classList.add("on"),250+i*500));io.unobserve(e.target)}})},{rootMargin:"0px 0px -15% 0px"});
  ms.forEach(m=>io.observe(m));
 }
-function load(s){if(window.K5&&window.K5[s]){render();return}document.getElementById("list").innerHTML="<p>読みこみ中…</p>";const sc=document.createElement("script");sc.src="k5/R1-"+s+".js?v=3";sc.onload=render;document.body.appendChild(sc)}
+function load(s){if(window.K5&&window.K5[s]){render();return}document.getElementById("list").innerHTML="<p>読みこみ中…</p>";const sc=document.createElement("script");sc.src="k5/R1-"+s+".js?v=4";sc.onload=render;document.body.appendChild(sc)}
 let TATE=localStorage.getItem("r1k-yoko")!=="1";  /* 国語は縦書きが基本（みや 2026-12-28） */
 function tcy(root){if(root.dataset.tcy)return;root.dataset.tcy=1;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{if(!/[\dA-Za-zⅠ-Ⅻ]/.test(n.nodeValue)||n.parentNode.closest("button,svg,.tcy,.upr,.katex"))return;const f=document.createDocumentFragment();n.nodeValue.split(/((?<![\dA-Za-z])(?:\d{1,2}%|\d{1,3}(?![\d%])|[A-Za-z]{1,2}(?![A-Za-z])|[Ⅰ-Ⅻ]))/).forEach((t,i)=>{if(!t)return;if(i%2){const e=document.createElement("span");e.className=/^[A-Za-z]$/.test(t)?"upr":"tcy";e.textContent=t;f.appendChild(e)}else f.appendChild(document.createTextNode(t))});n.replaceWith(f)})}
