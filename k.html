@@ -53,7 +53,7 @@ body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding
 NK.shell({mode:"k",subj:true,onSubj:k=>{location.href=NK.href("k",k,NK.Y)}});
 const P=NK.param();
 /* 読み上げ（シンプル音声）：YOMI にある年度・教科だけ */
-const YOMI={R1:["math","sci"]};
+const YOMI={R1:["math","sci","soc"]};
 if((YOMI[NK.Y]||[]).includes(P.s)){const b="yomi/"+NK.Y+"-"+P.s;[b+"-au.js",b+"-fx.js","yomi/yomi.js"].forEach(f=>{const s=document.createElement("script");s.src=f+"?v="+NK.VER;s.async=false;document.head.appendChild(s)});
   addEventListener("DOMContentLoaded",()=>{const c=document.createElement("p");c.style.cssText="text-align:center;font-size:12px;color:#888;margin:20px 0";c.textContent="音声：VOICEVOX:春日部つむぎ";document.body.appendChild(c)})}
 function loadKai(){const dk=NK.dkey(P.s);if(window.KAI&&window.KAI[dk])return Promise.resolve(window.KAI[dk]);
