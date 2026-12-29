@@ -50,6 +50,20 @@ body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding
 .dhbtn.on{background:#e3f3fc}
 .kxbody .kx-daihon{display:none}.kxbody.dhon .kx-daihon{display:block}
 @media(min-width:760px){.kxbody.dhon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:start}.kxbody.dhon>*{grid-column:1}.kxbody.dhon>.kx-daihon{grid-column:2;grid-row:1/span 40;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;margin-top:0}.kxbody.dhon .kx-dl{grid-template-columns:1fr;gap:1px}.kxbody.dhon .kx-dl .ja{padding-left:.6em;border-left:3px solid #d5e6f0}}
+.tsw5{display:inline-flex;align-items:flex-end;border-bottom:2px solid var(--tb,#7cc4e8);flex:none;align-self:flex-end;margin-bottom:-6px}.tsw5>a,.tsw5>span{font-size:12.5px;font-weight:800;line-height:1.5;padding:3px 9px 2px;border:2px solid var(--c);border-bottom:0;border-radius:10px 10px 0 0;margin-bottom:-2px;background:#fff;color:var(--t);white-space:nowrap;text-decoration:none}.tsw5>*+*{margin-left:3px}.tsw5>.on{background:var(--c);color:#fff}.tsw5>a:hover{filter:brightness(.95)}@media(max-width:899px){.tsw5{order:9;width:100%;overflow-x:auto;margin-bottom:-6px}.tsw5>a,.tsw5>span{font-size:11.5px;padding:3px 6px 2px}.tsw5>*+*{margin-left:2px}}
+/* 上部を1段に・問題番号を左の列に（みや 2026-12-30 A案） */
+#shell .modebar,#shell .hd{display:none}
+#shell .appbar{align-items:center}
+#shell .appbar .subjbar2{display:inline-flex;background:none;border:0;padding:0;gap:4px;overflow:visible}
+#shell .appbar .subjbar2 .sl{display:none}
+#shell .appbar .subjbar2 button{padding:1px 9px;font-size:.82rem;border-radius:9px}
+#shell .appbar .gobt{display:none}
+.dnav2 a.cur{outline:3px solid #e8739d;outline-offset:1px}
+.dnav2 a.lgo{display:block;border:1.5px solid #8fc4ea!important;background:#fff!important;padding:2px!important;border-radius:8px!important;font-size:.66rem;text-align:center;color:#2b7bb9;text-decoration:none;border:1.5px solid #8fc4ea;border-radius:8px;padding:2px;margin-top:6px;background:#fff;line-height:1.3}
+@media(min-width:900px){#main{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:14px;max-width:1080px}#main>*{grid-column:2}
+ #main>.dnav2{grid-column:1;grid-row:1/span 400;flex-direction:column;flex-wrap:nowrap;align-self:start;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;border:0;padding:0;background:none;margin:12px 0 0;gap:4px}
+ #main>.dnav2 a{display:block;width:100%;box-sizing:border-box;padding:2px 3px!important}#main>.dnav2 a b{font-size:.78rem}#main>.dnav2 a span{font-size:.58rem;line-height:1.2}}
+@media(max-width:899px){.lgo{display:none}}
 </style><style>.mbtn{position:relative;cursor:pointer;width:28px;height:28px;margin-left:12px;padding:0;border:2.5px solid #9cc8ec;border-radius:5px;background:#eaf5fd;vertical-align:middle}.mbtn:hover{border-color:#6aaee0}.mbtn.on{background:#fff;border-color:#9cc8ec}.mbtn.on::after{content:'✓';position:absolute;left:1px;top:-13px;font-size:40px;font-weight:900;line-height:1;color:#e0243c;font-family:sans-serif}.mtoast{position:absolute;left:38px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#e0243c;color:#fff;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;pointer-events:none;animation:mt 1.2s forwards}.mtoast.off{background:#7a8a99}@keyframes mt{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}</style></head><body>
 <div id="shell"></div>
 <main id="main"><p>読み込み中…</p></main>
@@ -58,6 +72,12 @@ body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding
 <script>
 NK.shell({mode:"k",subj:true,onSubj:k=>{location.href=NK.href("k",k,NK.Y)}});
 const P=NK.param();
+
+/* 上部を1段に：教科を帯へ、タブ5つ（みや 2026-12-30） */
+(function(){const sh=document.getElementById("shell"),ab=sh.querySelector(".appbar"),cr=ab.querySelector(".crumb"),sb=sh.querySelector(".subjbar2");
+ const a0=cr.querySelector("a");if(a0)cr.innerHTML=a0.outerHTML;if(sb)cr.after(sb);
+ const y=NK.Y,s=P.s,T=[["k","ふつう解説","#7cc4e8","#3a8fbf"],["t","ていねい解説","#f0a3bf","#d2648c"],["a","問題つき","#f5c26b","#b07a14"],["d","問題のみ","#8fd3a6","#2f8a4f"],["e","解きなおし","#b9a3e0","#6b4fa8"]];
+ ab.insertAdjacentHTML("beforeend","<span class='tsw5'>"+T.filter(x=>x[0]!="t"||y==="R1").map(([k,n,c,t])=>k=="k"?"<span class='on' style='--c:"+c+";--t:"+t+"'>"+n+"</span>":"<a "+(k=="t"?"id='swt' href='#' title='同じ問題のていねい解説へ'":"href='"+NK.href(k,s,y)+"'")+" style='--c:"+c+";--t:"+t+"'>"+n+"</a>").join("")+"</span>")})();
 /* 読み上げ（シンプル音声）：YOMI にある年度・教科だけ */
 const YOMI={R1:["math","sci","soc","eng","jpn"]};
 if((YOMI[NK.Y]||[]).includes(P.s)){const b="yomi/"+NK.Y+"-"+P.s;[b+"-au.js",b+"-fx.js","yomi/yomi.js"].forEach(f=>{const s=document.createElement("script");s.src=f+"?v="+NK.VER;s.async=false;document.head.appendChild(s)});
@@ -68,7 +88,7 @@ Promise.all([NK.load(P.s),loadKai()]).then(([D,K])=>{
   const M=document.getElementById("main");const dais=[];D.q.forEach(q=>{if(!dais.includes(q.dai))dais.push(q.dai)});
   const dname=d=>{const q=D.q.find(x=>x.dai===d);return (q.daiTitle?q.daiTitle:"")};
   const dlab=d=>"問"+String(d).replace(/^(\d)/,"$1 ").replace(/\s$/,"");
-  let h="<div class='lvbar'><b>解説のレベル</b>"+NK.easyBtn()+"<span class='lvnote'>平均点40％以上／高得点10～40％</span>"+(P.s==='jpn'?"<button class='ttog' id='ttog'></button>":"")+"</div><div class='dnav dnav2'>"+dais.map(d=>{const o=NK.dshort(D.q.find(x=>x.dai===d),P.s);return "<a href='#d_"+d+"' style='--dc:"+NK.dcol(d)+"'><b>"+o.num+"</b><span>"+NK.esc(o.c)+"</span></a>"}).join("")+(NK.Y==="R1"?"<span class='tsw'><span class='f on'>ふつう解説</span><a href='#' id='swt' class='t' title='同じ問題のていねい解説へ'>ていねい解説</a></span>":"")+"</div>";
+  let h="<div class='lvbar'><b>解説のレベル</b>"+NK.easyBtn()+"<span class='lvnote'>平均点40％以上／高得点10～40％</span>"+(P.s==='jpn'?"<button class='ttog' id='ttog'></button>":"")+"</div><div class='dnav dnav2'>"+dais.map(d=>{const o=NK.dshort(D.q.find(x=>x.dai===d),P.s);return "<a href='#d_"+d+"' style='--dc:"+NK.dcol(d)+"'><b>"+o.num+"</b><span>"+NK.esc(o.c)+"</span></a>"}).join("")+"<a class='lgo' href='botan.html?y="+NK.by(NK.Y)+"&s="+P.s+"'>🔘 ボタン解説サイトへ</a></div>";
   const nk=Object.keys(K).length;if(!nk)h+="<div class='empty'>この教科の「ふつう解説」は準備中です。いまは各問題のふつうの解説を表示しています。</div>";
   let curB=null;dais.forEach(d=>{const b=NK.dbig(d);if(b!==curB){if(curB!==null)h+="</section>";curB=b;h+="<section class='dsec' style='--dc:"+NK.dcol(d)+"'>"}
     h+="<h2 class='dai' id='d_"+d+"'>"+dlab(d)+"　"+NK.esc(dname(d))+"</h2>";
@@ -85,7 +105,7 @@ Promise.all([NK.load(P.s),loadKai()]).then(([D,K])=>{
   /* 放送文を見るボタン（みや指示 2026-12-29）：押すと放送台本を出す。広い画面では解説の右に並べて同時に見られる */
   M.addEventListener('click',e=>{const b=e.target.closest('.dhbtn');if(!b)return;const kb=b.closest('.kv').querySelector('.kxbody');const on=!kb.classList.contains('dhon');kb.classList.toggle('dhon',on);b.classList.toggle('on',on);b.textContent=on?'📄 放送文を閉じる':'📄 放送文を見る'});
   draw();NK.bindAudio(M);NK.bindEasy(M.querySelector('.lvbar'),draw);
-  {function swTrack(sel,cards,noOf){let last="";const up=()=>{const sw=document.querySelector(sel);if(sw){const r=sw.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)return}const c=[...document.querySelectorAll(cards)].find(x=>x.getBoundingClientRect().bottom>90);if(c)last=noOf(c)};addEventListener("scroll",up,{passive:true});return ()=>last}const noOf=c=>(D.q.find(q=>'k_'+q.id===c.id)||{}).no||'';const SWL=()=>'';const sw=M.querySelector('#swt');if(sw)sw.addEventListener('click',e=>{e.preventDefault();const t=M.querySelector('.dnav').getBoundingClientRect().bottom+12;const c=[...M.querySelectorAll('.kc')].find(x=>x.getBoundingClientRect().bottom>t);const no=SWL()||(c?noOf(c):'');location.href='r1-kaisetsu.html?s='+P.s+(no?'#q='+encodeURIComponent(no):'')});
+  {function swTrack(sel,cards,noOf){let last="";const up=()=>{const sw=document.querySelector(sel);if(sw){const r=sw.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)return}const c=[...document.querySelectorAll(cards)].find(x=>x.getBoundingClientRect().bottom>90);if(c)last=noOf(c)};addEventListener("scroll",up,{passive:true});return ()=>last}const noOf=c=>(D.q.find(q=>'k_'+q.id===c.id)||{}).no||'';const SWL=()=>'';{const L=[...M.querySelectorAll('.dnav2 a[href^="#d_"]')];const spy=()=>{let c=null;M.querySelectorAll('h2.dai').forEach(h=>{if(h.getBoundingClientRect().top<140)c=h.id});L.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')=='#'+(c||(L[0]&&L[0].getAttribute('href').slice(1)))))};addEventListener('scroll',spy,{passive:true});spy()}const sw=document.querySelector('#swt');if(sw)sw.addEventListener('click',e=>{e.preventDefault();const t=(innerWidth>=900?12:M.querySelector('.dnav').getBoundingClientRect().bottom+12);const c=[...M.querySelectorAll('.kc')].find(x=>x.getBoundingClientRect().bottom>t);const no=SWL()||(c?noOf(c):'');location.href='r1-kaisetsu.html?s='+P.s+(no?'#q='+encodeURIComponent(no):'')});
    const jq=(new URLSearchParams(location.hash.slice(1))).get('q');if(jq){const q=D.q.find(x=>x.no===jq);const f=()=>{const c=q&&document.getElementById('k_'+q.id);if(c)scrollTo(0,c.getBoundingClientRect().top+scrollY-(M.querySelector('.dnav').offsetHeight+10))};setTimeout(f,80);setTimeout(f,1000)}}
   /* 国語の縦書き版（みや指示 2026-12-28）：解説を縦書きにして、右から左へ読む */
   if(P.s==='jpn'){let T=!NK.ls.get('nkYoko',false);const tb=document.getElementById('ttog');

@@ -240,6 +240,15 @@ header .hin,#kshell .lvw{max-width:980px;margin:0 auto;padding:0 14px;box-sizing
 .dnav button.dg{font:inherit;cursor:pointer;border:2px solid var(--dc);border-radius:12px;padding:2px 10px;text-align:center;line-height:1.25;background:color-mix(in srgb,var(--dc) 22%,#fff);color:#333;font-weight:800}
 .dnav button.dg b{display:block;font-size:.85rem}.dnav button.dg span{display:block;font-size:.68rem;color:#666;font-weight:500}
 @media(min-width:1340px){.dnav .tsw{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:10px}}
+.tsw5{display:inline-flex;align-items:flex-end;border-bottom:2px solid var(--tb,#7cc4e8);flex:none;align-self:flex-end;margin-bottom:-6px}.tsw5>a,.tsw5>span{font-size:12.5px;font-weight:800;line-height:1.5;padding:3px 9px 2px;border:2px solid var(--c);border-bottom:0;border-radius:10px 10px 0 0;margin-bottom:-2px;background:#fff;color:var(--t);white-space:nowrap;text-decoration:none}.tsw5>*+*{margin-left:3px}.tsw5>.on{background:var(--c);color:#fff}.tsw5>a:hover{filter:brightness(.95)}@media(max-width:899px){.tsw5{order:9;width:100%;overflow-x:auto;margin-bottom:-6px}.tsw5>a,.tsw5>span{font-size:11.5px;padding:3px 6px 2px}.tsw5>*+*{margin-left:2px}}
+#kshell .appbar .sjs{display:inline-flex;gap:4px;flex-wrap:wrap}
+#kshell .appbar .sjs button{border:2.5px solid var(--sc);background:#fff;color:#444;border-radius:9px;padding:1px 9px;font-weight:900;font-size:.82rem;cursor:pointer;white-space:nowrap}
+#kshell .appbar .sjs button.on{background:color-mix(in srgb,var(--sc) 40%,#fff);color:#333}
+.dnav .dg.cur{outline:3px solid #e8739d;outline-offset:1px}
+@media(min-width:900px){.lay{display:grid;grid-template-columns:78px minmax(0,820px);justify-content:center;column-gap:14px;align-items:start}
+ .lay>header{position:sticky;top:8px;background:none;border:0;margin-top:12px;max-height:calc(100vh - 16px);overflow-y:auto}.lay>header .hin{padding:0}
+ .lay>header .dnav{flex-direction:column;flex-wrap:nowrap;gap:4px;padding:0}.lay>header .dg{width:100%;box-sizing:border-box;padding:2px 3px}.lay>header .dg b{font-size:.78rem}.lay>header .dg span{font-size:.58rem;line-height:1.2}
+ .lay>main{margin:0;max-width:none;width:100%;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -248,11 +257,11 @@ header .hin,#kshell .lvw{max-width:980px;margin:0 auto;padding:0 14px;box-sizing
 <div class="yrs"><span>令和1年度</span></div><table id="tb"></table><div id="tbx"></div>
 <p class="note">教科の「ていねい解説」を押してね。国語は縦書きで、ボタンで横書きにもできます。</p></div>
 <div id="kshell"></div>
-<header><div class="hin"><div id="qnav"></div></div></header>
+<div class="lay"><header><div class="hin"><div id="qnav"></div></div></header>
 <main>
 <div id="list"></div>
 <footer>令和1年度（平成31年度）長野県公立高校入試<br>音声：VOICEVOX:春日部つむぎ</footer>
-</main>
+</main></div>
 <script>document.write('<script src="'+(location.pathname.indexOf("nagano-r1-teinei")>=0?"../nagano-kakomon/":"")+'tbox.js?v=45"><\/script>')</script>
 <script>
 const SUBJ=[["math","数学"],["eng","英語"],["sci","理科"],["soc","社会"],["jpn","国語"]];
@@ -293,19 +302,20 @@ function render(){
 }
 const NAV=+(P.get("nav")||1);
 const TSW='<span class="tsw tt swb"><a href="#" id="swf" class="f" title="同じ問題のふつう解説へ">ふつう解説</a><span class="t on">ていねい解説</span></span>';  /* みや決定 2026-12-28：1＝大問ボタン（2〜5は見本） */
-function qnav(D){const el=document.getElementById("qnav");if(!NAV||ONLY){el.innerHTML="<div class='dnav'>"+TSW+"</div>";hh();return}
+function qnav(D){const el=document.getElementById("qnav");if(!NAV||ONLY){el.innerHTML="";hh();return}
  const G=[],dk=q=>q.no.split("-")[0];D.q.forEach((q,i)=>{let g=G.find(x=>x.dai==dk(q));if(!g){g={dai:dk(q),head:q.head,title:q.title||"",first:i,qs:[]};G.push(g)}g.qs.push([i,q])});
  const dn=g=>"問"+g.dai,dt=g=>g.title.replace(/（.*$/,""),sn=q=>q.no.replace(/^\d+-/,""),zb=(i,q,t)=>"<button class='"+zone(q.rate)[0]+"' data-go='c"+i+"'>"+esc(t)+"</button>";
  let h="";
  if(NAV==1){const DG=(window.DAI5||{})[S];
-  if(DG)h="<div class='dnav dnav2'>"+DG.map(g=>{const i=D.q.findIndex(q=>g.nos.includes(q.no));return i<0?"":"<button class='dg' style='--dc:"+g.c+"' data-go='c"+i+"'><b>"+esc(g.num)+"</b><span>"+esc(g.lab)+"</span></button>"}).join("")+TSW+"</div>";
-  else h="<div class='dnav'>"+G.map(g=>"<button class='dg' style='--dc:#e889a8' data-go='h"+g.first+"'><b>"+esc(dn(g))+"</b><span>"+esc(dt(g))+"</span></button>").join("")+TSW+"</div>"}
+  if(DG)h="<div class='dnav dnav2'>"+DG.map(g=>{const i=D.q.findIndex(q=>g.nos.includes(q.no));return i<0?"":"<button class='dg' style='--dc:"+g.c+"' data-go='c"+i+"'><b>"+esc(g.num)+"</b><span>"+esc(g.lab)+"</span></button>"}).join("")+"</div>";
+  else h="<div class='dnav'>"+G.map(g=>"<button class='dg' style='--dc:#e889a8' data-go='h"+g.first+"'><b>"+esc(dn(g))+"</b><span>"+esc(dt(g))+"</span></button>").join("")+"</div>"}
  if(NAV==2)h="<div class='qn n2'>"+D.q.map((q,i)=>zb(i,q,q.no)).join("")+"</div>";
  if(NAV==3)h="<div class='qn n3'>"+G.map(g=>"<button class='dai' data-dai='"+g.dai+"'>"+esc(dn(g))+" ▾</button>").join("")+G.map(g=>"<div class='sub' data-sub='"+g.dai+"'><button data-go='d"+g.dai+"'>"+esc(dn(g))+"のはじめ</button>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div>";
  if(NAV==4)h="<div class='qn n4'>"+G.map(g=>"<div class='rw'><span class='dl'>"+esc(dn(g))+"</span>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div>";
  if(NAV==5)h="<div class='qn n5'><button class='tg' data-pan='1'>問題へとぶ ▾</button><div class='pan'>"+G.map(g=>"<div class='rw'><span class='dl'>"+esc(dn(g)+"　"+dt(g))+"</span>"+g.qs.map(([i,q])=>zb(i,q,sn(q))).join("")+"</div>").join("")+"</div></div>";
  el.innerHTML=h;hh()}
-function hh(){const H=document.querySelector("header");document.documentElement.style.setProperty("--hh",(getComputedStyle(H).position=="sticky"?H.offsetHeight+8:8)+"px")}
+function hh(){const H=document.querySelector("header");document.documentElement.style.setProperty("--hh",(getComputedStyle(H).position=="sticky"&&innerWidth<900?H.offsetHeight+8:8)+"px")}
+addEventListener("scroll",()=>{const B=[...document.querySelectorAll(".dnav .dg")];let c=B[0];B.forEach(b=>{const t=document.getElementById(b.dataset.go);if(t&&t.getBoundingClientRect().top<160)c=b});B.forEach(b=>b.classList.toggle("cur",b===c))},{passive:true});
 addEventListener("resize",hh);
 
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#5fb27a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5fb27a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -402,11 +412,9 @@ function seeLi(li){if(!document.body.classList.contains("tate")){li.scrollIntoVi
  const c=k.closest(".card").getBoundingClientRect();if(c.bottom>innerHeight||c.top<0)k.scrollIntoView({block:"nearest",inline:"nearest"});}
 function tabs(){document.getElementById("subjs").innerHTML=(S=="jpn"?"<button class='ttog' data-tate='1'>"+(TATE?"横書きで読む":"縦書きで読む")+"</button>":"");tateMode()}
 const SIC={math:["📐","#5ea6dc"],eng:["🔤","#e889a8"],sci:["🔬","#5cba7d"],soc:["🗾","#f0a050"],jpn:["📝","#a58bd6"]};
-function shell(){const n=SUBJ.find(x=>x[0]==S)[1],ic=SIC[S][0],q="?y=R1&s="+S,K=KK;
- document.getElementById("kshell").innerHTML="<div class='appbar'><a class='back' href='"+K+"index.html#y=R1&s="+S+"'>🏠 トップ</a><span class='crumb'><a href='"+K+"index.html#y=R1'>令和1年度</a> › <a href='"+K+"index.html#y=R1&s="+S+"'>"+ic+" "+n+"</a> › <b>🌸 ていねい解説</b></span><span style='flex:1'></span><a class='gobt' href='"+K+"botan.html"+q+"'>🔘 ボタン解説サイトへ</a></div>"
- +"<nav class='modebar'><span class='mlab'>やること：</span>"+[["k","💡","ふつう解説","#f0a35e"],["a","📖","問題つき解説","#e58fae"],["d","⏱","問題のみ","#6fb0e0"],["e","🔁","間違いなおし","#a58bd6"]].map(([f,i,t,c])=>"<a style='--mc:"+c+"' href='"+K+f+".html"+q+"&t=C'><span class='ic'>"+i+"</span>"+t+"</a>").join("")+"</nav>"
- +"<nav class='subjbar2'><span class='sl'>令和1年度の教科：</span>"+SUBJ.map(([k,t])=>"<button data-s='"+k+"' class='"+(k==S?"on":"")+"' style='--sc:"+SIC[k][1]+"'>"+SIC[k][0]+" "+t+"</button>").join("")+"</nav>"
- +"<div class='hd'><div class='hdl'><h1>🌸 ていねい解説<span class='hsub'>令和1年度　"+n+"</span></h1><div class='how'><b>このページでできること</b>答えと解き方だけを、1問ずつていねいに。スピーカーを押すと読み上げて、図に印が出ます。</div></div></div>"
+function shell(){const n=SUBJ.find(x=>x[0]==S)[1],q="?y=R1&s="+S,K=KK,T=[["k","ふつう解説","#7cc4e8","#3a8fbf"],["t","ていねい解説","#f0a3bf","#d2648c"],["a","問題つき","#f5c26b","#b07a14"],["d","問題のみ","#8fd3a6","#2f8a4f"],["e","解きなおし","#b9a3e0","#6b4fa8"]];
+ document.getElementById("kshell").innerHTML="<div class='appbar'><a class='back' href='"+K+"index.html#y=R1&s="+S+"'>🏠 トップ</a><span class='crumb'><a href='"+K+"index.html#y=R1'>令和1年度</a></span><span class='sjs'>"+SUBJ.map(([k,t])=>"<button data-s='"+k+"' class='"+(k==S?"on":"")+"' style='--sc:"+SIC[k][1]+"'>"+SIC[k][0]+" "+t+"</button>").join("")+"</span><span style='flex:1'></span>"
+ +"<span class='tsw5 tt swb' style='--tb:#e8739d'>"+T.map(([k,t,c,tc])=>k=="t"?"<span class='on' style='--c:"+c+";--t:"+tc+"'>"+t+"</span>":"<a "+(k=="k"?"id='swf' href='#' title='同じ問題のふつう解説へ'":"href='"+K+k+".html"+q+"&t=C'")+" style='--c:"+c+";--t:"+tc+"'>"+t+"</a>").join("")+"</span></div>"
  +"<div class='lvw'><div class='lvbar'><b>ていねい解説</b><a class='mhl' id='mhl' href='"+MOH+S+"'>📝 模範解答</a><span id='subjs' style='display:contents'></span><span class='rates' id='rates'></span></div></div>"}
 let JUMP=(new URLSearchParams(location.hash.slice(1))).get("q")||"";
 function swTrack(sel,cards,noOf){let last="";const up=()=>{const sw=document.querySelector(sel);if(sw){const r=sw.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)return}const c=[...document.querySelectorAll(cards)].find(x=>x.getBoundingClientRect().bottom>90);if(c)last=noOf(c)};addEventListener("scroll",up,{passive:true});return ()=>last}
