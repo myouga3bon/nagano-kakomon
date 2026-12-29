@@ -127,8 +127,7 @@ body.top #top{display:block}
 .logo-tiles .t1{background:#bbdcf4}.logo-tiles .t2{background:#f9c159}.logo-tiles .t3{background:#c4d710}.logo-tiles .t4{background:#f4abaf}
 .logo-name{font-size:15px;font-weight:900;color:#1daacf;letter-spacing:.04em}
 .hl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.swb{display:inline-flex;border:2px solid #9b7fd0;border-radius:999px;overflow:hidden;background:#fff;margin-left:auto}.swb a,.swb span{font-size:13.5px;font-weight:800;padding:4px 12px;text-decoration:none;color:#6a4fa8;white-space:nowrap}.swb span{background:#9b7fd0;color:#fff}
-@media(max-width:700px){.swb{position:fixed;top:8px;right:8px;z-index:20;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.15)}.swb a,.swb span{font-size:12.5px;padding:3px 10px}}
+.swb{display:inline-flex;border:1px solid #cfd4da;border-radius:999px;overflow:hidden;background:#fff;margin-left:auto;align-self:center;flex:none}.swb a,.swb span{border:0!important;border-radius:0!important;font-size:11.5px!important;font-weight:700!important;padding:1px 8px!important;line-height:1.6;text-decoration:none;color:#8a9099!important;white-space:nowrap;background:#fff!important;min-height:0!important}.swb span{background:#eef0f3!important;color:#4b5563!important}
 .back,.mhl{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:3px 12px;color:#c2477a;background:#fff}
 @media(max-width:700px){#top h1{font-size:1.3rem}#top td a{height:42px}#top td a span{font-size:.8rem}#top th.s{width:auto;font-size:1rem}}
 /* 単元名（みや 2026-12-28：問題番号のそばに緑字・まる囲み） */
@@ -274,8 +273,10 @@ function seeLi(li){if(!document.body.classList.contains("tate")){li.scrollIntoVi
  const c=k.closest(".card").getBoundingClientRect();if(c.bottom>innerHeight||c.top<0)k.scrollIntoView({block:"nearest",inline:"nearest"});}
 function tabs(){document.getElementById("subjs").innerHTML=SUBJ.map(([k,n])=>"<button class='tab"+(k==S?" on":"")+"' data-s='"+k+"'>"+n+"</button>").join("")+(S=="jpn"?"<button class='tab ttog' data-tate='1'>"+(TATE?"横書きで読む":"縦書きで読む")+"</button>":"");tateMode()}
 let JUMP=(new URLSearchParams(location.hash.slice(1))).get("q")||"";
+function swTrack(sel,cards,noOf){let last="";const up=()=>{const sw=document.querySelector(sel);if(sw){const r=sw.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)return}const c=[...document.querySelectorAll(cards)].find(x=>x.getBoundingClientRect().bottom>90);if(c)last=noOf(c)};addEventListener("scroll",up,{passive:true});return ()=>last}
+const SWL=swTrack(".swb",".card",c=>c.dataset.no);
 function curNo(){const t=document.querySelector("header").getBoundingClientRect().bottom+12;const c=[...document.querySelectorAll(".card")].find(x=>x.getBoundingClientRect().bottom>Math.max(t,70));return c?c.dataset.no:""}
-document.getElementById("swf").addEventListener("click",e=>{e.preventDefault();stopRead();const no=document.body.classList.contains("top")?"":curNo();location.href=(location.pathname.indexOf("nagano-r1-teinei")>=0?"../nagano-kakomon/":"")+"k.html?y=R1&s="+(document.body.classList.contains("top")?"math":S)+(no?"#q="+encodeURIComponent(no):"")});
+document.getElementById("swf").addEventListener("click",e=>{e.preventDefault();stopRead();const no=document.body.classList.contains("top")?"":(SWL()||curNo());location.href=(location.pathname.indexOf("nagano-r1-teinei")>=0?"../nagano-kakomon/":"")+"k.html?y=R1&s="+(document.body.classList.contains("top")?"math":S)+(no?"#q="+encodeURIComponent(no):"")});
 function go(){rates();try{history.replaceState(null,"","?s="+S+(ONLY?"&only="+ONLY:"")+(NAV!=1?"&nav="+NAV:""))}catch(e){};document.getElementById("mhl").href=MOH+S;tabs();load(S)}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
