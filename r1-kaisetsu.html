@@ -70,9 +70,9 @@ body.ypause .tk li::after,body.ypause .yfx *,body.ypause .arw *{animation-play-s
 .tk{margin:0;padding:0;list-style:none}
 .tk li{padding:4px 0 4px 1.1em;position:relative}
 .tk li.tx::before{content:"";position:absolute;left:.1em;top:1.05em;width:.45em;height:.45em;border-radius:50%;background:#b9d8f0}
-.tk li.eq{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:4px 18px;align-items:center;padding-left:.3em}
+.tk li.eq{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;padding-left:.3em}
 .tk li.eq.c .e{padding-left:1.6em}
-.tk li.eq .e{font-size:1.08em;white-space:nowrap;overflow-x:auto}
+.tk li.eq .e{font-size:1.08em;white-space:nowrap;flex:none;max-width:100%;overflow:visible}.tk li.eq .n{flex:1 1 9em;min-width:0}@media(max-width:480px){.tk li.eq .e{font-size:.9em}}
 .tk li.eq .n{color:#666;font-size:.9em}
 .tk li.eq .n:not(:empty)::before{content:"← ";color:#9bbfdc}
 /* マーカー（ポイント）の効果 */
