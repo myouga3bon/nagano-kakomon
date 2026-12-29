@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>問題ボタン 10パターン比較</title>
+<link rel="stylesheet" href="core.css?v=45">
+<style>
+body{margin:0;background:#fffdf9;font-family:"Kosugi Maru",sans-serif;color:#333}
+.w{max-width:1000px;margin:0 auto;padding:12px 14px 60px}
+h1{font-size:1.25rem;color:#e8739d;margin:6px 0}.lead{font-size:.88rem;color:#666;margin:0 0 8px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}.sw button{font-family:inherit;border:2px solid #ddd;background:#fff;border-radius:10px;padding:4px 12px;font-weight:800;cursor:pointer}.sw button.on{background:#333;color:#fff;border-color:#333}
+.pt{background:#fff;border:1.5px solid #eee;border-radius:14px;padding:8px 12px 10px;margin:0 0 12px}
+.pt h2{font-size:.95rem;margin:0 0 6px}.pt h2 small{font-weight:400;color:#888;margin-left:8px;font-size:.78rem}
+.nv a{text-decoration:none;color:#333}
+/* 1 ピル1行 */
+.p1{display:flex;flex-wrap:wrap;gap:5px}.p1 a{border:2px solid var(--dc);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;background:#fff}.p1 a b{margin-right:4px}
+/* 2 ピル2段 */
+.p2{display:flex;flex-wrap:wrap;gap:5px}.p2 a{border:2px solid var(--dc);border-radius:12px;padding:2px 10px;text-align:center;line-height:1.25;background:#fff}.p2 a b{display:block;font-size:.85rem}.p2 a span{font-size:.68rem;color:#666}
+/* 3 番号の丸＋内容 */
+.p3{display:flex;flex-wrap:wrap;gap:4px 12px}.p3 a{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;padding:2px 0}.p3 a b{background:var(--dc);color:#fff;border-radius:999px;padding:1px 8px;font-size:.76rem}
+/* 4 内容が主役＋小さな番号 */
+.p4{display:flex;flex-wrap:wrap;gap:5px}.p4 a{border:1.5px solid #ddd;border-radius:10px;padding:3px 10px;font-size:.84rem;font-weight:700;background:#fff}.p4 a b{font-size:.68rem;color:#fff;background:var(--dc);border-radius:6px;padding:0 5px;margin-right:5px;vertical-align:1px}
+/* 5 タブ（下に色線） */
+.p5{display:flex;flex-wrap:wrap;gap:2px 10px;border-bottom:1px solid #eee}.p5 a{padding:3px 2px 4px;font-size:.84rem;border-bottom:3px solid var(--dc)}.p5 a b{margin-right:4px}
+/* 6 テキスト目次 */
+.p6{font-size:.84rem;line-height:1.9}.p6 a{white-space:nowrap}.p6 a b{color:var(--dc)}.p6 i{color:#ccc;font-style:normal;margin:0 6px}
+/* 7 もくじ表（2〜3列） */
+.p7{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px}.p7 a{font-size:.84rem;padding:2px 0;border-bottom:1px dotted #e3e3e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p7 a::before{content:"●";color:var(--dc);margin-right:5px;font-size:.7rem}.p7 a b{margin-right:5px}
+/* 8 横スクロール1行 */
+.p8{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.p8 a{flex:none;border:2px solid var(--dc);border-radius:999px;padding:3px 11px;font-size:.82rem;background:color-mix(in srgb,var(--dc) 10%,#fff)}.p8 a b{margin-right:4px}
+/* 9 小さなカード（左に色） */
+.p9{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:5px}.p9 a{border:1.5px solid #e5e5e5;border-left:5px solid var(--dc);border-radius:8px;padding:2px 7px;line-height:1.3;background:#fff}.p9 a b{display:block;font-size:.8rem}.p9 a span{font-size:.7rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+/* 10 たたむもくじ */
+.p10 details{border:2px solid #e3e3e3;border-radius:12px;background:#fff}.p10 summary{cursor:pointer;padding:5px 12px;font-weight:800;font-size:.88rem}.p10 summary small{font-weight:400;color:#888;margin-left:6px}
+.p10 .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 12px;padding:2px 12px 8px}.p10 .ls a{font-size:.84rem;padding:2px 0}.p10 .ls a b{color:var(--dc);margin-right:5px}
+</style></head><body><div class="w">
+<h1>問題ボタン 10パターン（見本・令和1年度）</h1>
+<p class="lead">「問1 小問集合」「問2(2) 対称・作図」のように、番号と内容を短く入れました。教科を切りかえて見てください。押すと問題の場所へとぶ想定です（見本なので動きません）。</p>
+<div class="sw" id="sw"></div><div id="out"></div></div>
+<script src="core.js?v=45"></script>
+<script>
+const PT=[["1","ピル1行","いまの形に内容を足しただけ"],["2","ピル2段","上に番号、下に小さく内容"],["3","番号の丸＋内容","色は番号の丸だけ"],["4","内容が主役","内容を太く、番号は小さな色ラベル"],["5","タブ","白地で下に色の線"],["6","文字の目次","ボタンにせず、文字を｜で区切る"],["7","もくじ表","2〜3列にそろえて並べる"],["8","横スクロール1行","1行だけにして、はみ出しは横に動かす"],["9","小さなカード","左に色、番号と内容を2段"],["10","たたむもくじ","ふだんは1行。押すと一覧が開く"]];
+const DS={math:{"1":"小問集合","2a":"代表値・連立","2b":"対称・作図","2c":"関数 y=ax²","3I":"一次関数","3I3":"一次関数の利用","3II":"グラフ","4I":"回転体の体積","4II":"相似の証明","4II3":"相似と面積比"},
+eng:{"1":"リスニング 絵","1b":"リスニング 応答","1c":"リスニング 発表","2I":"対話の空所","2I2":"パンフレット","2I3":"語順・語い","2II":"条件英作文","3":"長文 対話","3b":"長文 英作文","4":"長文 物語"},
+sci:{"1I":"菌類・消化","1II":"花・ふえ方","2I":"酸化銅の還元","2II":"中和とイオン","3I":"月の満ち欠け","3II":"地震","4I":"電磁誘導","4II":"凸レンズ"},
+soc:{"1I":"世界の国々","1II":"東北地方","2":"歴史 文化財","3":"人権・労働","3b":"財政・国際協力","4":"経済・エネルギー","4b":"産業革命・記述"},jpn:{}};
+const short=q=>{const h=q.daiHead||"",t=q.daiTitle||"";
+  let m=h.match(/^(問\S+)\s*(.*)$/)||["",h,""];let num=m[1],rest=m[2]||"";
+  const r2=rest.match(/^([ⅠⅡⅢ]*(?:\(\d\))*)\s*(.*)$/);let sub=r2?r2[1]:"",word=r2?r2[2]:rest;
+  const w2=word.match(/^(.*?)(\(\d\))?$/);if(w2&&w2[2]){word=w2[1];sub=sub+w2[2]}
+  num=num+(sub?(/^[ⅠⅡⅢ]/.test(sub)?" ":"")+sub:"");
+  let c=word;if(!c){const p=t.match(/（([^）]+)）/);c=(p&&p[1].length<=10&&/[ぁ-んァ-ヶ一-龠]/.test(p[1])&&!/ノート|会話|原稿|インタビュー|説明/.test(p[1]))?p[1]:t.replace(/（.*$/,"")}
+  c=c.replace(/^リスニングテスト$/,"リスニング");if(c.length>9)c=c.slice(0,8)+"…";if(DS[S]&&DS[S][q.dai])c=DS[S][q.dai];return {num,c}};
+let S="math";const sw=document.getElementById("sw");
+function draw(){sw.innerHTML=NK.SUBJ.map(([k,n])=>"<button data-s='"+k+"' class='"+(k===S?"on":"")+"'>"+n+"</button>").join("");sw.querySelectorAll("button").forEach(b=>b.onclick=()=>{S=b.dataset.s;draw()});
+NK.Y="R1";NK.load(S).then(D=>{const ds=[];D.q.forEach(q=>{if(!ds.some(x=>x.d===q.dai))ds.push({d:q.dai,...short(q)})});
+ const A=(o,inner)=>"<a href='#' style='--dc:"+NK.dcol(o.d)+"'>"+inner+"</a>";
+ const R={1:o=>A(o,"<b>"+o.num+"</b>"+o.c),2:o=>A(o,"<b>"+o.num+"</b><span>"+o.c+"</span>"),3:o=>A(o,"<b>"+o.num+"</b>"+o.c),4:o=>A(o,"<b>"+o.num+"</b>"+o.c),5:o=>A(o,"<b>"+o.num+"</b>"+o.c),6:o=>A(o,"<b>"+o.num+"</b> "+o.c),7:o=>A(o,"<b>"+o.num+"</b>"+o.c),8:o=>A(o,"<b>"+o.num+"</b>"+o.c),9:o=>A(o,"<b>"+o.num+"</b><span>"+o.c+"</span>"),10:o=>A(o,"<b>"+o.num+"</b>"+o.c)};
+ document.getElementById("out").innerHTML=PT.map(([n,t,d])=>{let inner=ds.map(R[n]).join(n==="6"?"<i>｜</i>":"");
+  if(n==="10")inner="<details><summary>📑 もくじ<small>"+ds.length+"か所（押すと開く）</small></summary><div class='ls'>"+inner+"</div></details>";
+  return "<div class='pt'><h2>"+["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"][n-1]+" "+t+"<small>"+d+"</small></h2><div class='nv p"+n+"'>"+inner+"</div></div>"}).join("");
+ document.querySelectorAll(".nv a").forEach(a=>a.onclick=e=>e.preventDefault())})}
+draw();
+</script></body></html>

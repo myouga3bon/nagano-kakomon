@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>まちがい直し｜長野公立入試</title><meta name="theme-color" content="#8a5cc2">
-<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=31">
+<title>間違いなおし｜長野公立入試</title><meta name="theme-color" content="#8a5cc2">
+<link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="core.css?v=45">
 <style>
 :root{--main:#8a5cc2;--dark:#6a3fa3;--pale:#f5effc;--line:#e3d6f3}
 .cnts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
@@ -18,11 +18,12 @@
 </style></head><body>
 <div id="shell"></div>
 <main id="main"></main>
-<script src="core.js?v=31" data-page="E_naoshi"></script>
+<script src="core.js?v=45" data-page="E_naoshi"></script>
 <script>
 const PRE={m:"math",e:"eng",s:"sci",c:"soc",j:"jpn"};
 const keyOf=id=>PRE[id.charAt(2)];
 let SEL=NK.ls.get("nkSelE",["math","eng","sci","soc","jpn"]),MODE=NK.ls.get("nkModeE","miss"),LIST=[],I=0,ALL={};
+{const m=new URLSearchParams(location.search).get("miss");if(m){SEL=m==="all"?["math","eng","sci","soc","jpn"]:[m];MODE="miss";NK.ls.set("nkSelE",SEL);NK.ls.set("nkModeE",MODE)}}  /* トップの「解きなおし」ボックスから */
 NK.shell({mode:"e"});
 const bad=r=>r&&(r.r==="x"||r.r==="s");
 function counts(){const R=NK.recs(),c={};NK.SUBJ.forEach(([k])=>c[k]=0);Object.keys(R).forEach(id=>{if(bad(R[id])&&keyOf(id))c[keyOf(id)]++});return c}

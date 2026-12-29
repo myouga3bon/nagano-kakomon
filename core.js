@@ -18,21 +18,26 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="31";
+NK.VER="45";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
 /* ---------- 生徒・記録 ---------- */
-NK.name=()=>NK.ls.get("nkName","");
-NK.askName=function(force){
-  return new Promise(ok=>{
-    if(NK.name()&&!force)return ok(NK.name());
-    const m=document.createElement("div");m.className="modal";
-    m.innerHTML="<div class='box'><b style='font-size:1.15rem'>名前を入れてください</b><div style='font-size:.85rem;color:#667;margin-top:4px'>ニックネームか塾の番号でOK。この名前で記録がたまり、ほかの端末でも続きができます。</div><input id='nkNm' maxlength='20' placeholder='例：いなさと たろう'><button class='go'>はじめる</button></div>";
-    document.body.appendChild(m);const ip=m.querySelector("input");ip.value=NK.name();ip.focus();
-    const go=()=>{const v=ip.value.trim();if(!v){ip.focus();return}NK.ls.set("nkName",v);m.remove();document.dispatchEvent(new Event("nkname"));NK.pull().finally(()=>ok(v))};
-    m.querySelector(".go").onclick=go;ip.onkeydown=e=>{if(e.key==="Enter")go()};
-  });
+/* みや指示 2026-12-28：名前の入力はなくした。記録は、前に入れた名前があればその名前、なければこの端末の自動の番号（nkDev）で残す。
+   稲里アプリの入口が生徒コードとニックネームを渡せるようになったら（/_me が {nick} を返す）、そのニックネームに切りかえ、端末の記録を引きつぐ。 */
+NK.dev=()=>{let d=NK.ls.get("nkDev","");if(!d){d="端末-"+Math.random().toString(36).slice(2,8);NK.ls.set("nkDev",d)}return d};
+NK.name=()=>NK.ls.get("nkName","")||NK.dev();
+NK.realName=()=>NK.ls.get("nkName","");
+NK.useName=function(v){v=String(v||"").trim().slice(0,20);if(!v||v===NK.realName())return false;
+  const from=NK.name(),A=NK.isTok(from)?{}:NK.ls.get("nkRec_"+from,{}),B=NK.ls.get("nkRec_"+v,{});  /* 別の生徒の印からは引きつがない（共用の端末で記録がまざらないように） */
+  Object.keys(A).forEach(k=>{if(!B[k]||(A[k].t||0)>(B[k].t||0))B[k]=A[k]});NK.ls.set("nkRec_"+v,B);
+  ["nkExamHist_"].forEach(p=>{const x=NK.isTok(from)?null:NK.ls.get(p+from,null);if(x&&!NK.ls.get(p+v,null))NK.ls.set(p+v,x)});
+  NK.ls.set("nkName",v);document.dispatchEvent(new Event("nkname"));return true};
+NK.askName=function(){
+  if(NK._me)return NK._me;
+  NK._me=fetch("/_me",{credentials:"same-origin"}).then(r=>r.ok&&/json/.test(r.headers.get("content-type")||"")?r.json():null).then(j=>{if(j&&j.nick)NK.useName(j.nick)}).catch(()=>{})
+    .then(()=>NK.realName()?NK.pull():null).catch(()=>{}).then(()=>NK.name());
+  return NK._me;
 };
 NK.recs=()=>NK.ls.get("nkRec_"+NK.name(),{});
 NK.getRec=id=>NK.recs()[id]||null;
@@ -62,8 +67,19 @@ function kcol(h){return h.replace(/!!([\s\S]+?)!!/g,"<b class='kc-r'>$1</b>").re
 function kob(s){let h=kcol(s.trim());h=h.replace(/^([^＝<]{1,14})＝/,"<b class='kx-obk'>$1</b>＝");return h.replace(/→/g,"<span class='kx-ar'>→</span>")}
 function muz(t){const m=(t||"").match(/^\s*【(かなりムズ|ムズ)】/);return m?"<span class='muz"+(m[1]==="かなりムズ"?" k":"")+"'>"+m[1]+"！</span>":""}
 NK.kx=t=>kx(t);
+/* 問題ボタン（ピル2段）の番号と短い内容。みや選択 2026-12-27 */NK.DSHORT={R1:{math:{"1":"小問集合","2a":"代表値・連立","2b":"対称・作図","2c":"関数 y=ax²","3I":"一次関数","3I3":"一次関数の利用","3II":"グラフ","4I":"回転体の体積","4II":"相似の証明","4II3":"相似と面積比"},
+eng:{"1":"リスニング 絵","1b":"リスニング 応答","1c":"リスニング 発表","2I":"対話の空所","2I2":"パンフレット","2I3":"語順・語い","2II":"条件英作文","3":"長文 対話","3b":"長文 英作文","4":"長文 物語"},
+sci:{"1I":"菌類・消化","1II":"花・ふえ方","2I":"酸化銅の還元","2II":"中和とイオン","3I":"月の満ち欠け","3II":"地震","4I":"電磁誘導","4II":"凸レンズ"},
+soc:{"1I":"世界の国々","1II":"東北地方","2":"歴史 文化財","3":"人権・労働","3b":"財政・国際協力","4":"経済・エネルギー","4b":"産業革命・記述"},jpn:{}}};
+NK.dshort=(q,S,Y)=>{const DS=NK.DSHORT[Y||NK.Y]||{};const h=q.daiHead||"",t=q.daiTitle||"";
+  let m=h.match(/^(問\S+)\s*(.*)$/)||["",h,""];let num=m[1],rest=m[2]||"";
+  const r2=rest.match(/^([ⅠⅡⅢ]*(?:\(\d\))*)\s*(.*)$/);let sub=r2?r2[1]:"",word=r2?r2[2]:rest;
+  const w2=word.match(/^(.*?)(\(\d\))?$/);if(w2&&w2[2]){word=w2[1];sub=sub+w2[2]}
+  num=num+(sub?(/^[ⅠⅡⅢ]/.test(sub)?" ":"")+sub:"");
+  let c=word;if(!c){const p=t.match(/（([^）]+)）/);c=(p&&p[1].length<=10&&/[ぁ-んァ-ヶ一-龠]/.test(p[1])&&!/ノート|会話|原稿|インタビュー|説明/.test(p[1]))?p[1]:t.replace(/（.*$/,"")}
+  c=c.replace(/^リスニングテスト$/,"リスニング");if(c.length>9)c=c.slice(0,8)+"…";if(DS[S]&&DS[S][q.dai])c=DS[S][q.dai];return {num,c}};
 NK.easy=()=>NK.ls.get("nkEasy2",true);
-NK.easyBtn=()=>"<span class='easysw'><button data-e='1' class='"+(NK.easy()?"on":"")+"'>やさしい（基本）</button><button data-e='0' class='"+(NK.easy()?"":"on")+"'>くわしい（ハイレベル）</button></span>";
+NK.easyBtn=()=>"<span class='easysw'><button data-e='1' class='"+(NK.easy()?"on":"")+"'>平均ねらいの説明</button><button data-e='0' class='"+(NK.easy()?"":"on")+"'>高得点ねらいの説明</button></span>";
 NK.bindEasy=function(el,redraw){el.querySelectorAll(".easysw button").forEach(b=>b.onclick=()=>{NK.ls.set("nkEasy2",b.dataset.e==="1");el.querySelectorAll(".easysw button").forEach(x=>x.classList.toggle("on",x.dataset.e===b.dataset.e));redraw()})};
 function kx(t){if(!t)return"";t=t.replace(/^\s*【(?:かなりムズ|ムズ)】\s*/,"");
  t=t.indexOf("【見る】")>=0?t.replace(/【根拠】/g,"<br>"):t.replace(/【根拠】/,"【見る】").replace(/【根拠】/g,"<br>");
@@ -140,11 +156,12 @@ NK.bindAudio=function(el){el.querySelectorAll(".listen").forEach(L=>L.querySelec
 }))};
 /* ---------- 共通バー ---------- */
 NK.logo="<span class='logo-sign'><span class='logo-tiles'><span class='t1'>学</span><span class='t2'>習</span><span class='t3'>空</span><span class='t4'>間</span></span><span class='logo-name'>稲里教室</span></span>";
-NK.whoBtn=function(el){const upd=()=>el.textContent="👤 "+(NK.name()||"名前");upd();document.addEventListener("nkname",upd);el.onclick=()=>NK.askName(true)};
+NK.isTok=n=>/^生徒-/.test(n||"");  /* 稲里アプリの /_me が返す生徒ごとの印（名前ではない）。画面には出さない（みや 2026-12-28） */
+NK.whoBtn=function(el){const upd=()=>{const r=NK.realName(),n=NK.isTok(r)?"":r;el.textContent="👤 "+n;el.hidden=!n;el.style.display=n?"":"none"};upd();document.addEventListener("nkname",upd);el.onclick=null};
 NK.flush();
 
 /* ---------- サイトの構成（年度・教科・モード） ---------- */
-NK.YEARS=[["R8",2026,1],["F8",2026,1],["R7",2025,1],["R6",2024,1],["R5",2023,1],["R4",2022,1],["R3",2021,1],["R2",2020,1],["R1",2019,1]];
+/* みや指示 2026-12-27：令和1年度だけ公開。ほかはカギ（OPENに足せば開く） */NK.OPEN=["R1"];NK.MOHAN=["R1"];NK.Y0="R1";NK.YEARS=[["R8",2026],["F8",2026],["R7",2025],["R6",2024],["R5",2023],["R4",2022],["R3",2021],["R2",2020],["R1",2019]].map(([y,a])=>[y,a,NK.OPEN.includes(y)?1:0]);
 NK.yname=y=>y==="F8"?"令和8年度 Fable版":"令和"+y.slice(1)+"年度";NK.by=y=>y==="F8"?"R8":y;
 NK.METAY={};NK.METAY.R7={"math": {"avg": 54.3, "n": 31, "adv": "平均点（約54点）は、<b>問1の計算・小問集合</b>と<b>問2のデータの活用</b>、<b>問3の(1)(2)</b>でほぼ届きます。まずは問1を全問正解できるように。問4の(2)(3)や問3の最後は県全体でも正答率が低いので、後回しでかまいません。"}, "eng": {"avg": 51.7, "n": 29, "adv": "平均点（約52点）は<b>リスニング（問1）</b>でまず20点以上を取り、問2の文法・問3問4の内容理解の記号問題を落とさないことで届きます。自由英作文は正答率が低いですが部分点があるので、短くても必ず書きましょう。"}, "sci": {"avg": 52.1, "n": 33, "adv": "平均点（約52点）は、<b>各大問の(1)(2)の基本問題</b>で届きます。用語と実験の手順を正確に。計算（密度・電力・仕事）と、金星の見え方などの作図・思考問題は差がつく問題です。"}, "soc": {"avg": 67.9, "n": 31, "adv": "平均点（約68点）が高い教科です。<b>資料の読み取り問題は正答率が80〜90%台</b>なので確実に。歴史の並べかえ・選挙権の変化・条件作文が差がつきます。年代の順番を年表で覚えましょう。"}, "jpn": {"avg": 53.4, "n": 27, "adv": "平均点（約53点）は、<b>漢字の読み・話し合い（問二）・古典の基本（仮名遣い・内容）</b>で届きます。漢字の誤字訂正（問三）は正答率が低めなので、ここを取ると+10点。記述・作文は無答をなくし、部分点をねらいましょう。"}};
 NK.METAY.R6={"math": {"avg": 49.0, "n": 32, "adv": "平均点（約49点）は、<b>問1の小問集合</b>（(4)(6)(9)①以外）と<b>問2Ⅰ(1)</b>、<b>問2Ⅱ(1)</b>、<b>問3Ⅰ(1)</b>、<b>問4(1)(2)①あ</b>でほぼ届きます。問3の後半や問4(3)(4)は県全体でも正答率が10%前後なので、後回しでかまいません。"}, "eng": {"avg": 59.1, "n": 29, "adv": "平均点（約59点）は、<b>リスニング（問1）</b>の(1)〜(3)で15点以上、<b>問2Ⅰ(1)・Ⅱ(1)</b>、<b>問3の(1)(3)(4)</b>などの記号問題を落とさないことで届きます。英作文（問2Ⅰ(2)(3)・問3(6)）は正答率が低めですが、主語を補う・for ～ing などの基本を押さえれば部分点も取れます。"}, "sci": {"avg": 49.2, "n": 35, "adv": "平均点（49.2点）は、<b>用語・基本の選択問題</b>（根毛、デンプン、生態系、堆積、火山岩、寒冷前線、水素の性質など）と、<b>問2Ⅰ(2)(4)・問3Ⅰ(3)・問4Ⅱ(1)</b>でほぼ届きます。問1は正答率データがないため、どれも「落とせない問題」として扱っています。電気分解の気体の計算やグラフ、力の作図は差がつく問題です。"}, "soc": {"avg": 61.7, "n": 35, "adv": "平均点（61.7点）が高い教科です。<b>資料の読み取り問題は正答率が80〜90%台</b>のものが多いので確実に。鎌倉時代のできごと・高度経済成長期・共助・法律ができるまで・観光の提案の記述は差がつく問題です。年代の順と、公民の用語（社会保険＝共助、金融政策など）を正確に覚えましょう。"}, "jpn": {"avg": 54.9, "n": 27, "adv": "平均点（54.9点）は、<b>漢字の読み・話し合い（問二(1)(2)）・古文の仮名遣い・慣用句や心情の選択問題</b>で届きます。誤字訂正（問三）は正答率が3割台なので、ここを取ると+6点。作文・記述は無答をなくし、部分点をねらいましょう。"}};
@@ -159,14 +176,14 @@ NK.META=NK.METAY.R7;
 NK.SCOL={math:"#5ea6dc",eng:"#e889a8",sci:"#5cba7d",soc:"#f0a050",jpn:"#a58bd6"};
 NK.SICON={math:"📐",eng:"🔤",sci:"🔬",soc:"🗾",jpn:"📝"};
 NK.MODES=[
- {k:"k",icon:"💡",name:"解説のみ",col:"#f0a35e",when:"解き方を読んで理解したいとき",what:"問題は出さずに、解説だけを大問の順にならべます。何を聞かれているか・答え・図・解き方・覚えるワンポイントを読んで理解します。"},
- {k:"a",icon:"📖",name:"問題と解説",col:"#e58fae",when:"はじめて解くとき",what:"大問の順に全部の問題がならびます。1問ずつ解いて「答えと解説」ボタンで確かめ、○△×をつけます。"},
- {k:"d",icon:"⏱",name:"本番テスト",col:"#6fb0e0",when:"時間を計って解きたいとき",what:"「スタート」で50分のタイマーが動きます。答えは紙に書き、終わったら○×をつけて点数を出します。"},
- {k:"e",icon:"🔁",name:"まちがい直し",col:"#a58bd6",when:"×と△を解き直したいとき",what:"×と△をつけた問題が集まります。解き直して○にすると、リストから外れます。"}];
+ {k:"k",icon:"💡",name:"ふつう解説",col:"#f0a35e",when:"解き方を読んで理解したいとき",what:"問題は出さずに、解説だけを大問の順にならべます。何を聞かれているか・答え・図・解き方・覚えるワンポイントを読んで理解します。"},
+ {k:"a",icon:"📖",name:"問題つき解説",col:"#e58fae",when:"はじめて解くとき",what:"大問の順に全部の問題がならびます。1問ずつ解いて「答えと解説」ボタンで確かめ、○△×をつけます。"},
+ {k:"d",icon:"⏱",name:"問題のみ",col:"#6fb0e0",when:"時間を計って解きたいとき",what:"「スタート」で50分のタイマーが動きます。答えは紙に書き、終わったら○×をつけて点数を出します。"},
+ {k:"e",icon:"🔁",name:"間違いなおし",col:"#a58bd6",when:"×と△を解き直したいとき",what:"×と△をつけた問題が集まります。解き直して○にすると、リストから外れます。"}];
 NK.param=function(){const u=new URLSearchParams(location.search);
   let y=u.get("y")||NK.ls.get("nkYear","R7"),s=u.get("s")||NK.ls.get("nkSub","math");
   let t=u.get("t")||NK.ls.get("nkTheme","C");if(!NK.THEMES[t])t="C";NK.T=t;
-  if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";NK.Y=y;if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);NK.ls.set("nkTheme",t);return {y,s,t}};
+  if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y=NK.Y0;NK.Y=y;if(!NK.META[s])s="math";NK.ls.set("nkYear",y);NK.ls.set("nkSub",s);NK.ls.set("nkTheme",t);return {y,s,t}};
 NK.THEMES={A:"top-a.html",B:"top-b.html",C:"index.html",D:"top-d.html",E:"top-e.html"};
 NK.T=NK.ls.get("nkTheme","C");
 NK.href=(m,s,y)=>m+".html?y="+y+"&s="+s+"&t="+(NK.T||"C");
@@ -193,5 +210,5 @@ NK.meter=function(got,avg,lab){return "<div class='meter'><div class='fill' styl
 NK.PRE={math:"m",eng:"e",sci:"s",soc:"c",jpn:"j"};
 NK.cnt=function(k,y){const R=NK.recs();let o=0,x=0;for(const id in R)if(id.startsWith((y||NK.Y)+NK.PRE[k])){if(R[id].r==="o")o++;else if(R[id].r==="x"||R[id].r==="s")x++}return{o,x}};
 NK.topState=function(t){NK.T=t;NK.ls.set("nkTheme",t);const h=new URLSearchParams(location.hash.slice(1));
-  let y=h.get("y")||NK.ls.get("nkYear","R7"),s=h.get("s")||"";if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y="R7";NK.Y=y;
+  let y=h.get("y")||NK.ls.get("nkYear","R7"),s=h.get("s")||"";if(!NK.YEARS.some(x=>x[0]===y&&x[2]))y=NK.Y0;NK.Y=y;
   return {y,s,save(){NK.Y=this.y;NK.ls.set("nkYear",this.y);if(this.s)NK.ls.set("nkSub",this.s);history.replaceState(null,"","#y="+this.y+(this.s?"&s="+this.s:""))}}};
