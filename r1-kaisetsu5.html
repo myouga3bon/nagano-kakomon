@@ -149,7 +149,7 @@ function render(){
   const [zc,zn]=zone(q.rate);
   h+="<div class='card "+zc+(q.vt?" vt":"")+"'><div class='chead'><span class='no'>"+esc(q.no)+"</span><span class='rate'>正答率 "+Math.round(q.rate)+"%　"+zn+"</span></div>";
   h+="<div class='qimg'><img loading='lazy' src='"+q.img+"' alt='問題'></div>";
-  if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>問題の文章・資料を見る</summary>"+(c.startsWith("data:")?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
+  if(q.ctx&&D.ctx[q.ctx]){const c=D.ctx[q.ctx];h+="<details class='ctx'><summary>問題の文章・資料を見る</summary>"+((/^data:|^img\//.test(c))?"<img loading='lazy' src='"+c+"'>":"<div style='padding:0 12px'>"+c+"</div>")+"</details>"}
   if(q.audio){const a=q.audio;h+="<div class='listen' data-file='"+a.file+"'><button data-t='"+a.segs[0][1]+"' data-end='"+(a.end||"")+"'>▶ 放送を聞く</button><button data-stop='1'>■ とめる</button></div>"}
   h+="<div class='kbox"+(PT=="all"?" all":"")+"'>";
   if(PT=="all"){for(const pt of ["1","2","3","4","5"])h+="<div class='pbox'><div class='pname'>"+PATS.find(x=>x[0]==pt)[1]+"</div>"+body(q,pt)+"</div>"}else h+=body(q,PT);
