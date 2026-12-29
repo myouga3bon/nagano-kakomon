@@ -38,7 +38,7 @@ body.tate .kv{font-family:"Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-ser
 body.tate .kv>*{margin:0 0 0 12px}
 body.tate .kv .kfigs,body.tate .kv figure,body.tate .kv img.fig,body.tate .kv .qimg{writing-mode:horizontal-tb}
 body.tate .kv .kfigs{height:calc(100% - 8px);width:max-content;flex-direction:column;flex-wrap:nowrap}
-body.tate .kv .kfigs img{max-height:100%;width:auto}
+body.tate .kv .kfigs img{max-height:min(calc(66vh - 40px),540px)!important;width:auto}body.tate .kc.yplay .kfigs{position:static!important}body.tate .kv .kfigs figcaption{display:block!important}
 body.tate .kv .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}body.tate .kv .upr{text-orientation:upright}body.tate .kv *{font-family:inherit}body.tate .kv .chip{display:block;max-height:100%}
 body.tate .kv .mbtn{margin:10px 0 0}
 body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding:8px 0 2px}
@@ -57,7 +57,7 @@ body.tate .tnav.need{display:flex;justify-content:space-between;gap:10px;padding
 NK.shell({mode:"k",subj:true,onSubj:k=>{location.href=NK.href("k",k,NK.Y)}});
 const P=NK.param();
 /* 読み上げ（シンプル音声）：YOMI にある年度・教科だけ */
-const YOMI={R1:["math","sci","soc","eng"]};
+const YOMI={R1:["math","sci","soc","eng","jpn"]};
 if((YOMI[NK.Y]||[]).includes(P.s)){const b="yomi/"+NK.Y+"-"+P.s;[b+"-au.js",b+"-fx.js","yomi/yomi.js"].forEach(f=>{const s=document.createElement("script");s.src=f+"?v="+NK.VER;s.async=false;document.head.appendChild(s)});
   addEventListener("DOMContentLoaded",()=>{const c=document.createElement("p");c.style.cssText="text-align:center;font-size:12px;color:#888;margin:20px 0";c.textContent="音声：VOICEVOX:春日部つむぎ";document.body.appendChild(c)})}
 function loadKai(){const dk=NK.dkey(P.s);if(window.KAI&&window.KAI[dk])return Promise.resolve(window.KAI[dk]);

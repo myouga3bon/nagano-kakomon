@@ -18,6 +18,8 @@ const css=document.createElement("style");css.textContent=
 ".ysg::after{content:'';position:absolute;left:0;bottom:-2px;height:3px;border-radius:2px;background:#f08bb0;width:0;pointer-events:none}"+
 ".ysg.rd::after{animation:yline var(--d,3s) linear forwards}.ysg.dn::after{width:var(--uw,100%);opacity:.35}"+
 ".ysg.rd{background:linear-gradient(rgba(255,240,246,.95),rgba(255,240,246,.95)) no-repeat;background-size:var(--uw,100%) 100%;border-radius:6px}"+
+"body.tate .kv .ysg::after{left:auto;right:-3px;top:0;bottom:auto;width:3px;height:0}body.tate .kv .ysg.rd::after{animation-name:ylinev}body.tate .kv .ysg.dn::after{width:3px;height:var(--uw,100%)}"+
+"body.tate .kv .ysg.rd{background-size:100% var(--uw,100%)}@keyframes ylinev{from{height:0}to{height:var(--uw,100%)}}"+
 ".kc-b.yfl{animation:yfl 1.6s ease-out 1}"+
 "@keyframes yfl{0%{background:#ffe46b;box-shadow:0 0 0 0 rgba(255,200,40,.9)}60%{background:#ffe46b;box-shadow:0 0 0 8px rgba(255,200,40,0)}100%{background:rgba(255,228,107,.55)}}"+
 ".yarw{position:absolute;pointer-events:none;z-index:6;overflow:visible}"+
@@ -161,7 +163,8 @@ function txtArrow(m){const r=m.getBoundingClientRect(),X=r.left+scrollX,Y=r.top+
   s.appendChild(el("path",{d:"M52 39 L37 33 L46 25 Z",fill:RED,class:"hd",pathLength:1,style:"stroke:"+RED+";stroke-width:1"}));
   document.body.appendChild(s);return s}
 function navH(){const n=document.querySelector(".dnav");return n&&getComputedStyle(n).display!="none"?Math.ceil(n.getBoundingClientRect().height):0}
-function keep(e,kc){const fig=kc.querySelector(".kfigs");const top=(fig&&kc.classList.contains("yplay")?fig.getBoundingClientRect().bottom:navH())+12;
+function keepX(e){const k=e.closest(".kv");if(!k||!TATE(e))return;const kr=k.getBoundingClientRect(),r=e.getBoundingClientRect();if(r.right>kr.right-6||r.left<kr.left+6)k.scrollBy({left:(r.right-kr.right)+24,behavior:"smooth"})}
+function keep(e,kc){keepX(e);const fig=kc.querySelector(".kfigs");const top=(fig&&kc.classList.contains("yplay")?fig.getBoundingClientRect().bottom:navH())+12;
   const r=e.getBoundingClientRect(),bot=innerHeight-16-(document.getElementById("ybar")?80:0);if(r.top<top||r.bottom>bot){const want=top+Math.max(0,(bot-top-r.height)/3);scrollBy({top:r.top-want,behavior:"smooth"})}}
 
 /* ===== 再生：1行（区切り）ずつ読んで止まる。もどる・すすむで前後の行へ ===== */
@@ -173,11 +176,12 @@ function stop(){AU.pause();cancelAnimationFrame(RAF);EV=[];EI=0;if(PL){const P=P
   P.kc.classList.remove("yplay","yon","ypause");document.body.classList.remove("ypause","yon");P.arw.forEach(a=>a.remove());
   if(P.F){P.F.s.innerHTML="";P.F.cur=null;P.F.w.classList.remove("on")}}PL=null;paint()}
 /* 下線は文字のある所まで */
-function uw(e){const er=e.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(e);let R=er.left;for(const r of rg.getClientRects())if(r.width>0)R=Math.max(R,r.right);return Math.max(20,Math.min(er.width,R-er.left+4))}
+function TATE(e){return document.body.classList.contains("tate")&&!!e.closest(".kv")}
+function uw(e){const er=e.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(e);if(TATE(e)){let B=er.top;for(const r of rg.getClientRects())if(r.height>0)B=Math.max(B,r.bottom);return Math.max(20,Math.min(er.height,B-er.top+4))}let R=er.left;for(const r of rg.getClientRects())if(r.width>0)R=Math.max(R,r.right);return Math.max(20,Math.min(er.width,R-er.left+4))}
 function begin(kc){stop();const kb=kc.querySelector(".kxbody"),no=kb.dataset.q,A=window.AUD&&window.AUD[no];if(!A)return Promise.resolve(false);
   const S=segs(kb);S.forEach(s=>s.classList.add("ysg"));const FXq=(window.FX||{})[no];const F=FXq?figLayer(kc):null;
   PL={kc,S,F,A,no,k:0,done:false,arw:[]};kc.classList.add("yon");document.body.classList.add("yon");
-  if(F){kc.classList.add("yplay");kc.querySelector(".kfigs").style.top=navH()+"px";const r=kc.querySelector(".kfigs").getBoundingClientRect();if(r.top<navH()||r.top>innerHeight*.5)scrollBy({top:r.top-navH()-8,behavior:"smooth"})}
+  if(F&&!document.body.classList.contains("tate")){kc.classList.add("yplay");kc.querySelector(".kfigs").style.top=navH()+"px";const r=kc.querySelector(".kfigs").getBoundingClientRect();if(r.top<navH()||r.top>innerHeight*.5)scrollBy({top:r.top-navH()-8,behavior:"smooth"})}
   EV=[];A.l.forEach((t,k)=>{const e=S[k];if(!e)return;const d=t[1]-t[0],L=FXq&&FXq[k];
     EV.push({t:t[0],f:()=>{PL.k=k;PL.arw.forEach(a=>a.remove());PL.arw=[];S.forEach((s,j)=>{s.classList.remove("rd");s.classList.toggle("dn",j<k)});
       e.style.setProperty("--d",(d/RATE)+"s");e.style.setProperty("--uw",uw(e)+"px");void e.offsetWidth;e.classList.add("rd");keep(e,kc);figClear(F,L);paint()}});
@@ -214,12 +218,13 @@ const VMK={r:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-
 /* 1行読み終わったら、その文の右下に小さく くりかえす・すすむ（歴史・地理の流れサイトと同じ形） */
 function vpzoff(){document.querySelectorAll(".vpz").forEach(x=>x.remove())}
 function vpzpos(){const b=document.querySelector(".vpz");if(!b||!PL)return;const t=PL.S[PL.k];if(!t)return;const r=t.getBoundingClientRect(),W=document.documentElement.clientWidth,x=r.left+uw(t)+8;
+  if(TATE(t)){const kr=t.closest(".kv").getBoundingClientRect();let L=Math.max(kr.left+2,Math.min(r.left,kr.right-b.offsetWidth-2));b.style.left=(Math.max(4,L)+scrollX)+"px";b.style.top=(Math.min(r.top+uw(t)+6,kr.bottom+4)+scrollY)+"px";return}
   if(x+b.offsetWidth<=W-4){b.style.left=(x+scrollX)+"px";b.style.top=(r.bottom-b.offsetHeight-2+scrollY)+"px"}   /* 文の右に入るときは、文の右どなり */
   else{b.style.left=Math.max(4,W-b.offsetWidth-4+scrollX)+"px";b.style.top=(r.bottom+2+scrollY)+"px"}}
 function vpz(){vpzoff();if(!PL||!PL.done)return;const k=PL.k,n=PL.A.l.length,b=document.createElement("div");b.className="vpz";
   b.innerHTML="<button type='button' class='r' data-z='0' aria-label='くりかえす' title='くりかえす'>"+VMK.r+"</button>"+(k<n-1?"<button type='button' class='s' data-z='1' aria-label='すすむ' title='すすむ'>"+VMK.s+"</button>":"<button type='button' class='e' data-z='end' aria-label='おわり' title='おわり'>"+VMK.e+"</button>");
   document.body.appendChild(b);vpzpos();const r=b.getBoundingClientRect();if(r.bottom>innerHeight-10-(document.getElementById("ybar")?80:0))scrollBy({top:r.bottom-innerHeight+90,behavior:"smooth"})}
-addEventListener("resize",vpzpos);
+addEventListener("resize",vpzpos);addEventListener("scroll",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("kv"))vpzpos()},true);
 function lbl(on,pa,dn){return !on?[I.play,"読み上げ"]:dn?[I.stop,"停止"]:pa?[I.play,"つづき"]:[I.pause,"一時停止"]}
 function paint(){
   document.querySelectorAll(".yomi").forEach(y=>{const p=+y.dataset.p,kc=y.closest(".kc"),on=!!(PL&&PL.kc===kc),dn=on&&PL.done,pa=on&&AU.paused&&!dn;
