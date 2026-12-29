@@ -18,7 +18,7 @@ NK.load=function(key0){const key=NK.dkey(key0);
   NK.loaded[key]=new Promise((ok,ng)=>{const s=document.createElement("script");s.src="data-"+key+".js?v="+NK.VER;s.onload=()=>ok(NK.rband(window.KK[key]));s.onerror=ng;document.head.appendChild(s)});
   return NK.loaded[key];
 };
-NK.VER="43";
+NK.VER="44";
 NK.DAICOL=["#e889a8","#5ea6dc","#5cba7d","#f0a050","#a58bd6","#4fb5b0","#d98fd0"];
 NK.dbig=d=>{const m=String(d).match(/\d+/);return m?+m[0]:String(d)};
 NK.dcol=d=>{const n=NK.dbig(d);return NK.DAICOL[((typeof n=="number"?n:0)-1+NK.DAICOL.length*9)%NK.DAICOL.length]};
@@ -176,7 +176,7 @@ NK.META=NK.METAY.R7;
 NK.SCOL={math:"#5ea6dc",eng:"#e889a8",sci:"#5cba7d",soc:"#f0a050",jpn:"#a58bd6"};
 NK.SICON={math:"📐",eng:"🔤",sci:"🔬",soc:"🗾",jpn:"📝"};
 NK.MODES=[
- {k:"k",icon:"💡",name:"メイン解説",col:"#f0a35e",when:"解き方を読んで理解したいとき",what:"問題は出さずに、解説だけを大問の順にならべます。何を聞かれているか・答え・図・解き方・覚えるワンポイントを読んで理解します。"},
+ {k:"k",icon:"💡",name:"ふつう解説",col:"#f0a35e",when:"解き方を読んで理解したいとき",what:"問題は出さずに、解説だけを大問の順にならべます。何を聞かれているか・答え・図・解き方・覚えるワンポイントを読んで理解します。"},
  {k:"a",icon:"📖",name:"問題つき解説",col:"#e58fae",when:"はじめて解くとき",what:"大問の順に全部の問題がならびます。1問ずつ解いて「答えと解説」ボタンで確かめ、○△×をつけます。"},
  {k:"d",icon:"⏱",name:"問題のみ",col:"#6fb0e0",when:"時間を計って解きたいとき",what:"「スタート」で50分のタイマーが動きます。答えは紙に書き、終わったら○×をつけて点数を出します。"},
  {k:"e",icon:"🔁",name:"間違いなおし",col:"#a58bd6",when:"×と△を解き直したいとき",what:"×と△をつけた問題が集まります。解き直して○にすると、リストから外れます。"}];
