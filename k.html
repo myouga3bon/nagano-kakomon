@@ -80,7 +80,7 @@ const P=NK.param();
  const y=NK.Y,s=P.s,T=[["k","ふつう解説","#7cc4e8","#3a8fbf"],["t","ていねい解説","#f0a3bf","#d2648c"],["a","問題つき","#f5c26b","#b07a14"],["d","問題のみ","#8fd3a6","#2f8a4f"],["e","解きなおし","#b9a3e0","#6b4fa8"]];
  ab.insertAdjacentHTML("beforeend","<span class='tsw5'>"+T.filter(x=>x[0]!="t"||(NK.TEINEI||[]).includes(y)).map(([k,n,c,t])=>k=="k"?"<span class='on' style='--c:"+c+";--t:"+t+"'>"+n+"</span>":"<a "+(k=="t"?"id='swt' href='#' title='同じ問題のていねい解説へ'":"href='"+NK.href(k,s,y)+"'")+" style='--c:"+c+";--t:"+t+"'>"+n+"</a>").join("")+"</span>")})();
 /* 読み上げ（シンプル音声）：YOMI にある年度・教科だけ */
-const YOMI={R1:["math","sci","soc","eng","jpn"],R2:["math","eng","sci","soc","jpn"],R3:["math","eng","sci","soc","jpn"],R4:["math","eng","sci","soc","jpn"]};
+const YOMI={R1:["math","sci","soc","eng","jpn"],R2:["math","eng","sci","soc","jpn"],R3:["math","eng","sci","soc","jpn"],R4:["math","eng","sci","soc","jpn"],R5:["math","eng","sci","soc","jpn"]};
 if((YOMI[NK.Y]||[]).includes(P.s)){const b="yomi/"+NK.Y+"-"+P.s;[b+"-au.js",b+"-fx.js","yomi/yomi.js"].forEach(f=>{const s=document.createElement("script");s.src=f+"?v="+NK.VER;s.async=false;document.head.appendChild(s)});
   addEventListener("DOMContentLoaded",()=>{const c=document.createElement("p");c.style.cssText="text-align:center;font-size:12px;color:#888;margin:20px 0";c.textContent="音声：VOICEVOX:春日部つむぎ";document.body.appendChild(c)})}
 function loadKai(){const dk=NK.dkey(P.s);if(window.KAI&&window.KAI[dk])return Promise.resolve(window.KAI[dk]);
