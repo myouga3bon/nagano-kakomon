@@ -372,7 +372,7 @@ function begin(i){stopRead();const D=window.K5[S],q=D.q[i];const box=document.qu
   if(t.length>2)EV.push({t:t[2],f:()=>{const m=li.querySelector("mark");if(!m)return;m.classList.remove("on");void m.offsetWidth;m.classList.add("on");arrow(box,m)}})});
  EV.sort((a,b)=>a.t-b.t);const P0=PL;RAF=requestAnimationFrame(loopR);paintR();
  const f=q.au.f;return (BL[f]?Promise.resolve(BL[f]):fetch(f).then(r=>r.blob()).then(b=>BL[f]=URL.createObjectURL(b)).catch(()=>f)).then(u=>{if(PL!==P0)return false;AU.src=u;AU.playbackRate=RATE;return true})}
-function goL(k){if(!PL)return;const l=PL.q.au.l;k=Math.max(0,Math.min(l.length-1,k));const t0=l[k][0];vpzoff();
+function goL(k){if(!PL)return;const l=PL.q.au.l;k=Math.max(0,Math.min(l.length-1,k));const t0=l[k][0];vpzoff();if(PL.F&&!document.body.classList.contains("tate"))PL.card.classList.add("yplay");
  EI=EV.findIndex(e=>e.t>=t0-.0005);if(EI<0)EI=EV.length;PL.k=k;PL.done=false;document.body.classList.remove("ypause");
  const p=()=>{AU.currentTime=Math.max(0,t0-.02);AU.playbackRate=RATE;AU.play().catch(()=>{})};if(AU.readyState>=1)p();else AU.addEventListener("loadedmetadata",p,{once:true});paintR()}
 function play(i){if(!PL||PL.i!=i){begin(i).then(ok=>ok&&goL(0));return}
@@ -390,6 +390,8 @@ function vpz(){vpzoff();if(!PL||!PL.done)return;const k=PL.k,n=PL.q.au.l.length,
 addEventListener("resize",vpzpos);addEventListener("scroll",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("kbox"))vpzpos()},true);
 function paintR(){document.querySelectorAll(".spk").forEach(b=>{const on=!!(PL&&PL.btn===b),dn=on&&PL.done,pa=on&&AU.paused&&!dn;b.classList.toggle("on",on);b.querySelector("span").textContent=!on?"読み上げ":dn?"とめる":pa?"つづき":"一時停止"});
  if(PL&&PL.done){const z=document.querySelector(".vpz");if(!z||z.dataset.k!=PL.k)vpz()}else vpzoff()}
+/* 図のポップアップは、図とボタンの外をタッチすると消える（くりかえす・すすむでまた出る） */
+document.addEventListener("click",e=>{if(!PL||!PL.card.classList.contains("yplay"))return;if(e.target.closest(".fig,.vpz,button,a,input,select"))return;PL.card.classList.remove("yplay");if(PL.F){PL.F.s.innerHTML="";PL.F.cur=null;PL.F.w.classList.remove("on")}},true);
 document.addEventListener("click",e=>{const z=e.target.closest(".vpz [data-z]");if(!z||!PL)return;e.stopPropagation();const v=z.dataset.z;if(v=="end"){stopRead();return}goL(PL.k+(+v))},true);
 let io;
 function watch(){

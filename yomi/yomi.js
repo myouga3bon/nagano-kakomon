@@ -191,7 +191,7 @@ function begin(kc){stop();const kb=kc.querySelector(".kxbody"),no=kb.dataset.q,A
   /* 音声はまるごと読みこんでから使う（どのサーバーでも途中から再生できるように） */
   return (BL[A.f]?Promise.resolve(BL[A.f]):fetch(A.f).then(r=>r.blob()).then(b=>BL[A.f]=URL.createObjectURL(b)).catch(()=>A.f)).then(u=>{if(PL!==P0)return false;AU.src=u;AU.playbackRate=RATE;return true})}
 const BL={};
-function go(k){if(!PL)return;const l=PL.A.l;k=Math.max(0,Math.min(l.length-1,k));const t0=l[k][0];
+function go(k){if(!PL)return;const l=PL.A.l;k=Math.max(0,Math.min(l.length-1,k));const t0=l[k][0];if(PL.F&&!document.body.classList.contains("tate")&&!PL.kc.classList.contains("yplay")){PL.kc.classList.add("yplay");PL.kc.querySelector(".kfigs").style.top=navH()+"px"}
   EI=EV.findIndex(e=>e.t>=t0-.0005);if(EI<0)EI=EV.length;PL.k=k;PL.done=false;
   PL.kc.classList.remove("ypause");document.body.classList.remove("ypause");
   const doPlay=()=>{AU.currentTime=Math.max(0,t0-.02);AU.playbackRate=RATE;AU.play().catch(()=>{})};
@@ -250,6 +250,8 @@ function cmpDone(){if(document.getElementById("ycmp"))return true;const Q=new UR
   box.innerHTML+="<table class='yqt'><tr><th></th><th>止まっている<br><small>（押すと読む）</small></th><th>読んでいる<br><small>（押すと一時停止）</small></th><th>行の終わり<br><small>（押すと停止）</small></th><th></th></tr>"+[1,2,3,4,5].map(p=>"<tr><td class='yqnm'><b>"+p+"</b>"+NAMES[p]+"</td><td>"+cell(p,"play")+"</td><td>"+cell(p,"pause")+"</td><td>"+cell(p,"stop")+"</td><td><a href='#yc"+p+"'>ためす↓</a></td></tr>").join("")+"</table>";
   for(let p=1;p<=5;p++){const c=kc.cloneNode(true);c.removeAttribute("id");c.dataset.yp=p;c.querySelectorAll(".yomi").forEach(x=>x.remove());const h=document.createElement("div");h.className="ycmph";h.id="yc"+p;h.innerHTML="<span>パターン "+p+"</span>"+NAMES[p];box.appendChild(h);box.appendChild(c)}
   [...M.children].forEach(e=>e.style.display="none");M.insertBefore(box,M.firstChild);document.querySelectorAll(".dnav,.lvbar,#ypat").forEach(e=>e.style.display="none");return true}
+/* 図のポップアップは、図とボタンの外をタッチすると消える（くりかえす・すすむでまた出る） */
+document.addEventListener("click",e=>{if(!PL||!PL.kc.classList.contains("yplay"))return;if(e.target.closest(".kfigs,.vpz,.yomi,#ybar,button,a,input,select,[data-act],[data-yp],[data-yr]"))return;PL.kc.classList.remove("yplay");if(PL.F){PL.F.s.innerHTML="";PL.F.cur=null;PL.F.w.classList.remove("on")}},true);
 document.addEventListener("click",e=>{const z=e.target.closest(".vpz [data-z]");if(z&&PL){const v=z.dataset.z;if(v=="end")stop();else go(PL.k+(+v));return}
   const b=e.target.closest("[data-act]");if(b){const kc=b.closest(".kc")||(PL&&PL.kc);if(kc)act(b.dataset.act,kc);return}
   const p=e.target.closest("[data-yp]");if(p){stop();PAT=+p.dataset.yp;localStorage.setItem("nkYomiPat2",PAT);patBar();add();return}
